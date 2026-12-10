@@ -1,0 +1,31 @@
+/* =====================================================================
+   TALLER 3 · piezas propias de esta clase (módulos 4 y 5)
+   ===================================================================== */
+
+/* Láminas reservadas (actividad de interacción y hacks): solo el título y un marco vacío */
+.slide.vacia .vacio{
+  margin-top:28px; border:2px dashed var(--linea); border-radius:22px; min-height:360px;
+  background:var(--vidrio); opacity:.55;
+}
+
+/* Siete actividades: la fila del módulo 5 tiene tres tarjetas */
+.ocho .grid-4.de-3{ grid-template-columns:repeat(3,minmax(0,1fr)); max-width:76%; }
+
+/* Matriz de impacto y riesgo */
+.matriz{ gap:14px; }
+.matriz .cuad{ padding:18px 20px; }
+.matriz .cuad h3{ font-family:var(--titulo); font-size:24px; margin:4px 0 2px; }
+.matriz .cuad p{ color:var(--tx-2); font-size:17px; margin:0; }
+.matriz .cuad.si{ border-color:rgba(var(--ce-rgb),.7); box-shadow:inset 0 0 0 1px rgba(var(--ce-rgb),.35); }
+.matriz .cuad.no{ border-color:rgba(var(--fu-rgb),.6); }
+.preguntas6 .mini-et{ margin:0 0 6px; }
+.preguntas6 .lista{ margin:0 0 16px; font-size:19px; }
+
+/* Ventana de cada actividad: pasos numerados y tips */
+.pa .pa-lista{ margin:6px 0 12px; padding-left:22px; display:grid; gap:6px; color:var(--tx); font-size:15.5px; line-height:1.4; }
+.pa .pa-tips{ margin-top:12px; }
+.pa .pa-tips ul{ margin:4px 0 0; padding-left:20px; display:grid; gap:4px; color:var(--tx-2); font-size:14.5px; }
+.pa .pa-tips li::marker{ content:"💡 "; }
+
+/* Lámina de herramientas por pieza */
+.slide .tabla td.ej b{ color:var(--fu-claro); }

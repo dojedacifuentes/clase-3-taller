@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crear contenido y automatizar con IA · Taller 3 · Módulos 4 y 5</title>
+<meta name="description" content="Taller 3 del curso Inteligencia artificial (IA) generativa para entornos laborales (módulos 4 y 5, Empoderatech): imágenes, audio y clips con IA con licencias claras; qué automatizar, flujos simples y supervisión humana, con las siete prácticas evaluadas del aula.">
+<meta name="theme-color" content="#00060F">
+<meta property="og:title" content="Crear contenido y automatizar con IA · Taller 3">
+<meta property="og:description" content="Taller 3 · Módulos 4 y 5 · Empoderatech">
+<meta property="og:image" content="img/og.jpg">
+<link rel="icon" href="img/etech-isotipo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/varela-round-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/marca.css">
+<link rel="stylesheet" href="css/motor.css">
+<link rel="stylesheet" href="css/clase.css">
+<link rel="stylesheet" href="css/reparos.css">
+<link rel="stylesheet" href="css/equipo.css">
+<link rel="stylesheet" href="css/experiencias.css">
+<link rel="stylesheet" href="css/clase2.css">
+<link rel="stylesheet" href="css/exp-curso.css">
+<link rel="stylesheet" href="css/exp-portada.css">
+<link rel="stylesheet" href="css/v3.css">
+<link rel="stylesheet" href="css/rendimiento.css">
+<link rel="stylesheet" href="css/clase3.css">
+<script src="js/motor.js" defer></script>
+<script src="js/experiencias.js" defer></script>
+<script src="js/exp-curso.js" defer></script>
+<script src="js/exp-portada.js" defer></script>
+<script src="js/v3.js" defer></script>
+</head>
+<body>
+<!-- Taller 3 del curso «IA generativa para entornos laborales» (módulos 4 y 5, aprendizajes esperados 13 a 19), 4 horas.
+     Se arma con datos/armar.py (no editar a mano lo que sale de ahí). -->
+<script type="application/json" id="config-clase">
+{
+  "id": "taller-3-modulos-4-5",
+  "titulo": "Crear contenido y automatizar con IA · Taller 3",
+  "pie": {
+    "logo": "img/etech-logo-blanco.svg",
+    "alt": "Empoderatech",
+    "texto": "IA generativa para entornos laborales · Módulos 4 y 5"
+  },
+  "plan": [
+    {"bloque": "Apertura", "min": 10},
+    {"bloque": "M4 · Tema 1 · Ecosistema multimedia con IA", "min": 9, "corto": "M4 · Tema 1"},
+    {"bloque": "M4 · Tema 2 · Imágenes y gráficos", "min": 9, "color": "p2", "corto": "M4 · Tema 2"},
+    {"bloque": "M4 · Tema 3 · Audio y música", "min": 9, "color": "p4", "corto": "M4 · Tema 3"},
+    {"bloque": "M4 · Tema 4 · Clips y video breve", "min": 9, "color": "p2", "corto": "M4 · Tema 4"},
+    {"bloque": "Salas 1 · Entregas del módulo 4", "min": 70, "color": "p3", "tipo": "actividad", "corto": "Salas 1"},
+    {"bloque": "Plenaria 1", "min": 4, "color": "p3", "corto": "Plenaria"},
+    {"bloque": "Receso", "min": 20, "tipo": "receso", "corto": "Receso"},
+    {"bloque": "M5 · Tema 1 · Potencial de automatización", "min": 9, "corto": "M5 · Tema 1"},
+    {"bloque": "M5 · Tema 2 · Flujos simples con IA", "min": 9, "color": "p2", "corto": "M5 · Tema 2"},
+    {"bloque": "M5 · Tema 3 · Supervisión humana y riesgos", "min": 9, "color": "p4", "corto": "M5 · Tema 3"},
+    {"bloque": "Salas 2 · Entregas del módulo 5", "min": 63, "color": "p3", "tipo": "actividad", "corto": "Salas 2"},
+    {"bloque": "Plenaria 2", "min": 4, "color": "p3", "corto": "Plenaria"},
+    {"bloque": "Cierre", "min": 6}
+  ]
+}
+</script>
+
+<main class="deck" id="deck" aria-label="Presentación: crear contenido y automatizar con IA, taller 3">
+<div class="escenario" id="escenario">
+
+
+<section class="slide v3-intro" data-titulo="Bienvenida" data-parte="Apertura" data-pie="no">
+  <div class="v3-aurora no-pptx" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="v3-intro-c">
+    <video class="v3-intro-logo solo-web" data-video-lamina autoplay muted loop playsinline preload="auto" aria-hidden="true">
+      <source src="video/etech-logo-encendido.webm" type="video/webm">
+    </video>
+    <img class="v3-intro-fijo" src="img/etech-logo-encendido-blanco.svg" alt="Empoderatech">
+    <p class="kicker anim" style="--d:2">Empoderatech presenta</p>
+    <h1 class="v3-intro-t anim" style="--d:3">IA generativa para entornos laborales</h1>
+    <p class="v3-intro-s anim" style="--d:4">Taller 3 · Crear contenido y automatizar con IA</p>
+    <p class="v3-intro-f anim" style="--d:5"><svg class="i"><use href="#i-calendar"/></svg><span>Lunes 14 de diciembre · 18:00 a 22:00</span></p>
+  </div>
+  <aside class="notas"><p>Lámina de espera: déjala a la vista mientras se conectan (el logo se enciende en loop). El reloj de la clase parte al avanzar.</p><p>Saluda a quienes van llegando por su nombre y pide que escriban en el chat desde dónde se conectan.</p><p>Abajo a la izquierda hay un punto discreto: abre «Noticias de IA» (Llegaron los dots a ChatGPT). Úsalo mientras se conectan o para abrir la conversación.</p></aside>
+</section>
+
+<section class="slide portada" data-titulo="Portada" data-parte="Apertura">
+  <video class="video-portada solo-web" data-video-lamina autoplay muted loop playsinline preload="auto" poster="img/portada-etech-poster.jpg" aria-hidden="true">
+    <source src="video/portada-etech.webm" type="video/webm">
+    <source src="video/portada-etech.mp4" type="video/mp4">
+  </video>
+  <img class="poster-portada" src="img/portada-etech-poster.jpg" alt="">
+  <div class="velo-izq"></div>
+  <div class="portada-txt">
+    <p class="kicker anim">Taller 3 · Módulos 4 y 5</p>
+    <h1 class="titulo-xl anim" style="--d:1">Crear contenido y automatizar con IA</h1>
+    <p class="lead anim" style="--d:2">Imágenes, audio, clips y flujos con IA, con licencias claras y una persona que revisa</p>
+    <div class="portada-meta anim" style="--d:3">
+      <div><p class="meta-et">Curso</p><p class="meta-tx">Inteligencia artificial (IA) generativa para entornos laborales</p></div>
+      <div><p class="meta-et">Relator</p><p class="meta-tx">Diego Ojeda Cifuentes</p></div>
+    </div>
+    <p class="aviso anim" style="--d:4"><svg class="i"><use href="#i-video"/></svg><span>Esta sesión se graba</span></p>
+  </div>
+  <img class="logo-portada" data-exp="portada" src="img/etech-logo-blanco.svg" alt="Empoderatech">
+  <aside class="notas"><p>Bienvenida. Avisa que la sesión se graba y para qué se usa la grabación.</p><p>Hoy son 4 horas: los siete temas de los módulos 4 y 5, y sus siete entregas en el aula. Pide que tengan el chat a mano.</p><p><b>Logo:</b> al llegar a la portada se enciende solo. Para dar la bienvenida, haz clic en el logo de arriba o en el del video (o presiona E).</p></aside>
+</section>
+
+<section class="slide" data-titulo="El equipo del taller" data-parte="Apertura">
+  <header class="cab"><p class="kicker anim">Apertura · Quiénes te acompañamos hoy</p><h1 class="anim" style="--d:1">El equipo del taller</h1></header>
+  <div class="eq v3-eq-grid crece"><figure class="eq-p v3-eq  anim" style="--d:2"><span class="eq-foto"><img src="img/equipo-natalia.jpg" alt="Natalia Hernández"></span><figcaption><b>Natalia Hernández</b><span class="eq-rol">Coordinación</span></figcaption></figure><figure class="eq-p v3-eq  anim" style="--d:3"><span class="eq-foto"><img src="img/equipo-liss.jpg" alt="Liss Falcón"></span><figcaption><b>Liss Falcón</b><span class="eq-rol">Coordinación</span></figcaption></figure><figure class="eq-p v3-eq fac anim" style="--d:4"><span class="eq-foto"><img src="img/equipo-kervy.jpg" alt="Kervy"></span><figcaption><b>Kervy</b><span class="eq-rol">Facilitadora</span></figcaption></figure><figure class="eq-p v3-eq fac anim" style="--d:5"><span class="eq-foto"><img src="img/equipo-luis.jpg" alt="Luis"></span><figcaption><b>Luis</b><span class="eq-rol">Facilitador</span></figcaption></figure><figure class="eq-p v3-eq adm anim" style="--d:6"><span class="eq-foto"><img src="img/equipo-anyeli.jpg" alt="Anyeli"></span><figcaption><b>Anyeli</b><span class="eq-rol">Administrativo</span></figcaption></figure></div>
+  <div class="chat anim" style="--d:8"><svg class="i"><use href="#i-message-circle"/></svg><span>Saluda en el chat: ¿desde dónde te conectas y qué cargo tienes?</span></div>
+  <aside class="notas"><p>Presenta al equipo: coordinación (Natalia y Liss), facilitación en salas (Kervy y Luis) y apoyo administrativo (Anyeli). Cada persona saluda en diez segundos.</p><p>Lee en voz alta dos o tres saludos del chat: el cargo de cada uno sirve para los ejemplos del día.</p></aside>
+</section>
+
+<section class="slide vacia" data-titulo="Actividad de interacción" data-parte="Apertura">
+  <header class="cab"><p class="kicker anim">Apertura</p><h1 class="anim" style="--d:1">Actividad de interacción</h1></header>
+  <div class="vacio crece" aria-hidden="true"></div>
+  <aside class="notas"><p>Lámina reservada para la actividad de interacción del inicio. Por definir.</p></aside>
+</section>
+
+<section class="slide" data-titulo="¿Dónde estamos?" data-parte="Apertura">
+  <div class="vista-original">
+    <header class="cab"><p class="kicker">Curso · Inteligencia artificial (IA) generativa para entornos laborales</p><h1>¿Dónde estamos?</h1></header>
+    <div class="donde crece">
+      <ol class="modulos anim" style="--d:1">
+        <li><span class="mod-n">1</span><p>Introducción a la IA generativa y prompt básico</p></li>
+        <li><span class="mod-n">2</span><p>Comunicación y redacción profesional</p></li>
+        <li><span class="mod-n">3</span><p>Investigación y análisis de información</p></li>
+        <li class="activo"><span class="mod-n">4</span><p>Contenido visual, sonoro y audiovisual</p><span class="aqui">Hoy</span></li>
+        <li class="activo"><span class="mod-n">5</span><p>Automatización de tareas repetitivas</p><span class="aqui">Hoy</span></li>
+        <li><span class="mod-n">6</span><p>Taller de IA generativa para entornos laborales</p></li>
+      </ol>
+      <article class="card modulo anim" style="--d:2">
+        <p class="mini-et">Hoy · Módulos 4 y 5</p>
+        <h2>Crear contenido y automatizar con IA</h2>
+        <p class="pregunta">¿De quién son la voz, la música y las imágenes que genera? ¿Y en qué paso tiene que revisar una persona?</p>
+        <ul class="temas temas-8"><li class="hoy"><span class="tema-n">4.1</span><p>Ecosistema multimedia con IA</p></li><li class="hoy"><span class="tema-n">4.2</span><p>Imágenes y gráficos</p></li><li class="hoy"><span class="tema-n">4.3</span><p>Audio y música</p></li><li class="hoy"><span class="tema-n">4.4</span><p>Clips y video breve</p></li><li class="hoy"><span class="tema-n">5.1</span><p>Potencial de automatización</p></li><li class="hoy"><span class="tema-n">5.2</span><p>Flujos simples con IA</p></li><li class="hoy"><span class="tema-n">5.3</span><p>Supervisión humana y riesgos</p></li></ul>
+      </article>
+    </div>
+  </div>
+  <div class="vista-exp" data-exp="curso">
+    <header class="cab"><p class="kicker">Curso · Inteligencia artificial (IA) generativa para entornos laborales</p><h1>¿Dónde estamos?</h1></header>
+  </div>
+  <aside class="notas"><p><b>El curso en un vistazo:</b> clic en un módulo (o 1 a 6; Enter pasa al siguiente). En los módulos 4 y 5 (hoy), cada tema trae su imagen, qué se hace, sus herramientas y su entrega; un clic en el tema lleva a su portadilla.</p><p>Dilo en simple: seis módulos y 22 aprendizajes esperados, una entrega por cada uno. Los talleres 1 y 2 vieron los módulos 1 a 3; hoy, los módulos 4 y 5: siete temas y siete entregas. El taller 4 es el módulo 6, el proyecto final.</p></aside>
+</section>
+
+<section class="slide" data-titulo="La ruta de hoy" data-parte="Apertura">
+  <header class="cab"><p class="kicker">Índice · Los puntos que vamos a abordar</p><h1>La ruta de hoy</h1></header>
+  <div class="ruta ruta-6 crece" style="--n:5">
+    <div class="ruta-linea no-pptx" aria-hidden="true"></div>
+    <article class="estacion c1 anim" style="--d:1">
+      <span class="punto" aria-hidden="true"></span>
+      <p class="est-parte">Apertura</p>
+      <h3>Bienvenida</h3>
+      <p class="est-min"><svg class="i"><use href="#i-clock"/></svg><span data-min="Apertura">min</span></p>
+      <ol class="est-lista"><li>Equipo y método</li></ol>
+    </article>
+    <article class="estacion c2 anim" style="--d:2">
+      <span class="punto" aria-hidden="true"></span>
+      <p class="est-parte">Primera parte</p>
+      <h3>Módulo 4</h3>
+      <p class="est-min"><svg class="i"><use href="#i-clock"/></svg><span data-min="M4 · Tema 1 · Ecosistema multimedia con IA + M4 · Tema 2 · Imágenes y gráficos + M4 · Tema 3 · Audio y música + M4 · Tema 4 · Clips y video breve + Salas 1 · Entregas del módulo 4 + Plenaria 1">min</span></p>
+      <ol class="est-lista" style="--ini:1"><li>Ecosistema multimedia</li><li>Imágenes y gráficos</li><li>Audio y música</li><li>Clips de 60 segundos</li><li>Sala y plenaria</li></ol>
+    </article>
+    <article class="estacion pausa anim" style="--d:3">
+      <span class="punto" aria-hidden="true"></span>
+      <p class="est-parte">Receso</p>
+      <h3>Pausa</h3>
+      <p class="est-min"><svg class="i"><use href="#i-coffee"/></svg><span data-min="Receso">20 min</span></p>
+    </article>
+    <article class="estacion c3 anim" style="--d:4">
+      <span class="punto" aria-hidden="true"></span>
+      <p class="est-parte">Segunda parte</p>
+      <h3>Módulo 5</h3>
+      <p class="est-min"><svg class="i"><use href="#i-clock"/></svg><span data-min="M5 · Tema 1 · Potencial de automatización + M5 · Tema 2 · Flujos simples con IA + M5 · Tema 3 · Supervisión humana y riesgos + Salas 2 · Entregas del módulo 5 + Plenaria 2">min</span></p>
+      <ol class="est-lista" style="--ini:6"><li>Qué automatizar</li><li>Flujos simples</li><li>Supervisión humana</li><li>Sala y plenaria</li></ol>
+    </article>
+    <article class="estacion c4 anim" style="--d:5">
+      <span class="punto" aria-hidden="true"></span>
+      <p class="est-parte">Cierre</p>
+      <h3>Lo que nos llevamos</h3>
+      <p class="est-min"><svg class="i"><use href="#i-clock"/></svg><span data-min="Cierre">min</span></p>
+      <ol class="est-lista" style="--ini:10"><li>Encargo para el taller 4</li></ol>
+    </article>
+  </div>
+  <aside class="notas"><p>Recorre la ruta en un minuto: primero el módulo 4 (cuatro temas y una sala de 70 minutos), receso de 20, después el módulo 5 (tres temas y una sala de una hora) y el cierre.</p></aside>
+</section>
+
+<section class="slide" data-titulo="Hoy trabajaremos en 7 actividades" data-parte="Apertura">
+  <header class="cab"><p class="kicker">Apertura · La dinámica de hoy</p><h1>Hoy trabajaremos en 7 actividades</h1></header>
+  <div class="ocho crece">
+    <p class="ocho-mod anim">Módulo 4</p>
+    <div class="grid-4"><article class="card obj ent8 anim" style="--d:1"><span class="ico"><svg class="i"><use href="#i-scan-eye"/></svg></span><p class="num no-pptx" aria-hidden="true">1</p><p class="txt">La ficha de una pieza de tu cargo</p><p class="tema-de">Tema 1</p></article><article class="card obj ent8 anim" style="--d:2"><span class="ico fra"><svg class="i"><use href="#i-image"/></svg></span><p class="num no-pptx" aria-hidden="true">2</p><p class="txt">Una pieza para una campaña de tu área</p><p class="tema-de">Tema 2</p></article><article class="card obj ent8 anim" style="--d:3"><span class="ico"><svg class="i"><use href="#i-mic"/></svg></span><p class="num no-pptx" aria-hidden="true">3</p><p class="txt">La locución de un aviso de tu trabajo</p><p class="tema-de">Tema 3</p></article><article class="card obj ent8 anim" style="--d:4"><span class="ico fra"><svg class="i"><use href="#i-video"/></svg></span><p class="num no-pptx" aria-hidden="true">4</p><p class="txt">Un clip de 60 segundos para tu equipo</p><p class="tema-de">Tema 4</p></article></div>
+    <p class="ocho-mod m3 anim" style="--d:5">Módulo 5</p>
+    <div class="grid-4 de-3"><article class="card obj ent8 anim" style="--d:5"><span class="ico"><svg class="i"><use href="#i-table"/></svg></span><p class="num no-pptx" aria-hidden="true">1</p><p class="txt">La matriz de tu propio cargo</p><p class="tema-de">Tema 1</p></article><article class="card obj ent8 anim" style="--d:6"><span class="ico fra"><svg class="i"><use href="#i-workflow"/></svg></span><p class="num no-pptx" aria-hidden="true">2</p><p class="txt">Un flujo para una tarea de tu cargo</p><p class="tema-de">Tema 2</p></article><article class="card obj ent8 anim" style="--d:7"><span class="ico"><svg class="i"><use href="#i-shield-check"/></svg></span><p class="num no-pptx" aria-hidden="true">3</p><p class="txt">Supervisión y contingencia para tu flujo</p><p class="tema-de">Tema 3</p></article></div>
+  </div>
+  <div class="banda anim" style="--d:9"><span class="ico-b">🔁</span><p><b>Cada actividad:</b> abres su plantilla guiada → sigues los pasos con el prompt listo → descargas y subes a «Entrega y revisión docente» de su tema.</p></div>
+  <div class="chat anim" style="--d:10"><svg class="i"><use href="#i-message-circle"/></svg><span>¿Cuál crees que te va a costar más? Escríbela en el chat.</span></div>
+  <aside class="notas"><p>Son las siete prácticas evaluadas de los módulos 4 y 5, con su nombre en el aula. Reglas de siempre: rúbrica de tres criterios (45, 45 y 10 %), nota y comentario en hasta 3 días hábiles, se aprueba con 60 puntos; con datos reales queda en 0 y se reenvía.</p><p>Idea que une el módulo 4: <b>una campaña, cuatro piezas</b>. Cada persona elige un mensaje para su equipo y lo usa en la ficha, el afiche, el audio y el clip; el clip reutiliza el afiche y el audio. El módulo 5 sigue igual: la tarea de la matriz es la del flujo, y el flujo es el que se controla en el tema 3.</p><p>Cada actividad se explica en detalle en la lámina «Misión», justo antes de su sala.</p></aside>
+</section>
+
+<section class="slide seccion v3-sec " data-titulo="Ecosistema multimedia con IA" data-parte="M4 · Tema 1 · Ecosistema multimedia con IA" data-pie="no">
+  <img class="fondo-img v3-sec-img" src="img/banner-modulo-4.jpg" alt="">
+  <div class="v3-sec-velo" aria-hidden="true"></div>
+  <div class="v3-aurora no-pptx" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sec-cont">
+    <p class="sec-num v3-num no-pptx anim" aria-hidden="true">01</p>
+    <div class="sec-txt">
+      <p class="kicker anim" style="--d:1">Módulo 4 · Tema 1</p>
+      <h1 class="titulo-xl anim" style="--d:2">Ecosistema multimedia con IA</h1>
+      <p class="lead sec-pregunta anim" style="--d:3">¿Con qué herramienta harías un afiche para tu oficina?</p><p class="ps-chat sec-chat anim" style="--d:4"><svg class="i"><use href="#i-message-circle"/></svg><span>Responde en el chat</span></p>
+    </div>
+  </div>
+  <div class="v3-flotas"><span class="v3-flota" style="--k:0"><a class="lg" href="https://gemini.google.com/app" target="_blank" rel="noopener" style="--c:#A98BE0" title="Abrir Gemini"><span class="lg-ic"><img src="img/logos/googlegemini.svg" alt=""></span><span class="lg-n">Gemini</span></a></span><span class="v3-flota" style="--k:1"><a class="lg" href="https://www.canva.com" target="_blank" rel="noopener" style="--c:#00C4CC" title="Abrir Canva"><span class="lg-mono" aria-hidden="true">Ca</span><span class="lg-n">Canva</span></a></span><span class="v3-flota" style="--k:2"><a class="lg" href="https://designer.microsoft.com" target="_blank" rel="noopener" style="--c:#2B88D8" title="Abrir Designer"><span class="lg-mono" aria-hidden="true">De</span><span class="lg-n">Designer</span></a></span><span class="v3-flota" style="--k:3"><a class="lg" href="https://elevenlabs.io" target="_blank" rel="noopener" style="--c:#E8E8E8" title="Abrir ElevenLabs"><span class="lg-mono" aria-hidden="true">11</span><span class="lg-n">ElevenLabs</span></a></span></div>
+  <aside class="notas"><p><b>Abre con la pregunta:</b> que respondan en el chat; lee dos o tres respuestas y conversa un par de minutos antes de explicar.</p><p>Los logos de la derecha abren las herramientas del tema.</p></aside>
+</section>
+
+<section class="slide" data-titulo="Elige por pieza, licencia y riesgo" data-parte="M4 · Tema 1 · Ecosistema multimedia con IA">
+  <header class="cab"><p class="kicker anim">Módulo 4 · Tema 1 · Ecosistema multimedia</p><h1 class="anim" style="--d:1">Primero la pieza; después, la licencia</h1></header>
+  <table class="tabla anim" style="--d:2">
+    <thead><tr><th>Tipo de pieza</th><th>Herramientas gratuitas</th><th>Qué revisar en sus términos</th></tr></thead>
+    <tbody><tr><td><p class="tp-n">🖼️ Imagen o afiche</p></td><td>Gemini · Canva · Designer</td><td class="ej">Designer: licencia <b>personal y no comercial</b>: no cubre una pieza de la empresa.</td></tr><tr><td><p class="tp-n">🎙️ Voz</p></td><td>ElevenLabs · Voz con IA de Canva</td><td class="ej">ElevenLabs gratis: <b>sin licencia comercial</b>; al publicar, «elevenlabs.io» en el título.</td></tr><tr><td><p class="tp-n">🎵 Música</p></td><td>Eleven Music · Canva</td><td class="ej">Al publicar con el plan gratuito, «Eleven Music» en el título.</td></tr><tr><td><p class="tp-n">🎬 Clip</p></td><td>CapCut · Canva · Flow</td><td class="ej">Cada recurso del clip trae su propia licencia: anótalas todas.</td></tr></tbody>
+  </table>
+  <div class="banda anim" style="--d:3"><span class="ico-b">💡</span><p><b>Tres preguntas a los términos:</b> ¿de quién es el resultado? ¿qué uso permite? ¿qué prohíbe? Y anota la fecha.</p></div>
+  <p class="fuente">Fuentes: Microsoft (s. f.), «Preguntas frecuentes sobre Microsoft Designer»; ElevenLabs (s. f.), «Can I publish the content I generate on the platform?».</p>
+  <aside class="notas"><p>Orden de la elección: tipo de pieza (imagen, audio o video), para quién y dónde se verá; después la licencia de lo generado; al final, un riesgo. Es la tabla que piden en la ficha de la actividad 1.</p><p>Caso del aula (Camila, campaña de reciclaje): Designer es gratis, pero su licencia es personal y no comercial; un afiche que pone la empresa en su oficina no es uso personal aunque no se venda. ElevenLabs gratis sirve para la reunión interna, pero si el audio se publica va «elevenlabs.io» o «11.ai» en el título.</p><p>Los planes gratuitos cambian: por eso la fecha en que se leyeron los términos es parte de la entrega.</p></aside>
+</section>
+
+<section class="slide" data-titulo="¿Se puede o no se puede?" data-parte="M4 · Tema 1 · Ecosistema multimedia con IA">
+  <header class="cab"><p class="kicker">Interactivo · Responde «se puede» o «no se puede» en el chat antes de que gire</p><h1>¿Se puede o no se puede?</h1></header>
+  <div class="grid-3 crece">
+    <button type="button" class="giro anim" style="--d:1"><span class="giro-int"><span class="cara frente"><span class="giro-ico">🖼️</span><span class="giro-t">Hacer el afiche de la oficina en Designer, porque es gratis</span><span class="giro-pista"><svg class="i"><use href="#i-repeat"/></svg>Clic para girar</span></span><span class="cara dorso"><span class="giro-t">Hacer el afiche de la oficina en Designer, porque es gratis</span><span class="giro-d"><b>No.</b> Su licencia es personal y no comercial: una pieza que pone la empresa no es uso personal, aunque no se venda.</span></span></span></button>
+    <button type="button" class="giro anim" style="--d:2"><span class="giro-int"><span class="cara frente"><span class="giro-ico">♻️</span><span class="giro-t">Cambiarle el color a un ícono con licencia CC BY-ND</span><span class="giro-pista"><svg class="i"><use href="#i-repeat"/></svg>Clic para girar</span></span><span class="cara dorso"><span class="giro-t">Cambiarle el color a un ícono con licencia CC BY-ND</span><span class="giro-d"><b>No.</b> ND es «sin derivadas»: no se puede modificar la obra. Úsalo tal cual o busca otro.</span></span></span></button>
+    <button type="button" class="giro anim" style="--d:3"><span class="giro-int"><span class="cara frente"><span class="giro-ico">🎙️</span><span class="giro-t">Clonar la voz de la gerenta con audios de reuniones</span><span class="giro-pista"><svg class="i"><use href="#i-repeat"/></svg>Clic para girar</span></span><span class="cara dorso"><span class="giro-t">Clonar la voz de la gerenta con audios de reuniones</span><span class="giro-d"><b>No sin su consentimiento</b> explícito e informado, por escrito. Usa una voz prediseñada o la tuya.</span></span></span></button>
+  </div>
+  <p class="fuente">Fuentes: Creative Commons (s. f.), «About CC licenses»; Microsoft (s. f.), «Preguntas frecuentes sobre Microsoft Designer»; ElevenLabs (2026), «Prohibited use policy».</p>
+  <aside class="notas"><p>Lee cada tarjeta, pide «se puede» o «no se puede» en el chat y gírala cuando lleguen respuestas. Son los tres casos de Camila en las prácticas del aula.</p><p>Cierra: la regla no es «gratis = libre». Cada herramienta y cada recurso trae condiciones que hay que leer.</p></aside>
+</section>
+
+<section class="slide seccion v3-sec v3-sec-prompt" data-titulo="Imágenes y gráficos" data-parte="M4 · Tema 2 · Imágenes y gráficos" data-pie="no">
+  <img class="fondo-img v3-sec-img" src="img/banner-modulo-4.jpg" alt="">
+  <div class="v3-sec-velo" aria-hidden="true"></div>
+  <div class="v3-aurora no-pptx" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sec-cont">
+    <p class="sec-num v3-num no-pptx anim" aria-hidden="true">02</p>
+    <div class="sec-txt">
+      <p class="kicker anim" style="--d:1">Módulo 4 · Tema 2</p>
+      <h1 class="titulo-xl anim" style="--d:2">Imágenes y gráficos</h1>
+      <p class="lead sec-pregunta anim" style="--d:3">¿Qué necesita recordar tu equipo este mes?</p><p class="ps-chat sec-chat anim" style="--d:4"><svg class="i"><use href="#i-message-circle"/></svg><span>Responde en el chat</span></p>
+    </div>
+  </div>
+  <div class="v3-flotas"><span class="v3-flota" style="--k:0"><a class="lg" href="https://gemini.google.com/app" target="_blank" rel="noopener" style="--c:#A98BE0" title="Abrir Gemini"><span class="lg-ic"><img src="img/logos/googlegemini.svg" alt=""></span><span class="lg-n">Gemini</span></a></span><span class="v3-flota" style="--k:1"><a class="lg" href="https://www.canva.com" target="_blank" rel="noopener" style="--c:#00C4CC" title="Abrir Canva"><span class="lg-mono" aria-hidden="true">Ca</span><span class="lg-n">Canva</span></a></span></div>
+  <aside class="notas"><p><b>Abre con la pregunta:</b> que respondan en el chat; lee dos o tres respuestas y conversa un par de minutos antes de explicar.</p><p>Los logos de la derecha abren las herramientas del tema.</p></aside>
+</section>
+
+<section class="slide" data-titulo="Del prompt al afiche" data-parte="M4 · Tema 2 · Imágenes y gráficos">
+  <header class="cab"><p class="kicker anim">Módulo 4 · Tema 2 · Imágenes y gráficos</p><h1 class="anim" style="--d:1">Del prompt al afiche, en cuatro pasos</h1></header>
+  <div class="etapas de-4 crece">
+    <article class="card etapa anim" style="--d:2"><p class="etapa-n">1</p><h3>Mensaje</h3><p class="mono">«Apaga la luz al salir»: seis palabras como máximo.</p></article>
+    <div class="etapa-flecha no-pptx" aria-hidden="true"></div>
+    <article class="card etapa anim" style="--d:3"><p class="etapa-n">2</p><h3>Prompt</h3><p class="mono">Sujeto + contexto + estilo + formato vertical. Tres versiones: un detalle distinto en cada una.</p></article>
+    <div class="etapa-flecha no-pptx" aria-hidden="true"></div>
+    <article class="card etapa anim" style="--d:4"><p class="etapa-n">3</p><h3>Revisión</h3><p class="mono">¿Quién hace la acción y quién mira? ¿Hay diversidad? ¿Texto mal escrito o algo sin sentido?</p></article>
+    <div class="etapa-flecha no-pptx" aria-hidden="true"></div>
+    <article class="card etapa clave anim" style="--d:5"><p class="etapa-n">4</p><h3>Canva</h3><p class="mono">El mensaje como título grande y con buen contraste.</p><p class="etapa-nota">👉 Tu actividad 2</p></article>
+  </div>
+  <p class="fuente">Fuentes: Google (2026), «Guía de atributos de imágenes y mensajes (Vertex AI)»; Canva (s. f.), «Comprender el uso de la IA».</p>
+  <aside class="notas"><p>Muestra en vivo en Gemini un prompt con las cuatro partes, por ejemplo: «Ilustración plana de una oficina al atardecer, una persona apaga la luz de la sala al salir, colores cálidos, formato vertical 4:5, sin texto». Cambia un solo detalle (el estilo, el encuadre o quién hace la acción) y compara.</p><p>Paso 3: es el criterio de 45 % de la rúbrica. Busca sesgos (siempre la misma persona hace la tarea, otro tipo de persona solo mira) y defectos (letras inventadas, manos raras, objetos sin sentido). Se corrige cambiando el prompt o editando solo esa zona, y se anota en la nota de tres líneas.</p><p>Pedir la imagen sin texto y poner el mensaje en Canva evita las letras mal escritas.</p></aside>
+</section>
+
+<section class="slide vacia" data-titulo="Hack 1" data-parte="M4 · Tema 2 · Imágenes y gráficos">
+  <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack 1 de 4</span> Módulo 4 · Tema 2</p><h1 class="anim" style="--d:1">Hack 1</h1></header>
+  <div class="vacio crece" aria-hidden="true"></div>
+  <aside class="notas"><p>Lámina reservada para el hack 1 (Módulo 4 · Tema 2). Por definir.</p></aside>
+</section>
+
+<section class="slide seccion v3-sec v3-sec-negra" data-titulo="Audio y música" data-parte="M4 · Tema 3 · Audio y música" data-pie="no">
+  <img class="fondo-img v3-sec-img" src="img/banner-modulo-4.jpg" alt="">
+  <div class="v3-sec-velo" aria-hidden="true"></div>
+  <div class="v3-aurora no-pptx" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sec-cont">
+    <p class="sec-num v3-num no-pptx anim" aria-hidden="true">03</p>
+    <div class="sec-txt">
+      <p class="kicker anim" style="--d:1">Módulo 4 · Tema 3</p>
+      <h1 class="titulo-xl anim" style="--d:2">Audio y música</h1>
+      <p class="lead sec-pregunta anim" style="--d:3">¿Qué aviso de tu trabajo se entiende mejor escuchado que leído?</p><p class="ps-chat sec-chat anim" style="--d:4"><svg class="i"><use href="#i-message-circle"/></svg><span>Responde en el chat</span></p>
+    </div>
+  </div>
+  <div class="v3-flotas"><span class="v3-flota" style="--k:0"><a class="lg" href="https://elevenlabs.io" target="_blank" rel="noopener" style="--c:#E8E8E8" title="Abrir ElevenLabs"><span class="lg-mono" aria-hidden="true">11</span><span class="lg-n">ElevenLabs</span></a></span><span class="v3-flota" style="--k:1"><a class="lg" href="https://www.canva.com" target="_blank" rel="noopener" style="--c:#00C4CC" title="Abrir Canva"><span class="lg-mono" aria-hidden="true">Ca</span><span class="lg-n">Canva</span></a></span><span class="v3-flota" style="--k:2"><a class="lg" href="https://www.capcut.com" target="_blank" rel="noopener" style="--c:#F2F2F2" title="Abrir CapCut"><span class="lg-mono" aria-hidden="true">Cc</span><span class="lg-n">CapCut</span></a></span></div>
+  <aside class="notas"><p><b>Abre con la pregunta:</b> que respondan en el chat; lee dos o tres respuestas y conversa un par de minutos antes de explicar.</p><p>Los logos de la derecha abren las herramientas del tema.</p></aside>
+</section>
+
+<section class="slide" data-titulo="Escribe para el oído" data-parte="M4 · Tema 3 · Audio y música">
+  <header class="cab"><p class="kicker anim">Módulo 4 · Tema 3 · Audio y música</p><h1 class="anim" style="--d:1">Escribe para el oído, no para el ojo</h1></header>
+  <div class="grid-2 sino crece">
+    <article class="card no anim" style="--d:2">
+      <div class="sino-cab"><span class="ico fra"><svg class="i"><use href="#i-eye"/></svg></span><h2>Para leer</h2></div>
+      <p class="mono">«En nuestra organización, el cuidado del medioambiente es un valor fundamental que todos debemos compartir día a día.»</p>
+    </article>
+    <article class="card si anim" style="--d:3">
+      <div class="sino-cab"><span class="ico"><svg class="i"><use href="#i-headphones"/></svg></span><h2>Para escuchar</h2></div>
+      <p class="mono">«¿Sabías que casi todo el papel de la oficina se recicla? El contenedor azul está junto a la impresora.»</p>
+    </article>
+  </div>
+  <div class="banda anim" style="--d:4"><span class="ico-b">🎚️</span><p><b>Voz prediseñada o la tuya.</b> La voz de otra persona, solo con su consentimiento por escrito. La música, baja bajo la voz.</p></div>
+  <p class="fuente">Fuentes: ElevenLabs (2026), «Prohibited use policy»; ElevenLabs (s. f.), «Can I publish the content I generate on the platform?».</p>
+  <aside class="notas"><p>Lee en voz alta las dos frases: la primera es la apertura que Gemini le dio a Camila en el caso del aula; se entiende leída, pero cuesta decirla y escucharla. La segunda: oraciones cortas, una idea por oración, una pregunta para enganchar y un dato concreto.</p><p>Para la actividad 3: guion de 20 a 40 segundos, locución en ElevenLabs con una voz prediseñada, pista en Eleven Music o Canva, y CapCut para juntar las dos con la música baja. La nota de tres líneas revisa los derechos de la voz y de la música, y el consentimiento.</p><p>Si se publica lo hecho con el plan gratuito, va «elevenlabs.io» o «11.ai» en el título, y «Eleven Music» si es música.</p></aside>
+</section>
+
+<section class="slide seccion v3-sec " data-titulo="Clips y video breve" data-parte="M4 · Tema 4 · Clips y video breve" data-pie="no">
+  <img class="fondo-img v3-sec-img" src="img/banner-modulo-4.jpg" alt="">
+  <div class="v3-sec-velo" aria-hidden="true"></div>
+  <div class="v3-aurora no-pptx" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sec-cont">
+    <p class="sec-num v3-num no-pptx anim" aria-hidden="true">04</p>
+    <div class="sec-txt">
+      <p class="kicker anim" style="--d:1">Módulo 4 · Tema 4</p>
+      <h1 class="titulo-xl anim" style="--d:2">Clips y video breve</h1>
+      <p class="lead sec-pregunta anim" style="--d:3">¿Qué le contarías a tu equipo en un minuto?</p><p class="ps-chat sec-chat anim" style="--d:4"><svg class="i"><use href="#i-message-circle"/></svg><span>Responde en el chat</span></p>
+    </div>
+  </div>
+  <div class="v3-flotas"><span class="v3-flota" style="--k:0"><a class="lg" href="https://gemini.google.com/app" target="_blank" rel="noopener" style="--c:#A98BE0" title="Abrir Gemini"><span class="lg-ic"><img src="img/logos/googlegemini.svg" alt=""></span><span class="lg-n">Gemini</span></a></span><span class="v3-flota" style="--k:1"><a class="lg" href="https://elevenlabs.io" target="_blank" rel="noopener" style="--c:#E8E8E8" title="Abrir ElevenLabs"><span class="lg-mono" aria-hidden="true">11</span><span class="lg-n">ElevenLabs</span></a></span><span class="v3-flota" style="--k:2"><a class="lg" href="https://www.capcut.com" target="_blank" rel="noopener" style="--c:#F2F2F2" title="Abrir CapCut"><span class="lg-mono" aria-hidden="true">Cc</span><span class="lg-n">CapCut</span></a></span><span class="v3-flota" style="--k:3"><a class="lg" href="https://labs.google/fx/tools/flow" target="_blank" rel="noopener" style="--c:#5B9BF8" title="Abrir Flow"><span class="lg-mono" aria-hidden="true">Fl</span><span class="lg-n">Flow</span></a></span></div>
+  <aside class="notas"><p><b>Abre con la pregunta:</b> que respondan en el chat; lee dos o tres respuestas y conversa un par de minutos antes de explicar.</p><p>Los logos de la derecha abren las herramientas del tema.</p></aside>
+</section>
+
+<section class="slide" data-titulo="Un clip de 60 segundos" data-parte="M4 · Tema 4 · Clips y video breve">
+  <header class="cab"><p class="kicker anim">Módulo 4 · Tema 4 · Clips y video breve</p><h1 class="anim" style="--d:1">Un clip de 60 segundos, en cuatro tramos</h1></header>
+  <div class="etapas de-4 crece">
+    <article class="card etapa anim" style="--d:2"><p class="etapa-n">1</p><h3>Apertura · ~10 s</h3><p class="mono">Una pregunta o un dato que se entiende al escucharlo una vez.</p></article>
+    <div class="etapa-flecha no-pptx" aria-hidden="true"></div>
+    <article class="card etapa anim" style="--d:3"><p class="etapa-n">2</p><h3>Puntos clave · ~30 s</h3><p class="mono">De dos a cuatro secuencias, una idea por secuencia.</p></article>
+    <div class="etapa-flecha no-pptx" aria-hidden="true"></div>
+    <article class="card etapa anim" style="--d:4"><p class="etapa-n">3</p><h3>Llamado a la acción · ~12 s</h3><p class="mono">Qué hacer, dicho y escrito en pantalla.</p></article>
+    <div class="etapa-flecha no-pptx" aria-hidden="true"></div>
+    <article class="card etapa clave anim" style="--d:5"><p class="etapa-n">4</p><h3>Cierre · ~8 s</h3><p class="mono">El mensaje de la campaña.</p><p class="etapa-nota">👉 Tu actividad 4</p></article>
+  </div>
+  <div class="banda anim" style="--d:6"><span class="ico-b">🧾</span><p><b>Ficha de uso ético:</b> cada herramienta con su plan, la licencia de cada recurso y el consentimiento (o «no aparecen personas ni voces reales»).</p></div>
+  <p class="fuente">Fuentes: OMPI (2024), «IA generativa: cómo abordar la propiedad intelectual»; Universidad Simón Bolívar (s. f.), «Guía para la creación de videos educativos».</p>
+  <aside class="notas"><p>Los segundos son una guía, no una regla: lo que se pide es que sumen 60 (se acepta de 55 a 65). Se cronometra la locución antes de montar y no se acelera la voz para que quepa.</p><p>El clip reutiliza lo que ya hicieron: el afiche (tema 2) como imagen y el audio (tema 3) como base de la locución. Basta con imágenes fijas; el movimiento con Flow es opcional.</p><p>Si el MP4 pesa más de lo que admite el aula, se sube a Drive o a YouTube como «no listado» y se pega el enlace.</p></aside>
+</section>
+
+<section class="slide vacia" data-titulo="Hack 2" data-parte="M4 · Tema 4 · Clips y video breve">
+  <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack 2 de 4</span> Módulo 4 · Tema 4</p><h1 class="anim" style="--d:1">Hack 2</h1></header>
+  <div class="vacio crece" aria-hidden="true"></div>
+  <aside class="notas"><p>Lámina reservada para el hack 2 (Módulo 4 · Tema 4). Por definir.</p></aside>
+</section>
+
+<section class="slide v3-mis" data-titulo="Misión: entregas del módulo 4" data-parte="Salas 1 · Entregas del módulo 4">
+  <header class="cab"><p class="kicker">Salas · Módulo 4 · 4 actividades, una por tema · Clic en cada una</p><h1>Misión: tus cuatro entregas del módulo 4</h1></header>
+  <div class="grid-4 crece">
+    <article class="card tarjeta-ico mis4 v3-mis-b anim" style="--d:1" role="button" tabindex="0" data-popup="act-4-1" aria-label="Actividad 1: La ficha de una pieza de tu cargo. Abrir qué hacer, qué entregar y dónde se sube"><span class="pipe-ico"><svg class="i"><use href="#i-scan-eye"/></svg></span><p class="mis4-n">Actividad 1</p><h3>La ficha de una pieza de tu cargo</h3><ul><li>Elige una pieza visual o sonora de tu cargo.</li></ul><span class="v3-mis-ver"><svg class="i"><use href="#i-mouse-pointer-click"/></svg>Abrir la actividad</span></article><article class="card tarjeta-ico mis4 v3-mis-b anim" style="--d:2" role="button" tabindex="0" data-popup="act-4-2" aria-label="Actividad 2: Una pieza para una campaña de tu área. Abrir qué hacer, qué entregar y dónde se sube"><span class="pipe-ico"><svg class="i"><use href="#i-image"/></svg></span><p class="mis4-n">Actividad 2</p><h3>Una pieza para una campaña de tu área</h3><ul><li>Escribe el mensaje de tu campaña interna en no más de seis palabras.</li></ul><span class="v3-mis-ver"><svg class="i"><use href="#i-mouse-pointer-click"/></svg>Abrir la actividad</span></article><article class="card tarjeta-ico mis4 v3-mis-b anim" style="--d:3" role="button" tabindex="0" data-popup="act-4-3" aria-label="Actividad 3: La locución de un aviso de tu trabajo. Abrir qué hacer, qué entregar y dónde se sube"><span class="pipe-ico"><svg class="i"><use href="#i-mic"/></svg></span><p class="mis4-n">Actividad 3</p><h3>La locución de un aviso de tu trabajo</h3><ul><li>Elige un aviso de tu cargo que funcione mejor escuchado que leído.</li></ul><span class="v3-mis-ver"><svg class="i"><use href="#i-mouse-pointer-click"/></svg>Abrir la actividad</span></article><article class="card tarjeta-ico mis4 v3-mis-b anim" style="--d:4" role="button" tabindex="0" data-popup="act-4-4" aria-label="Actividad 4: Un clip de 60 segundos para tu equipo. Abrir qué hacer, qué entregar y dónde se sube"><span class="pipe-ico"><svg class="i"><use href="#i-video"/></svg></span><p class="mis4-n">Actividad 4</p><h3>Un clip de 60 segundos para tu equipo</h3><ul><li>Escribe con Gemini un guion por secuencias.</li></ul><span class="v3-mis-ver"><svg class="i"><use href="#i-mouse-pointer-click"/></svg>Abrir la actividad</span></article>
+  </div>
+  <div class="mis4-pie anim" style="--d:5">
+    <p><svg class="i"><use href="#i-clock"/></svg><span>70 minutos: unos 17 por actividad</span></p>
+    <div class="acciones"><a class="btn" href="https://formacion.empoderatech.com/course/view.php?id=2" target="_blank" rel="noopener"><svg class="i"><use href="#i-graduation-cap"/></svg><span>Abrir el aula</span></a><a class="btn sec" href="https://gemini.google.com/app" target="_blank" rel="noopener"><img class="btn-logo" src="img/gemini.svg" alt=""><span>Abrir Gemini</span></a></div>
+  </div>
+  <p class="mis4-roles">En la sala: una persona facilita, otra comparte su avance y otra revisa con la rúbrica.</p>
+  <template id="pop-act-4-1"><div class="pop-ancho pa">
+    <p class="kicker">Actividad 1 de 7 · Módulo 4 · Tema 1 · Ecosistema multimedia con IA</p>
+    <h3>La ficha de una pieza de tu cargo</h3>
+    <ol class="pa-pasos">
+      <li><p class="pa-et"><b>1</b>Qué hacer</p><ol class="pa-lista"><li>Elige una pieza visual o sonora de tu cargo: qué tipo es, para quién y dónde se verá o escuchará.</li><li>Compara dos herramientas gratuitas en una tabla: tipo de pieza que producen, licencia de lo generado y un riesgo.</li><li>Lee los términos de la que más te sirva: qué permite y qué prohíbe su plan gratuito, con la fecha en que los leíste.</li><li>Tu elección en dos líneas: con cuál te quedas, por qué y qué cuidarás para usarla bien.</li></ol>
+        <a class="btn sec" href="plantillas/entrega-m4-1.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-pen-line"/></svg><span>Abrir la plantilla guiada</span></a></li>
+      <li><p class="pa-et"><b>2</b>Qué entregar</p><p class="pa-txt">Una ficha de <b>1 página</b>, en <b>PDF o Word</b>: la tabla que compara dos herramientas (tipo de pieza, licencia y riesgo), lo que permite y prohíbe la elegida con su fecha, y tu elección con su uso ético en dos líneas.</p><div class="act-crs"><p class="mini-et">Cómo se evalúa · se aprueba con 60 puntos</p><span class="act-cr"><b>45 %</b>Compara las dos herramientas con los mismos tres puntos.</span><span class="act-cr"><b>45 %</b>Cita lo que permite y lo que prohíbe la licencia, con fecha.</span><span class="act-cr"><b>10 %</b>Sin nombres, RUT, montos ni documentos reales.</span></div><div class="pa-tips"><p class="mini-et">Tips</p><ul><li>Busca «términos», «condiciones de uso» o «licencia» al pie de la página de la herramienta.</li><li>«Personal y no comercial» no cubre una pieza de la empresa, aunque no se venda.</li><li>Anota la fecha: los planes gratuitos cambian.</li></ul></div></li>
+      <li><p class="pa-et"><b>3</b>Dónde se sube</p><p class="pa-ruta">Módulo 4 → Tema 1 → «Entrega y revisión docente»</p><p class="pa-txt">Ahí: «Agregar entrega» → adjunta tu archivo → «Guardar cambios». Con datos reales queda en 0 puntos y se reenvía.</p></li>
+    </ol>
+  </div></template><template id="pop-act-4-2"><div class="pop-ancho pa">
+    <p class="kicker">Actividad 2 de 7 · Módulo 4 · Tema 2 · Imágenes y gráficos</p>
+    <h3>Una pieza para una campaña de tu área</h3>
+    <ol class="pa-pasos">
+      <li><p class="pa-et"><b>1</b>Qué hacer</p><ol class="pa-lista"><li>Escribe el mensaje de tu campaña interna en no más de seis palabras.</li><li>En Gemini, arma el prompt con sujeto, contexto, estilo y formato vertical, y genera tres versiones cambiando un solo detalle.</li><li>Revisa cada versión: quién hace la acción, quién mira, diversidad, texto mal escrito y elementos sin sentido. Corrige y elige una.</li><li>En Canva, compón el afiche con el mensaje como título grande y buen contraste.</li></ol>
+        <a class="btn sec" href="plantillas/entrega-m4-2.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-pen-line"/></svg><span>Abrir la plantilla guiada</span></a></li>
+      <li><p class="pa-et"><b>2</b>Qué entregar</p><p class="pa-txt">La <b>imagen o afiche</b> en <b>PNG, JPG o PDF</b>, y en la misma entrega una <b>nota de tres líneas</b>: el mensaje, el prompt final y el sesgo o defecto que corregiste.</p><div class="act-crs"><p class="mini-et">Cómo se evalúa · se aprueba con 60 puntos</p><span class="act-cr"><b>45 %</b>El mensaje es lo primero que se ve, se lee bien y la imagen lo apoya.</span><span class="act-cr"><b>45 %</b>La nota nombra un sesgo o defecto concreto y la pieza final ya no lo tiene.</span><span class="act-cr"><b>10 %</b>Sin datos reales ni la cara de un colega sin su permiso.</span></div><div class="pa-tips"><p class="mini-et">Tips</p><ul><li>Cambia un solo detalle por versión: así sabes qué produjo el cambio.</li><li>Pide la imagen sin texto y escribe el mensaje en Canva: la IA suele escribir mal las letras.</li><li>Míralo en chico, como se verá en el celular o de lejos en el diario mural.</li></ul></div></li>
+      <li><p class="pa-et"><b>3</b>Dónde se sube</p><p class="pa-ruta">Módulo 4 → Tema 2 → «Entrega y revisión docente»</p><p class="pa-txt">Ahí: «Agregar entrega» → adjunta tu archivo → «Guardar cambios». Con datos reales queda en 0 puntos y se reenvía.</p></li>
+    </ol>
+  </div></template><template id="pop-act-4-3"><div class="pop-ancho pa">
+    <p class="kicker">Actividad 3 de 7 · Módulo 4 · Tema 3 · Audio y música</p>
+    <h3>La locución de un aviso de tu trabajo</h3>
+    <ol class="pa-pasos">
+      <li><p class="pa-et"><b>1</b>Qué hacer</p><ol class="pa-lista"><li>Elige un aviso de tu cargo que funcione mejor escuchado que leído: quién lo escuchará, dónde y para qué.</li><li>Escribe el guion para el oído, de 20 a 40 segundos, y genera la locución en ElevenLabs con una voz prediseñada.</li><li>Genera una pista en Eleven Music (o en Canva) y júntalas en CapCut, con la música baja bajo la voz.</li><li>Revisa las condiciones de uso de la voz y de la música, y escribe la nota.</li></ol>
+        <a class="btn sec" href="plantillas/entrega-m4-3.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-pen-line"/></svg><span>Abrir la plantilla guiada</span></a></li>
+      <li><p class="pa-et"><b>2</b>Qué entregar</p><p class="pa-txt"><b>Un solo audio</b> de <b>20 a 40 segundos</b>, en <b>MP3 o M4A</b>, con locución y pista juntas, y una <b>nota de tres líneas</b>: la herramienta y el uso, los derechos de la voz y la música, y el consentimiento.</p><div class="act-crs"><p class="mini-et">Cómo se evalúa · se aprueba con 60 puntos</p><span class="act-cr"><b>45 %</b>Se escuchan la locución y la pista, la voz se entiende completa y calzan con el uso.</span><span class="act-cr"><b>45 %</b>La nota revisa las condiciones de la voz y de la música, y dice si hay una voz real y con qué consentimiento.</span><span class="act-cr"><b>10 %</b>Sin nombres, RUT, montos ni documentos reales.</span></div><div class="pa-tips"><p class="mini-et">Tips</p><ul><li>Oraciones cortas, una idea por oración y los números como se dicen.</li><li>Escucha la locución completa: lo que se lee mal se corrige en el texto, no en el audio.</li><li>Si publicas lo hecho con el plan gratuito de ElevenLabs, va «elevenlabs.io» en el título.</li></ul></div></li>
+      <li><p class="pa-et"><b>3</b>Dónde se sube</p><p class="pa-ruta">Módulo 4 → Tema 3 → «Entrega y revisión docente»</p><p class="pa-txt">Ahí: «Agregar entrega» → adjunta tu archivo → «Guardar cambios». Con datos reales queda en 0 puntos y se reenvía.</p></li>
+    </ol>
+  </div></template><template id="pop-act-4-4"><div class="pop-ancho pa">
+    <p class="kicker">Actividad 4 de 7 · Módulo 4 · Tema 4 · Clips y video breve</p>
+    <h3>Un clip de 60 segundos para tu equipo</h3>
+    <ol class="pa-pasos">
+      <li><p class="pa-et"><b>1</b>Qué hacer</p><ol class="pa-lista"><li>Escribe con Gemini un guion por secuencias: apertura, puntos clave, llamado a la acción y cierre, con texto, imagen y duración.</li><li>Genera imágenes en Gemini, la voz en ElevenLabs y la música en Eleven Music. Puedes reutilizar las de los temas 2 y 3.</li><li>Monta el clip en CapCut o Canva y ajústalo a 60 segundos sin acelerar la voz. Exporta en MP4.</li><li>Completa la ficha de uso ético: herramientas con su plan, licencias de cada recurso y consentimiento.</li></ol>
+        <a class="btn sec" href="plantillas/entrega-m4-4.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-pen-line"/></svg><span>Abrir la plantilla guiada</span></a></li>
+      <li><p class="pa-et"><b>2</b>Qué entregar</p><p class="pa-txt">El <b>clip en MP4</b> de <b>60 segundos</b> (se acepta de 55 a 65) y su <b>ficha de uso ético</b> de <b>media página</b> en <b>PDF o Word</b>. Si el clip pesa más de lo que admite el aula, súbelo a Drive o a YouTube «no listado» y pega el enlace.</p><div class="act-crs"><p class="mini-et">Cómo se evalúa · se aprueba con 60 puntos</p><span class="act-cr"><b>45 %</b>Dura de 55 a 65 segundos e integra guion, voz, música e imagen, con apertura, puntos clave, llamado a la acción y cierre.</span><span class="act-cr"><b>45 %</b>La ficha trae herramientas con su plan, licencias y consentimiento de todos los recursos del clip.</span><span class="act-cr"><b>10 %</b>Sin datos reales ni la cara o la voz de un colega sin su consentimiento.</span></div><div class="pa-tips"><p class="mini-et">Tips</p><ul><li>Cronometra la locución antes de montar: ella manda la duración.</li><li>Una sola idea por secuencia; el llamado a la acción, dicho y escrito en pantalla.</li><li>Con imágenes fijas basta: el movimiento de Flow es opcional.</li></ul></div></li>
+      <li><p class="pa-et"><b>3</b>Dónde se sube</p><p class="pa-ruta">Módulo 4 → Tema 4 → «Entrega y revisión docente»</p><p class="pa-txt">Ahí: «Agregar entrega» → adjunta tu archivo → «Guardar cambios». Con datos reales queda en 0 puntos y se reenvía.</p></li>
+    </ol>
+  </div></template>
+  <aside class="notas"><p>Clic en cada tarjeta: se abre qué hacer (los pasos del aula), qué entregar (formato y extensión), cómo se evalúa, tips y dónde se sube. Recórrelas todas antes de abrir las salas.</p><p>Módulo 4: la misma campaña en las cuatro piezas; el clip reutiliza el afiche y el audio.</p></aside>
+</section>
+
+<section class="slide" data-titulo="Abre tus plantillas: módulo 4" data-parte="Salas 1 · Entregas del módulo 4">
+  <div class="abre">
+    <div class="col">
+      <p class="kicker anim">Salas · Entregas del módulo 4</p>
+      <h1 class="titulo-xl anim" style="--d:1">Abre tus plantillas</h1>
+      <p class="lead anim" style="--d:2">Cada una dice <b>qué pide la actividad, cómo se entrega y cómo se evalúa</b>, con tips, un ejemplo y el prompt listo.</p>
+      <a class="url-grande anim" style="--d:2" href="plantillas/" target="_blank" rel="noopener"><svg class="i"><use href="#i-link"/></svg><span>esta presentación → /plantillas</span></a>
+      <p class="ds-pasos anim" style="--d:3">Se suben en el aula: <b>Módulo 4 → su tema → «Entrega y revisión docente»</b> → «Agregar entrega» → «Guardar cambios».</p>
+      <div class="acciones anim" style="--d:3"><a class="btn" href="plantillas/entrega-m4-1.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-pen-line"/></svg><span>Actividad 1</span></a><a class="btn sec" href="plantillas/entrega-m4-2.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-pen-line"/></svg><span>Actividad 2</span></a><a class="btn" href="plantillas/entrega-m4-3.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-pen-line"/></svg><span>Actividad 3</span></a><a class="btn sec" href="plantillas/entrega-m4-4.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-pen-line"/></svg><span>Actividad 4</span></a></div>
+    </div>
+  </div>
+  <aside class="notas"><p>Muestra una plantilla en vivo: el primer paso «Lo que pide esta actividad» (requisitos, formato, rúbrica y tips), el ejemplo en gris, los datos de prueba, el prompt con «Copiar y abrir Gemini», la cuenta regresiva y la descarga en Word o PDF. Lo que escriben queda solo en su navegador.</p><p>En el módulo 4 la plantilla arma el documento que acompaña a la pieza (la ficha, la nota de tres líneas, la ficha de uso ético): la imagen, el audio y el clip se hacen en sus herramientas y se suben junto con el documento.</p></aside>
+</section>
+
+<section class="slide" data-titulo="A trabajar: módulo 4" data-parte="Salas 1 · Entregas del módulo 4">
+  <div class="dos-col crece" style="--cols:minmax(0,1fr) 470px;--gap:44px;--alinea:center">
+    <div class="col">
+      <p class="kicker anim">Salas · Entregas del módulo 4</p>
+      <h1 class="anim" style="--d:1">A trabajar: módulo 4</h1>
+      <div class="dos-ent cuatro-ent anim" style="--d:2"><div class="de-ent"><p class="de-t"><span>1</span>La ficha de una pieza de tu cargo</p></div><div class="de-ent"><p class="de-t"><span>2</span>Una pieza para una campaña de tu área</p></div><div class="de-ent"><p class="de-t"><span>3</span>La locución de un aviso de tu trabajo</p></div><div class="de-ent"><p class="de-t"><span>4</span>Un clip de 60 segundos para tu equipo</p></div></div>
+      <div class="chat anim" style="--d:3"><svg class="i"><use href="#i-message-circle"/></svg><span>Unos 16 minutos por actividad. ¿Te trabaste? Escribe en el chat.</span></div>
+    </div>
+    <div class="cuenta anim" style="--d:2" data-minutos="66" data-rotulo="Entregas del módulo 4" data-sonido></div>
+  </div>
+  <aside class="notas"><p>Abre las salas e inicia la cuenta de 66 minutos (clic o tecla T). Pasa por las salas.</p><p>Avisa por difusión cada 16 minutos para pasar a la siguiente actividad. Lo que no alcancen a terminar se termina y se sube durante la semana. Si el clip no alcanza, que dejen listo el guion por secuencias y lo monten en casa.</p></aside>
+</section>
+
+<section class="slide" data-titulo="Plenaria: módulo 4" data-parte="Plenaria 1">
+  <header class="cab"><p class="kicker">Plenaria · Entregas del módulo 4</p><h1>¿Qué descubrió tu sala?</h1></header>
+  <div class="grid-2 crece"><article class="card tarjeta-q anim" style="--d:1"><span class="tq-ico">📜</span><p>¿Qué descubriste al leer una licencia?</p></article><article class="card tarjeta-q anim" style="--d:2"><span class="tq-ico">🖼️</span><p>¿Qué sesgo o defecto corregiste?</p></article><article class="card tarjeta-q anim" style="--d:3"><span class="tq-ico">🎙️</span><p>¿Cómo cambió tu aviso al escribirlo para el oído?</p></article><article class="card tarjeta-q anim" style="--d:4"><span class="tq-ico">🎬</span><p>¿Qué fue lo más difícil de tu clip?</p></article></div>
+  <aside class="notas"><p>Pide dos o tres voluntarios que compartan pantalla. Repite con tus palabras lo que dijo cada uno y conéctalo con la rúbrica.</p></aside>
+</section>
+
+<section class="slide centrada" data-titulo="Receso" data-parte="Receso"><img class="empo empo-rec" src="img/empo-2.webp" alt="" aria-hidden="true" decoding="async">
+  <p class="kicker anim">Receso · <span data-min="Receso" data-unidad="minutos">15 minutos</span></p>
+  <h1 class="titulo-xl anim" style="--d:1">Volvemos en…</h1>
+  <div class="cuenta grande anim" style="--d:2" data-bloque="Receso" data-rotulo="Receso" data-sonido></div>
+  <p class="lead anim" style="--d:3">Al volver: qué automatizar, un flujo simple y quién lo revisa</p>
+  <img class="logo-espera anim" style="--d:4" src="img/etech-logo-latido.svg" alt="Empoderatech">
+  <aside class="notas"><p>Inicia la cuenta (clic o tecla T), di que vuelven a las 20:20 y deja esta lámina a la vista. Para la segunda parte conviene tener abierto un computador: Make se arma mejor ahí.</p></aside>
+</section>
+
+<section class="slide seccion v3-sec " data-titulo="Potencial de automatización" data-parte="M5 · Tema 1 · Potencial de automatización" data-pie="no">
+  <img class="fondo-img v3-sec-img" src="img/banner-modulo-5.jpg" alt="">
+  <div class="v3-sec-velo" aria-hidden="true"></div>
+  <div class="v3-aurora no-pptx" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sec-cont">
+    <p class="sec-num v3-num no-pptx anim" aria-hidden="true">05</p>
+    <div class="sec-txt">
+      <p class="kicker anim" style="--d:1">Módulo 5 · Tema 1</p>
+      <h1 class="titulo-xl anim" style="--d:2">Potencial de automatización</h1>
+      <p class="lead sec-pregunta anim" style="--d:3">¿Qué tarea repites tanto que te gustaría no volver a hacer?</p><p class="ps-chat sec-chat anim" style="--d:4"><svg class="i"><use href="#i-message-circle"/></svg><span>Responde en el chat</span></p>
+    </div>
+  </div>
+  <div class="v3-flotas"><span class="v3-flota" style="--k:0"><a class="lg" href="https://docs.google.com" target="_blank" rel="noopener" style="--c:#5B9BF8" title="Abrir Documentos"><span class="lg-ic"><img src="img/logos/googledocs.svg" alt=""></span><span class="lg-n">Documentos</span></a></span><span class="v3-flota" style="--k:1"><a class="lg" href="https://sheets.google.com" target="_blank" rel="noopener" style="--c:#34A853" title="Abrir Hojas de cálculo"><span class="lg-ic"><img src="img/logos/googlesheets.svg" alt=""></span><span class="lg-n">Hojas de cálculo</span></a></span></div>
+  <aside class="notas"><p><b>Abre con la pregunta:</b> que respondan en el chat; lee dos o tres respuestas y conversa un par de minutos antes de explicar.</p><p>Los logos de la derecha abren las herramientas del tema.</p></aside>
+</section>
+
+<section class="slide" data-titulo="¿Qué automatizo primero?" data-parte="M5 · Tema 1 · Potencial de automatización">
+  <header class="cab"><p class="kicker anim">Módulo 5 · Tema 1 · Potencial de automatización</p><h1 class="anim" style="--d:1">¿Qué automatizo primero?</h1></header>
+  <div class="dos-col crece" style="--cols:minmax(0,.9fr) minmax(0,1.1fr);--gap:30px;--alinea:center">
+    <div class="preguntas6 anim" style="--d:2">
+      <p class="mini-et">Impacto · tres preguntas</p>
+      <ul class="lista"><li>¿Se repite cada día o cada semana?</li><li>¿Me quita tiempo para algo más valioso?</li><li>¿Mejora algo para otras personas?</li></ul>
+      <p class="mini-et">Riesgo · tres preguntas</p>
+      <ul class="lista"><li>¿Usa datos personales o confidenciales?</li><li>Si sale mal, ¿afecta a una persona, a dinero o a un plazo?</li><li>¿Sería difícil notar el error a tiempo?</li></ul>
+    </div>
+    <div class="grid-2 matriz"><article class="card cuad si anim" style="--d:3"><span class="idea-ico">🚀</span><h3>Empieza aquí</h3><p>Impacto alto · riesgo bajo</p></article><article class="card cuad  anim" style="--d:4"><span class="idea-ico">👀</span><h3>Con supervisión</h3><p>Impacto alto · riesgo alto</p></article><article class="card cuad  anim" style="--d:5"><span class="idea-ico">🕒</span><h3>Si sobra tiempo</h3><p>Impacto bajo · riesgo bajo</p></article><article class="card cuad no anim" style="--d:6"><span class="idea-ico">⛔</span><h3>No automatices</h3><p>Impacto bajo · riesgo alto</p></article></div>
+  </div>
+  <div class="banda anim" style="--d:7"><span class="ico-b">✅</span><p><b>Dos o tres «sí» = alto.</b> Sirven las tareas que se repiten, siguen reglas y trabajan con información.</p></div>
+  <p class="fuente">Fuentes: University of Bath (s. f.), «Automation standards for Microsoft Power Automate».</p>
+  <aside class="notas"><p>Pide una tarea en el chat («registrar facturas», «agendar reuniones», «responder la misma consulta») y pásala en vivo por las seis preguntas. Ubícala en el cuadrante.</p><p>Es la actividad 5: tres tareas de su cargo, su impacto y su riesgo, su cuadrante y dos líneas sobre cuál va primero, con una razón de impacto y otra de riesgo. La que va primero es la que automatizan en el tema 2.</p></aside>
+</section>
+
+<section class="slide seccion v3-sec v3-sec-celdas" data-titulo="Flujos simples con IA" data-parte="M5 · Tema 2 · Flujos simples con IA" data-pie="no">
+  <img class="fondo-img v3-sec-img" src="img/banner-modulo-5.jpg" alt="">
+  <div class="v3-sec-velo" aria-hidden="true"></div>
+  <div class="v3-aurora no-pptx" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sec-cont">
+    <p class="sec-num v3-num no-pptx anim" aria-hidden="true">06</p>
+    <div class="sec-txt">
+      <p class="kicker anim" style="--d:1">Módulo 5 · Tema 2</p>
+      <h1 class="titulo-xl anim" style="--d:2">Flujos simples con IA</h1>
+      <p class="lead sec-pregunta anim" style="--d:3">¿Qué haces siempre en los mismos pasos?</p><p class="ps-chat sec-chat anim" style="--d:4"><svg class="i"><use href="#i-message-circle"/></svg><span>Responde en el chat</span></p>
+    </div>
+  </div>
+  <div class="v3-flotas"><span class="v3-flota" style="--k:0"><a class="lg" href="https://www.make.com" target="_blank" rel="noopener" style="--c:#A259FF" title="Abrir Make"><span class="lg-mono" aria-hidden="true">Mk</span><span class="lg-n">Make</span></a></span><span class="v3-flota" style="--k:1"><a class="lg" href="https://gemini.google.com/app" target="_blank" rel="noopener" style="--c:#A98BE0" title="Abrir Gemini"><span class="lg-ic"><img src="img/logos/googlegemini.svg" alt=""></span><span class="lg-n">Gemini</span></a></span><span class="v3-flota" style="--k:2"><a class="lg" href="https://chatgpt.com" target="_blank" rel="noopener" style="--c:#10A37F" title="Abrir ChatGPT"><span class="lg-mono" aria-hidden="true">GPT</span><span class="lg-n">ChatGPT</span></a></span><span class="v3-flota" style="--k:3"><a class="lg" href="https://sheets.google.com" target="_blank" rel="noopener" style="--c:#34A853" title="Abrir Hojas de cálculo"><span class="lg-ic"><img src="img/logos/googlesheets.svg" alt=""></span><span class="lg-n">Hojas de cálculo</span></a></span></div>
+  <aside class="notas"><p><b>Abre con la pregunta:</b> que respondan en el chat; lee dos o tres respuestas y conversa un par de minutos antes de explicar.</p><p>Los logos de la derecha abren las herramientas del tema.</p></aside>
+</section>
+
+<section class="slide" data-titulo="Un flujo de 3 a 5 pasos" data-parte="M5 · Tema 2 · Flujos simples con IA">
+  <header class="cab"><p class="kicker anim">Módulo 5 · Tema 2 · Flujos simples con IA</p><h1 class="anim" style="--d:1">Un flujo: cada paso recibe algo y entrega algo</h1></header>
+  <div class="dos-col crece" style="--cols:minmax(0,1.1fr) minmax(0,.9fr);--gap:30px;--alinea:center">
+    <ol class="h4-flujo anim" style="--d:2"><li class="h4-paso"><span class="h4-n">1</span><span class="h4-ico"><svg class="i"><use href="#i-clock"/></svg></span><div><p class="h4-t">Se inicia</p><p class="h4-d">Todos los días a las 16:00.</p></div></li><li class="h4-paso"><span class="h4-n">2</span><span class="h4-ico"><svg class="i"><use href="#i-table"/></svg></span><div><p class="h4-t">Lee la planilla</p><p class="h4-d">Nombre, correo y hora de cada persona.</p></div></li><li class="h4-paso"><span class="h4-n">3</span><span class="h4-ico"><svg class="i"><use href="#i-sparkles"/></svg></span><div><p class="h4-t">La IA redacta</p><p class="h4-d">Un mensaje por fila.</p></div></li><li class="h4-paso fin"><span class="h4-n">4</span><span class="h4-ico"><svg class="i"><use href="#i-mail"/></svg></span><div><p class="h4-t">Se envía</p><p class="h4-d">Un correo a cada uno.</p></div></li></ol>
+    <div class="anim" style="--d:3">
+      <p class="mini-et">Dónde se arma</p>
+      <div class="lg-fila"><a class="lg" href="https://www.make.com" target="_blank" rel="noopener" style="--c:#A259FF" title="Abrir Make"><span class="lg-mono" aria-hidden="true">Mk</span><span class="lg-n">Make</span></a><a class="lg" href="https://gemini.google.com/app" target="_blank" rel="noopener" style="--c:#A98BE0" title="Abrir Gemini"><span class="lg-ic"><img src="img/logos/googlegemini.svg" alt=""></span><span class="lg-n">Gemini</span></a><a class="lg" href="https://chatgpt.com" target="_blank" rel="noopener" style="--c:#10A37F" title="Abrir ChatGPT"><span class="lg-mono" aria-hidden="true">GPT</span><span class="lg-n">ChatGPT</span></a></div>
+      <p class="mono">Make en el computador · acciones programadas de Gemini o tareas programadas de ChatGPT en el celular.</p>
+    </div>
+  </div>
+  <div class="banda anim" style="--d:4"><span class="ico-b">🧪</span><p><b>Pruébalo para que falle:</b> una fila casi vacía muestra si la IA inventa. Ubica el paso, corrige y repite.</p></div>
+  <p class="fuente">Fuentes: Make (s. f.), «Pricing»; Zapier (2026), «Send data between steps by mapping fields».</p>
+  <aside class="notas"><p>Es el flujo de Rosa, la secretaria del centro médico del aula: recordatorios de hora. Muestra en vivo un flujo parecido en Make o una acción programada de Gemini.</p><p>Para la actividad 6: tabla de 3 a 5 pasos con lo que recibe y entrega cada uno, al menos un paso con IA y otro con correo, planilla o calendario; dos capturas (el flujo armado y un resultado) y una falla corregida.</p><p>Recuerda: conectar solo la cuenta de práctica y leer los permisos que pide. Si en su empresa hay una herramienta de automatización, preguntar antes a la jefatura.</p></aside>
+</section>
+
+<section class="slide vacia" data-titulo="Hack 3" data-parte="M5 · Tema 2 · Flujos simples con IA">
+  <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack 3 de 4</span> Módulo 5 · Tema 2</p><h1 class="anim" style="--d:1">Hack 3</h1></header>
+  <div class="vacio crece" aria-hidden="true"></div>
+  <aside class="notas"><p>Lámina reservada para el hack 3 (Módulo 5 · Tema 2). Por definir.</p></aside>
+</section>
+
+<section class="slide seccion v3-sec v3-sec-negra" data-titulo="Supervisión humana y riesgos" data-parte="M5 · Tema 3 · Supervisión humana y riesgos" data-pie="no">
+  <img class="fondo-img v3-sec-img" src="img/banner-modulo-5.jpg" alt="">
+  <div class="v3-sec-velo" aria-hidden="true"></div>
+  <div class="v3-aurora no-pptx" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="sec-cont">
+    <p class="sec-num v3-num no-pptx anim" aria-hidden="true">07</p>
+    <div class="sec-txt">
+      <p class="kicker anim" style="--d:1">Módulo 5 · Tema 3</p>
+      <h1 class="titulo-xl anim" style="--d:2">Supervisión humana y riesgos</h1>
+      <p class="lead sec-pregunta anim" style="--d:3">¿Qué no dejarías nunca que una máquina envíe sola?</p><p class="ps-chat sec-chat anim" style="--d:4"><svg class="i"><use href="#i-message-circle"/></svg><span>Responde en el chat</span></p>
+    </div>
+  </div>
+  <div class="v3-flotas"><span class="v3-flota" style="--k:0"><a class="lg" href="https://www.make.com" target="_blank" rel="noopener" style="--c:#A259FF" title="Abrir Make"><span class="lg-mono" aria-hidden="true">Mk</span><span class="lg-n">Make</span></a></span><span class="v3-flota" style="--k:1"><a class="lg" href="https://mail.google.com" target="_blank" rel="noopener" style="--c:#EA4335" title="Abrir Gmail"><span class="lg-ic"><img src="img/logos/gmail.svg" alt=""></span><span class="lg-n">Gmail</span></a></span></div>
+  <aside class="notas"><p><b>Abre con la pregunta:</b> que respondan en el chat; lee dos o tres respuestas y conversa un par de minutos antes de explicar.</p><p>Los logos de la derecha abren las herramientas del tema.</p></aside>
+</section>
+
+<section class="slide" data-titulo="¿Dónde revisa una persona?" data-parte="M5 · Tema 3 · Supervisión humana y riesgos">
+  <header class="cab"><p class="kicker anim">Módulo 5 · Tema 3 · Supervisión humana · Vota en el chat</p><h1 class="anim" style="--d:1">En el flujo de Rosa, ¿dónde pondrías el control?</h1></header>
+  <article class="card contra-reloj votacion crece anim" style="--d:2" data-segundos="20">
+    <div class="opciones">
+      <button type="button" class="opcion"><span class="op-l">A</span><span class="op-t">Al final del día, revisando los correos ya enviados.</span></button>
+      <button type="button" class="opcion" data-correcta><span class="op-l">B</span><span class="op-t">Entre «la IA redacta» y «se envía»: una persona aprueba antes de que salga.</span></button>
+      <button type="button" class="opcion"><span class="op-l">C</span><span class="op-t">En ninguna parte: si la planilla está bien, el flujo está bien.</span></button>
+    </div>
+    <div class="respuesta" hidden><p class="veredicto-chip chip-si">La B</p><p class="explica">Lo que sale hacia otras personas se revisa antes de salir. Un error en la planilla se repite en cada correo.</p></div>
+  </article>
+  <p class="fuente">Fuentes: NIST (2024), «AI risk management framework: Generative AI profile»; Grupo independiente de expertos de alto nivel sobre IA (2019), «Directrices éticas para una IA fiable».</p>
+  <aside class="notas"><p>Inicia el reloj (clic o T) y pide que voten A, B o C. Marca la que eligió la mayoría.</p><p>Explica el error en cadena: si la planilla trae una hora mal escrita, la IA la copia en el recordatorio y el correo la envía a todos. La A llega tarde (ya salió); la C confía en un solo punto.</p><p>Para la actividad 7: una fila por paso con qué puede salir mal, tipo de riesgo (error en cadena, privacidad o sesgo) y si es bajo o alto; cada riesgo alto con su control y su responsable.</p></aside>
+</section>
+
+<section class="slide" data-titulo="Si el flujo falla" data-parte="M5 · Tema 3 · Supervisión humana y riesgos">
+  <header class="cab"><p class="kicker anim">Módulo 5 · Tema 3 · Plan de contingencia</p><h1 class="anim" style="--d:1">Si el flujo falla: seis respuestas</h1></header>
+  <div class="grid-3 crece"><article class="card idea anim" style="--d:2"><span class="idea-ico">🔔</span><p><b>Cómo lo notas</b></p></article><article class="card idea anim" style="--d:3"><span class="idea-ico">⏸️</span><p><b>Cómo lo detienes</b></p></article><article class="card idea anim" style="--d:4"><span class="idea-ico">✍️</span><p><b>Cómo sigues a mano</b></p></article><article class="card idea anim" style="--d:5"><span class="idea-ico">♻️</span><p><b>Cómo recuperas lo que falló</b></p></article><article class="card idea anim" style="--d:6"><span class="idea-ico">📣</span><p><b>A quién avisas</b></p></article><article class="card idea anim" style="--d:7"><span class="idea-ico">🧑‍⚖️</span><p><b>Qué persona decide</b></p></article></div>
+  <div class="banda anim" style="--d:8"><span class="ico-b">⚠️</span><p><b>Seguir a mano es sin la herramienta que falló.</b> Y quien decide es una persona con cargo, no «el equipo» ni «el sistema».</p></div>
+  <p class="fuente">Fuentes: NIST (2024), «AI risk management framework: Generative AI profile».</p>
+  <aside class="notas"><p>Pide que respondan en el chat, para el flujo de Rosa, la pregunta 3: ¿cómo siguen los recordatorios mañana si el flujo se cae? (Por ejemplo: la secretaria llama a los pacientes de la planilla impresa.)</p><p>Son las seis respuestas cortas del plan de contingencia de la actividad 7. Debajo de la tabla van dos líneas sobre el efecto de los controles: qué errores detendrían y si valen el tiempo que piden.</p></aside>
+</section>
+
+<section class="slide vacia" data-titulo="Hack 4" data-parte="M5 · Tema 3 · Supervisión humana y riesgos">
+  <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack 4 de 4</span> Módulo 5 · Tema 3</p><h1 class="anim" style="--d:1">Hack 4</h1></header>
+  <div class="vacio crece" aria-hidden="true"></div>
+  <aside class="notas"><p>Lámina reservada para el hack 4 (Módulo 5 · Tema 3). Por definir.</p></aside>
+</section>
+
+<section class="slide v3-mis" data-titulo="Misión: entregas del módulo 5" data-parte="Salas 2 · Entregas del módulo 5">
+  <header class="cab"><p class="kicker">Salas · Módulo 5 · 3 actividades, una por tema · Clic en cada una</p><h1>Misión: tus tres entregas del módulo 5</h1></header>
+  <div class="grid-3 crece">
+    <article class="card tarjeta-ico mis4 v3-mis-b anim" style="--d:1" role="button" tabindex="0" data-popup="act-5-1" aria-label="Actividad 1: La matriz de tu propio cargo. Abrir qué hacer, qué entregar y dónde se sube"><span class="pipe-ico"><svg class="i"><use href="#i-table"/></svg></span><p class="mis4-n">Actividad 1</p><h3>La matriz de tu propio cargo</h3><ul><li>Elige 3 tareas de tu cargo que se repiten, siguen reglas y trabajan con información.</li></ul><span class="v3-mis-ver"><svg class="i"><use href="#i-mouse-pointer-click"/></svg>Abrir la actividad</span></article><article class="card tarjeta-ico mis4 v3-mis-b anim" style="--d:2" role="button" tabindex="0" data-popup="act-5-2" aria-label="Actividad 2: Un flujo para una tarea de tu cargo. Abrir qué hacer, qué entregar y dónde se sube"><span class="pipe-ico"><svg class="i"><use href="#i-workflow"/></svg></span><p class="mis4-n">Actividad 2</p><h3>Un flujo para una tarea de tu cargo</h3><ul><li>Elige una tarea de tu cargo que se repita (puede ser la que priorizaste en la matriz).</li></ul><span class="v3-mis-ver"><svg class="i"><use href="#i-mouse-pointer-click"/></svg>Abrir la actividad</span></article><article class="card tarjeta-ico mis4 v3-mis-b anim" style="--d:3" role="button" tabindex="0" data-popup="act-5-3" aria-label="Actividad 3: Supervisión y contingencia para tu flujo. Abrir qué hacer, qué entregar y dónde se sube"><span class="pipe-ico"><svg class="i"><use href="#i-shield-check"/></svg></span><p class="mis4-n">Actividad 3</p><h3>Supervisión y contingencia para tu flujo</h3><ul><li>Usa tu flujo del tema 2 o el de Rosa.</li></ul><span class="v3-mis-ver"><svg class="i"><use href="#i-mouse-pointer-click"/></svg>Abrir la actividad</span></article>
+  </div>
+  <div class="mis4-pie anim" style="--d:5">
+    <p><svg class="i"><use href="#i-clock"/></svg><span>63 minutos: unos 21 por actividad</span></p>
+    <div class="acciones"><a class="btn" href="https://formacion.empoderatech.com/course/view.php?id=2" target="_blank" rel="noopener"><svg class="i"><use href="#i-graduation-cap"/></svg><span>Abrir el aula</span></a><a class="btn sec" href="https://gemini.google.com/app" target="_blank" rel="noopener"><img class="btn-logo" src="img/gemini.svg" alt=""><span>Abrir Gemini</span></a></div>
+  </div>
+  <p class="mis4-roles">En la sala: una persona facilita, otra comparte su avance y otra revisa con la rúbrica.</p>
+  <template id="pop-act-5-1"><div class="pop-ancho pa">
+    <p class="kicker">Actividad 5 de 7 · Módulo 5 · Tema 1 · Potencial de automatización</p>
+    <h3>La matriz de tu propio cargo</h3>
+    <ol class="pa-pasos">
+      <li><p class="pa-et"><b>1</b>Qué hacer</p><ol class="pa-lista"><li>Elige 3 tareas de tu cargo que se repiten, siguen reglas y trabajan con información. Escríbelas con verbo y objeto.</li><li>Para cada una, responde sí o no a las 3 preguntas de impacto y a las 3 de riesgo. Dos o tres «sí» = alto.</li><li>Arma la matriz: una fila por tarea con su impacto, su riesgo y su cuadrante.</li><li>Debajo, 2 líneas: qué tarea va primero, con su cuadrante, una razón de impacto y otra de riesgo.</li></ol>
+        <a class="btn sec" href="plantillas/entrega-m5-1.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-pen-line"/></svg><span>Abrir la plantilla guiada</span></a></li>
+      <li><p class="pa-et"><b>2</b>Qué entregar</p><p class="pa-txt">Una <b>matriz con 3 tareas</b> de tu cargo, con impacto, riesgo y cuadrante, y <b>2 líneas</b> que justifican cuál va primero. <b>1 página</b>, en <b>PDF o Word</b>.</p><div class="act-crs"><p class="mini-et">Cómo se evalúa · se aprueba con 60 puntos</p><span class="act-cr"><b>45 %</b>3 tareas de tu cargo, con verbo y objeto, que se repiten, siguen reglas y usan información.</span><span class="act-cr"><b>45 %</b>Cada tarea con impacto, riesgo y cuadrante coherente, y 2 líneas con una razón de impacto y otra de riesgo.</span><span class="act-cr"><b>10 %</b>Sin nombres, RUT, montos ni documentos reales.</span></div><div class="pa-tips"><p class="mini-et">Tips</p><ul><li>«Registrar facturas» sirve; «administración» no: es un área, no una tarea.</li><li>Lo que va primero suele estar en «Empieza aquí»: impacto alto y riesgo bajo.</li><li>Esta tarea es la que automatizas en el tema 2.</li></ul></div></li>
+      <li><p class="pa-et"><b>3</b>Dónde se sube</p><p class="pa-ruta">Módulo 5 → Tema 1 → «Entrega y revisión docente»</p><p class="pa-txt">Ahí: «Agregar entrega» → adjunta tu archivo → «Guardar cambios». Con datos reales queda en 0 puntos y se reenvía.</p></li>
+    </ol>
+  </div></template><template id="pop-act-5-2"><div class="pop-ancho pa">
+    <p class="kicker">Actividad 6 de 7 · Módulo 5 · Tema 2 · Flujos simples con IA</p>
+    <h3>Un flujo para una tarea de tu cargo</h3>
+    <ol class="pa-pasos">
+      <li><p class="pa-et"><b>1</b>Qué hacer</p><ol class="pa-lista"><li>Elige una tarea de tu cargo que se repita (puede ser la que priorizaste en la matriz).</li><li>Diséñala en una tabla de 3 a 5 pasos, con lo que recibe y entrega cada uno: uno con IA y otro con correo, planilla o calendario.</li><li>Constrúyela y hazla correr: Make en el computador; en el celular, acciones programadas de Gemini o tareas programadas de ChatGPT. Toma 2 capturas.</li><li>Pruébala con un caso pensado para que falle, ubica el paso, corrige la causa y repite la prueba.</li></ol>
+        <a class="btn sec" href="plantillas/entrega-m5-2.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-pen-line"/></svg><span>Abrir la plantilla guiada</span></a></li>
+      <li><p class="pa-et"><b>2</b>Qué entregar</p><p class="pa-txt">Una <b>tabla de 3 a 5 pasos</b>, <b>2 capturas</b> (el flujo armado y un resultado) y <b>una falla corregida</b>: qué probaste, qué falló, en qué paso, qué cambiaste y cómo salió. <b>1 a 2 páginas</b>, en <b>PDF o Word</b>.</p><div class="act-crs"><p class="mini-et">Cómo se evalúa · se aprueba con 60 puntos</p><span class="act-cr"><b>45 %</b>De 3 a 5 pasos con lo que recibe y entrega cada uno; las capturas muestran el flujo y una ejecución.</span><span class="act-cr"><b>45 %</b>Describes la prueba, la falla, el paso, el cambio y el resultado al repetir.</span><span class="act-cr"><b>10 %</b>Tabla y capturas solo con datos inventados.</span></div><div class="pa-tips"><p class="mini-et">Tips</p><ul><li>Conecta solo tu cuenta de práctica y lee qué permisos pide antes de aceptar.</li><li>Un caso casi vacío es la mejor prueba: muestra si la IA inventa.</li><li>Si nada funciona en tu plan gratuito, pregunta en el foro del módulo antes de entregar.</li></ul></div></li>
+      <li><p class="pa-et"><b>3</b>Dónde se sube</p><p class="pa-ruta">Módulo 5 → Tema 2 → «Entrega y revisión docente»</p><p class="pa-txt">Ahí: «Agregar entrega» → adjunta tu archivo → «Guardar cambios». Con datos reales queda en 0 puntos y se reenvía.</p></li>
+    </ol>
+  </div></template><template id="pop-act-5-3"><div class="pop-ancho pa">
+    <p class="kicker">Actividad 7 de 7 · Módulo 5 · Tema 3 · Supervisión humana y riesgos</p>
+    <h3>Supervisión y contingencia para tu flujo</h3>
+    <ol class="pa-pasos">
+      <li><p class="pa-et"><b>1</b>Qué hacer</p><ol class="pa-lista"><li>Usa tu flujo del tema 2 o el de Rosa. Arma una tabla con una fila por paso: qué puede salir mal, tipo de riesgo y si es bajo o alto.</li><li>A cada riesgo alto, un punto de control: dónde revisa una persona y quién es responsable.</li><li>Plan de contingencia en seis respuestas: cómo lo notas, cómo lo detienes, cómo sigues a mano, cómo recuperas, a quién avisas y quién decide.</li><li>Debajo, 2 líneas: qué errores detendrían tus controles y si valen el tiempo que piden.</li></ol>
+        <a class="btn sec" href="plantillas/entrega-m5-3.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-pen-line"/></svg><span>Abrir la plantilla guiada</span></a></li>
+      <li><p class="pa-et"><b>2</b>Qué entregar</p><p class="pa-txt">Una <b>tabla de puntos de control</b> según el riesgo, un <b>plan de contingencia</b> y <b>2 líneas</b> sobre el efecto de los controles. <b>1 página</b>, en <b>PDF o Word</b>.</p><div class="act-crs"><p class="mini-et">Cómo se evalúa · se aprueba con 60 puntos</p><span class="act-cr"><b>45 %</b>Cada paso cubierto; cada riesgo alto con su control y su responsable; 2 líneas sobre el efecto.</span><span class="act-cr"><b>45 %</b>Plan con acciones concretas para las seis preguntas.</span><span class="act-cr"><b>10 %</b>Solo datos inventados; responsables con su cargo.</span></div><div class="pa-tips"><p class="mini-et">Tips</p><ul><li>Lo que sale hacia otras personas se revisa antes de salir.</li><li>«El equipo» o «el sistema» no son responsables: nombra un cargo.</li><li>Seguir a mano significa sin la herramienta que falló.</li></ul></div></li>
+      <li><p class="pa-et"><b>3</b>Dónde se sube</p><p class="pa-ruta">Módulo 5 → Tema 3 → «Entrega y revisión docente»</p><p class="pa-txt">Ahí: «Agregar entrega» → adjunta tu archivo → «Guardar cambios». Con datos reales queda en 0 puntos y se reenvía.</p></li>
+    </ol>
+  </div></template>
+  <aside class="notas"><p>Clic en cada tarjeta: se abre qué hacer (los pasos del aula), qué entregar (formato y extensión), cómo se evalúa, tips y dónde se sube. Recórrelas todas antes de abrir las salas.</p><p>Módulo 5: la tarea de la matriz es la del flujo, y el flujo es el que se controla en la actividad 7. Quien no logre armar el flujo puede hacer la actividad 7 con el flujo de Rosa.</p></aside>
+</section>
+
+<section class="slide" data-titulo="Abre tus plantillas: módulo 5" data-parte="Salas 2 · Entregas del módulo 5">
+  <div class="abre">
+    <div class="col">
+      <p class="kicker anim">Salas · Entregas del módulo 5</p>
+      <h1 class="titulo-xl anim" style="--d:1">Abre tus plantillas</h1>
+      <p class="lead anim" style="--d:2">Cada una dice <b>qué pide la actividad, cómo se entrega y cómo se evalúa</b>, con tips, un ejemplo y el prompt listo.</p>
+      <a class="url-grande anim" style="--d:2" href="plantillas/" target="_blank" rel="noopener"><svg class="i"><use href="#i-link"/></svg><span>esta presentación → /plantillas</span></a>
+      <p class="ds-pasos anim" style="--d:3">Se suben en el aula: <b>Módulo 5 → su tema → «Entrega y revisión docente»</b> → «Agregar entrega» → «Guardar cambios».</p>
+      <div class="acciones anim" style="--d:3"><a class="btn" href="plantillas/entrega-m5-1.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-pen-line"/></svg><span>Actividad 1</span></a><a class="btn sec" href="plantillas/entrega-m5-2.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-pen-line"/></svg><span>Actividad 2</span></a><a class="btn" href="plantillas/entrega-m5-3.html" target="_blank" rel="noopener"><svg class="i"><use href="#i-pen-line"/></svg><span>Actividad 3</span></a></div>
+    </div>
+  </div>
+  <aside class="notas"><p>Muestra una plantilla en vivo: el primer paso «Lo que pide esta actividad» (requisitos, formato, rúbrica y tips), el ejemplo en gris, los datos de prueba, el prompt con «Copiar y abrir Gemini», la cuenta regresiva y la descarga en Word o PDF. Lo que escriben queda solo en su navegador.</p><p>En el módulo 5 la plantilla arma el documento completo de cada entrega; las capturas del flujo se pegan en el Word descargado.</p></aside>
+</section>
+
+<section class="slide" data-titulo="A trabajar: módulo 5" data-parte="Salas 2 · Entregas del módulo 5">
+  <div class="dos-col crece" style="--cols:minmax(0,1fr) 470px;--gap:44px;--alinea:center">
+    <div class="col">
+      <p class="kicker anim">Salas · Entregas del módulo 5</p>
+      <h1 class="anim" style="--d:1">A trabajar: módulo 5</h1>
+      <div class="dos-ent cuatro-ent anim" style="--d:2"><div class="de-ent"><p class="de-t"><span>1</span>La matriz de tu propio cargo</p></div><div class="de-ent"><p class="de-t"><span>2</span>Un flujo para una tarea de tu cargo</p></div><div class="de-ent"><p class="de-t"><span>3</span>Supervisión y contingencia para tu flujo</p></div></div>
+      <div class="chat anim" style="--d:3"><svg class="i"><use href="#i-message-circle"/></svg><span>Unos 20 minutos por actividad. ¿Te trabaste? Escribe en el chat.</span></div>
+    </div>
+    <div class="cuenta anim" style="--d:2" data-minutos="60" data-rotulo="Entregas del módulo 5" data-sonido></div>
+  </div>
+  <aside class="notas"><p>Abre las salas e inicia la cuenta de 60 minutos (clic o tecla T). Pasa por las salas.</p><p>Avisa por difusión cada 20 minutos para pasar a la siguiente actividad. Lo que no alcancen a terminar se termina y se sube durante la semana.</p></aside>
+</section>
+
+<section class="slide" data-titulo="Plenaria: módulo 5" data-parte="Plenaria 2">
+  <header class="cab"><p class="kicker">Plenaria · Entregas del módulo 5</p><h1>¿Qué descubrió tu sala?</h1></header>
+  <div class="grid-3 crece"><article class="card tarjeta-q anim" style="--d:1"><span class="tq-ico">🧮</span><p>¿Qué tarea quedó en «Empieza aquí»?</p></article><article class="card tarjeta-q anim" style="--d:2"><span class="tq-ico">🧪</span><p>¿Qué falla encontraste en tu flujo?</p></article><article class="card tarjeta-q anim" style="--d:3"><span class="tq-ico">🧑‍⚖️</span><p>¿Dónde pusiste a una persona a revisar?</p></article></div>
+  <aside class="notas"><p>Pide dos o tres voluntarios que compartan pantalla. Repite con tus palabras lo que dijo cada uno y conéctalo con la rúbrica.</p></aside>
+</section>
+
+<section class="slide p3" data-titulo="Lo que nos llevamos" data-parte="Cierre">
+  <header class="cab"><p class="kicker">Cierre</p><h1>Lo que nos llevamos</h1></header>
+  <div class="grid-3 crece">
+    <article class="card idea anim" style="--d:1"><span class="idea-ico">📜</span><p><b>Gratis no es libre:</b> lee la licencia y anota la fecha.</p></article>
+    <article class="card idea anim" style="--d:2"><span class="idea-ico">🎬</span><p><b>Una campaña, cuatro piezas:</b> mensaje claro, sin sesgos y con consentimiento.</p></article>
+    <article class="card idea anim" style="--d:3"><span class="idea-ico">🧑‍⚖️</span><p><b>Automatiza lo que se repite</b> y deja a una persona donde sale algo hacia otros.</p></article>
+  </div>
+  <div class="ticket anim" style="--d:4"><span class="ticket-ico">📝</span><div><p class="ticket-et">Encargo para el próximo taller · anótalo</p><p class="ticket-q">Termina y sube tus siete entregas. El taller 4 (módulo 6) parte con esta pregunta: ¿qué tarea de tu cargo mejorarías con IA en tu proyecto final?</p></div></div>
+  <aside class="notas"><p>Di la fecha límite para subir las entregas (por confirmar con la coordinación). El encargo no va al chat: que cada persona lo anote. El taller 4 parte con esa pregunta: el diagnóstico del proyecto del módulo 6 sale de la matriz y del flujo de hoy.</p></aside>
+</section>
+
+<section class="slide v3-gracias" data-titulo="¡Muchas gracias!" data-parte="Cierre" data-pie="no">
+  <div class="v3-aurora no-pptx" aria-hidden="true"><i></i><i></i><i></i></div>
+  <img class="empo empo-gr" src="img/empo-1.webp" alt="" aria-hidden="true" decoding="async">
+  <div class="v3-gr">
+    <video class="v3-gr-logo solo-web" data-video-lamina autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="video/etech-logo-encendido.webm" type="video/webm"></video>
+    <img class="v3-intro-fijo v3-gr-fijo" src="img/etech-logo-encendido-blanco.svg" alt="Empoderatech">
+    <h1 class="v3-gr-t" aria-label="¡Gracias!"><span style="--k:0">¡</span><span style="--k:1">G</span><span style="--k:2">r</span><span style="--k:3">a</span><span style="--k:4">c</span><span style="--k:5">i</span><span style="--k:6">a</span><span style="--k:7">s</span><span style="--k:8">!</span></h1>
+    <p class="v3-gr-s anim" style="--d:4">Hoy creaste piezas y automatizaste una tarea con IA. <b>Mañana, en tu trabajo.</b></p>
+    <div class="v3-gr-eq anim" style="--d:5"><img src="img/equipo-natalia.jpg" alt="Natalia Hernández" style="--k:0"><img src="img/equipo-liss.jpg" alt="Liss Falcón" style="--k:1"><img src="img/equipo-kervy.jpg" alt="Kervy" style="--k:2"><img src="img/equipo-luis.jpg" alt="Luis" style="--k:3"><img src="img/equipo-anyeli.jpg" alt="Anyeli" style="--k:4"><span>El equipo de Empoderatech</span></div>
+    <p class="v3-intro-f anim" style="--d:6"><svg class="i"><use href="#i-calendar"/></svg><span>Nos vemos en el taller 4 · Módulo 6: tu proyecto</span></p>
+    <p class="ps-chat anim" style="--d:7"><svg class="i"><use href="#i-message-circle"/></svg><span>Despídete con un emoji que diga cómo te vas</span></p>
+  </div>
+  <aside class="notas"><p>Agradece y recuerda subir las siete actividades al aula. Confirma la fecha del taller 4. Pide el emoji de despedida y lee algunos en voz alta.</p></aside>
+</section>
+
+<section class="slide" data-titulo="Referencias (1 de 2)" data-parte="Cierre">
+  <header class="cab"><p class="kicker">Referencias · APA 7</p><h1>Referencias (1 de 2)</h1></header>
+  <ol class="refs crece"><li>Canva. (s. f.). <i>Comprender el uso de la IA</i>. <a href="https://www.canva.com/es_es/help/ai-access/" target="_blank" rel="noopener">https://www.canva.com/es_es/help/ai-access/</a></li><li>Creative Commons. (s. f.). <i>About CC licenses</i>. <a href="https://creativecommons.org/share-your-work/cclicenses/" target="_blank" rel="noopener">https://creativecommons.org/share-your-work/cclicenses/</a></li><li>ElevenLabs. (s. f.). <i>Can I publish the content I generate on the platform?</i> <a href="https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform" target="_blank" rel="noopener">https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform</a></li><li>ElevenLabs. (2026, 9 de octubre). <i>Prohibited use policy</i>. <a href="https://elevenlabs.io/use-policy" target="_blank" rel="noopener">https://elevenlabs.io/use-policy</a></li><li>Google. (2026, 23 de octubre). <i>Guía de atributos de imágenes y mensajes (Vertex AI)</i>. Google Cloud. <a href="https://docs.cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide?hl=es-419" target="_blank" rel="noopener">https://docs.cloud.google.com/vertex-ai/generative-ai/docs/image/img-gen-prompt-guide?hl=es-419</a></li><li>Grupo independiente de expertos de alto nivel sobre inteligencia artificial. (2019). <i>Directrices éticas para una IA fiable</i>. Comisión Europea. <a href="https://ec.europa.eu/newsroom/dae/document.cfm?doc_id=60423" target="_blank" rel="noopener">https://ec.europa.eu/newsroom/dae/document.cfm?doc_id=60423</a></li><li>Make. (s. f.). <i>Pricing</i>. <a href="https://www.make.com/pricing" target="_blank" rel="noopener">https://www.make.com/pricing</a></li></ol>
+  <aside class="notas"><p>Fuentes citadas en las láminas, las mismas de las prácticas del aula.</p></aside>
+</section>
+
+<section class="slide" data-titulo="Referencias (2 de 2)" data-parte="Cierre">
+  <header class="cab"><p class="kicker">Referencias · APA 7</p><h1>Referencias (2 de 2)</h1></header>
+  <ol class="refs crece"><li>Microsoft. (s. f.). <i>Preguntas frecuentes sobre Microsoft Designer</i>. Microsoft Support. <a href="https://support.microsoft.com/en-us/designer/frequently-asked-questions-about-microsoft-designer" target="_blank" rel="noopener">https://support.microsoft.com/en-us/designer/frequently-asked-questions-about-microsoft-designer</a></li><li>National Institute of Standards and Technology. (2024). <i>Artificial intelligence risk management framework: Generative artificial intelligence profile (NIST AI 600-1)</i>. <a href="https://doi.org/10.6028/NIST.AI.600-1" target="_blank" rel="noopener">https://doi.org/10.6028/NIST.AI.600-1</a></li><li>OMPI. (2024). <i>IA generativa: cómo abordar la propiedad intelectual (RN2024-8ES)</i>. <a href="https://doi.org/10.34667/tind.49471" target="_blank" rel="noopener">https://doi.org/10.34667/tind.49471</a></li><li>Universidad Simón Bolívar. (s. f.). <i>Guía para la creación de videos educativos</i>. <a href="https://unisimon.edu.co/showimagen/v/Comunicaciones/20200925103940_0.pdf" target="_blank" rel="noopener">https://unisimon.edu.co/showimagen/v/Comunicaciones/20200925103940_0.pdf</a></li><li>University of Bath. (s. f.). <i>Automation standards for Microsoft Power Automate</i>. <a href="https://bath.ac.uk/guides/automation-standards-for-microsoft-power-automate" target="_blank" rel="noopener">https://bath.ac.uk/guides/automation-standards-for-microsoft-power-automate</a></li><li>Zapier. (2026, 18 de junio). <i>Send data between steps by mapping fields</i>. Zapier Help Center. <a href="https://help.zapier.com/hc/en-us/articles/8496343026701" target="_blank" rel="noopener">https://help.zapier.com/hc/en-us/articles/8496343026701</a></li></ol>
+  <aside class="notas"><p>Fuentes citadas en las láminas, las mismas de las prácticas del aula.</p></aside>
+</section>
+
+
+</div>
+</main>
+
+
+<!-- ÍCONOS DE LAS LÁMINAS. Van al final para que el archivo se lea sin tropezar con esta línea larga.
+     No se escriben a mano: los arma «python scripts/iconos.py CARPETA» con los que usen las láminas. -->
+<!-- Íconos que usan las experiencias desde su JavaScript: <use href="#i-folder-open"/> <use href="#i-graduation-cap"/> <use href="#i-upload"/> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><!--ICONOS--><symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2" /> <path d="M14 2v2" /> <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /> <path d="M6 2v2" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-folder-open" viewBox="0 0 24 24"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2" /></symbol><symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></symbol><symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /> <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></symbol><symbol id="i-mouse-pointer-click" viewBox="0 0 24 24"><path d="M14 4.1 12 6" /> <path d="m5.1 8-2.9-.8" /> <path d="m6 12-1.9 2" /> <path d="M7.2 2.2 8 5.1" /> <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" /></symbol><symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8" /> <path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /></symbol><symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4" /> <path d="M3 11v-1a4 4 0 0 1 4-4h14" /> <path d="m7 22-4-4 4-4" /> <path d="M21 13v1a4 4 0 0 1-4 4H3" /></symbol><symbol id="i-scan-eye" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <circle cx="12" cy="12" r="1" /> <path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0" /></symbol><symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-table" viewBox="0 0 24 24"><path d="M12 3v18" /> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" /></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /> <path d="m17 8-5-5-5 5" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol><symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /> <rect x="2" y="6" width="14" height="12" rx="2" /></symbol><symbol id="i-workflow" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2" /> <path d="M7 11v4a2 2 0 0 0 2 2h4" /> <rect width="8" height="8" x="13" y="13" rx="2" /></symbol><!--/ICONOS--></svg>
+
+<noscript><p style="position:fixed;left:16px;bottom:16px;z-index:40;padding:10px 14px;border-radius:12px;background:#BE3455;color:#fff;font:600 14px Montserrat,sans-serif">Activa JavaScript para navegar la presentación.</p></noscript>
+</body>
+</html>
