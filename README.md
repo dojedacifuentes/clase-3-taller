@@ -1,6 +1,6 @@
 # Taller 3 · Crear contenido y automatizar con IA (módulos 4 y 5)
 
-Curso «IA generativa para entornos laborales» (Empoderatech). Lunes 14-12-2026, de 18:00 a 22:00. Tiene 48 láminas y
+Curso «IA generativa para entornos laborales» (Empoderatech). Lunes 14-12-2026, de 18:00 a 22:00. Tiene 51 láminas y
 7 entregas. Está hecho con la skill `presentacion-web-clase`, sobre el motor y el diseño de la clase 2.
 
 ## Cómo se arma
@@ -28,18 +28,48 @@ python datos/armar.py        # rehace index.html (y los íconos)
 - **Sin logos de herramientas.**
 - **EMPO**, la mascota, aparece de forma discreta en las láminas «Por dentro», en «Abre tus plantillas», en el receso
   y en los videos.
-- **Minitutorial en video** (`video/`): uno base de 41 s (cómo subir una entrega) y un tramo de 14 s por actividad
-  (dónde está y qué archivos se suben). Están hechos con capturas reales del aula en vista de estudiante, sin datos
+- **Minitutorial en video** (`video/`): uno base de unos 41 s (cómo subir una entrega) y uno por actividad (unos 45 s)
+  con el enunciado del aula, el recorrido, lo que se sube y lo que no, dónde está en el aula y la subida de sus archivos.
+  EMPO los presenta. Están hechos con capturas reales del aula en vista de estudiante, sin datos
   personales. Se rehacen con `python tutorial/render.py` (necesita la vista previa en el puerto 3117); el montaje está
   en `tutorial/montaje.html` y los textos y movimientos, en `tutorial/guiones.js`.
 
+## Tercera versión (09-12, noche): más explícito y gráfico
+
+- **Una sola fuente para cada entrega:** `datos/recorridos.py`. Tiene el enunciado del aula, el recorrido (qué se
+  hace en la plantilla, qué en otra herramienta y qué en el aula), lo que se sube y lo que no, y las herramientas con su
+  minitutorial (pasos con los nombres de los botones). Escribe `plantillas/recorridos.js`. Lo usan las ventanas de las
+  misiones, el paso «Lo que pide» y el último paso de cada plantilla, las tarjetas y la sección «Herramientas» del índice,
+  y los videos. Los estilos están en `css/recorrido.css`.
+- **Minitutoriales de herramientas:** Gemini, Canva, ElevenLabs (voz y música), CapCut, NotebookLM (de minuta a video),
+  Make y Hojas de cálculo. Están en las plantillas, en las misiones y en las láminas de flujo de trabajo («Del prompt al
+  afiche», «Escribe para el oído», «Un clip de 60 segundos» y el simulador del flujo). Son guías paso a paso, no capturas.
+- **Portadillas vivas:** la imagen entra desde el negro, el objeto flota nítido delante del fondo desenfocado, con halo,
+  barrido de luz y paralaje con el mouse.
+- **Lámina 3 · Noticias de la semana:** vacía, solo con el título.
+- Videos a 30 cuadros, con transiciones suaves; las animaciones de las tarjetas siguen el tiempo del video.
+
+## Cuarta versión (09-12, noche): hacks, estadísticas, clonación e imágenes
+
+- **Hacks llenos** (`datos/hacks.py`, `css/hacks.css`, `js/hacks.js`), cada uno con un formato distinto:
+  1. comparador deslizable del mismo prompt en Nano Banana 3 y GPT Image 2.6, con fichas de motores;
+  2. tres flujos de idea a video en pestañas (clip de producto, avatar con bucle de aprobación, de minuta a video);
+  3. cuatro IA en cadena (ChatGPT → Claude → Gemini audita → Claude Code + MCP → persona → programador), el repositorio
+     con la skill y el panel de estados: un proceso repetible;
+  4. auditoría cruzada con simulación de un error evidente y uno sutil.
+- **¿Por qué aprender esto?** (lámina 6): cuatro datos con anillos que se llenan y detalle al tocar (Work Trend Index
+  2024; Foro Económico Mundial 2025).
+- **Así te clona una herramienta** (lámina 21): cinco pasos y una demostración animada de labios sincronizados.
+- **«En tu trabajo» y «Profundiza»**: botones en cada tema que abren una ventana sobre la misma lámina con tres usos
+  reales por área y un concepto en profundidad.
+- Imágenes nuevas hechas para la clase (ver IMAGENES.md) e ilustraciones de fondo en láminas que se veían planas.
+- Portadillas: velo oscuro bajo el título para que se lea.
+
 ## Láminas reservadas (vacías a propósito)
 
-- 4 · Actividad de interacción
-- 15 · Hack 1 (M4 · Tema 2)
-- 22 · Hack 2 (M4 · Tema 4)
-- 34 · Hack 3 (M5 · Tema 2)
-- 39 · Hack 4 (M5 · Tema 3)
+- 3 · Noticias de la semana
+
+- 5 · Actividad de interacción
 
 Para llenarlas, edita `interaccion()` y `hack()` en `datos/armar.py`.
 

@@ -167,3 +167,43 @@
 .empo-tip.empo-abre{position:relative;left:auto;bottom:auto;align-self:flex-start}
 .tut-v,.pa-video{display:block;width:100%;border-radius:14px;margin-top:10px;background:#000;aspect-ratio:16/9}
 .pa-video{margin-top:12px;max-height:190px}
+
+/* Portadillas vivas (09-12): la imagen entra desde el negro y el objeto flota en una capa propia, con halo, barrido
+   de luz y un leve paralaje con el mouse (--mx, --my desde clase3.js). Todo sale de la misma imagen de Flow. */
+.slide.activa.t3-sec .t3-sec-img{animation:t3-entra 1.6s cubic-bezier(.2,.7,.2,1) both,t3-kb 26s ease-in-out 1.6s infinite alternate}
+@keyframes t3-entra{from{opacity:0;filter:blur(14px) brightness(.3);transform:scale(1.14)}to{opacity:1;filter:saturate(1.05) contrast(1.04);transform:scale(1.03) translate(.8%,0)}}
+.t3-vivo{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.t3-vivo i{position:absolute;inset:0;display:block}
+.t3-sujeto{background-position:right center;background-size:cover;background-repeat:no-repeat;
+  -webkit-mask:radial-gradient(38% 52% at 72% 50%,#000 55%,transparent 100%);mask:radial-gradient(38% 52% at 72% 50%,#000 55%,transparent 100%);
+  transform:translate(calc(var(--mx,0) * -14px),calc(var(--my,0) * -10px)) scale(1.06);filter:drop-shadow(0 30px 40px rgba(0,0,0,.6)) brightness(1.08);opacity:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.slide.activa .t3-sujeto{animation:t3-sujeto-entra 1.4s .5s cubic-bezier(.2,.7,.2,1) forwards,t3-flota 7s 1.9s ease-in-out infinite}
+@keyframes t3-sujeto-entra{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+@keyframes t3-flota{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.t3-halo{background:radial-gradient(30% 40% at 72% 52%,rgba(var(--fu-rgb),.38),transparent 70%),radial-gradient(26% 34% at 78% 44%,rgba(var(--ce-rgb),.3),transparent 70%);
+  mix-blend-mode:screen;opacity:0}
+.slide.activa .t3-halo{animation:t3-halo 5s 1s ease-in-out infinite}
+@keyframes t3-halo{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:.8;transform:scale(1.06)}}
+.t3-brillo{background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.28) 48%,rgba(159,208,250,.18) 52%,transparent 60%) no-repeat;
+  background-size:250% 100%;background-position:150% 0;mix-blend-mode:overlay;
+  -webkit-mask:radial-gradient(40% 55% at 72% 50%,#000 50%,transparent 100%);mask:radial-gradient(40% 55% at 72% 50%,#000 50%,transparent 100%)}
+.slide.activa .t3-brillo{animation:t3-barrido 6s 2s ease-in-out infinite}
+@keyframes t3-barrido{0%{background-position:150% 0}45%,100%{background-position:-60% 0}}
+.slide.activa.t3-sec .sec-num{animation:t3-num 1.4s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes t3-num{from{opacity:0;letter-spacing:.4em;filter:blur(8px)}to{opacity:1}}
+.modo-export .t3-vivo{display:none}
+@media (prefers-reduced-motion:reduce){.slide.activa .t3-sujeto,.slide.activa .t3-halo,.slide.activa .t3-brillo,.slide.activa.t3-sec .t3-sec-img{animation:none;opacity:1}}
+/* La capa de atrás acompaña el mismo acercamiento y queda algo desenfocada: el objeto nítido flota delante (2.5D) */
+.slide.activa .t3-vivo{animation:t3-kb 26s ease-in-out 1.6s infinite alternate}
+@keyframes t3-entra{from{opacity:0;filter:blur(14px) brightness(.3);transform:scale(1.14)}to{opacity:1;filter:blur(2.5px) brightness(.78) saturate(1.05);transform:scale(1.03) translate(.8%,0)}}
+.slide.activa.t3-sec .t3-sec-img{filter:blur(2.5px) brightness(.78) saturate(1.05)}
+.t3-sujeto{transform:translate(calc(var(--mx,0) * -14px),calc(var(--my,0) * -10px)) scale(1.03) translate(.8%,0)}
+
+/* 09-12 noche: títulos de portadilla legibles. El objeto queda en la mitad derecha y un velo oscuro cubre la izquierda. */
+.t3-sec .t3-sec-velo{z-index:1;background:linear-gradient(90deg,rgba(2,5,12,.97) 0%,rgba(2,5,12,.9) 34%,rgba(2,5,12,.55) 52%,rgba(2,5,12,0) 70%),
+  linear-gradient(0deg,rgba(2,5,12,.7),transparent 30%)}
+.t3-sujeto{-webkit-mask-image:linear-gradient(90deg,transparent 42%,#000 62%);mask-image:linear-gradient(90deg,transparent 42%,#000 62%)}
+.t3-sec .sec-cont{position:relative;z-index:3}
+.t3-sec .sec-num{opacity:.35}
+.t3-sec .titulo-xl{text-shadow:0 2px 6px rgba(0,0,0,.9),0 6px 40px rgba(0,0,0,.85)}
+.t3-sec .sec-pregunta{color:#E6ECF5;text-shadow:0 2px 10px rgba(0,0,0,.9)}

@@ -27,3 +27,23 @@ Cada pedido es: **prefijo + objeto + sufijo**.
   `empo-saludo.webp` y `empo-1..4.webp`.
 - `aula-entrega.jpg`: captura del aula (viene de la clase 2).
 - Los banners y las fotos del equipo vienen de la clase 2.
+
+## Imágenes del 09-12-2026 (noche) · generadas con HeyGen (2 créditos cada una)
+
+| Archivo | Modelo | Dónde va |
+|---|---|---|
+| ej-nb3-pausas.jpg | Nano Banana 3 | Hack 1 (comparador), hack 2, panel del hack 3 |
+| ej-gpt-pausas.jpg | GPT Image 2.6 | Hack 1 (comparador, mismo prompt), plenaria 4 |
+| il-flujo-auto.jpg | Nano Banana 3 | Hack 3 (fondo) |
+| il-control.jpg | Nano Banana 3 | Hack 4 (fondo) |
+| il-clip.jpg | Nano Banana 3 | Hack 2 (fondo) |
+| il-licencia.jpg | Nano Banana 3 | ¿Se puede o no se puede? |
+| il-automatizar.jpg | Nano Banana 3 | Plenaria 5 |
+| il-revisa.jpg | Nano Banana 3 | ¿Dónde revisa una persona? |
+| uso-rrhh / uso-comunicaciones / uso-ventas / uso-operaciones.jpg | Nano Banana 3 (una imagen 2×2 recortada: ej-usos.jpg) | Ventanas «En tu trabajo» |
+
+Prompt del comparador (el mismo en los dos modelos): «Internal campaign poster photo for an office "active breaks" campaign: a Latin
+American office worker in her 30s stretching her arms up next to her desk with a laptop, warm late-afternoon light through
+large windows, plants, calm and friendly mood, realistic photography, shallow depth of field, generous empty space in the
+upper third for a headline. No text, no logos.» Las ilustraciones usan el estilo de las portadillas: render 3D de vidrio y
+cromo sobre #02050c, luz de borde fucsia #ED1566 y celeste #3D9BE9, sujeto en el 55 % derecho, sin texto ni logos.

@@ -230,21 +230,22 @@
   encabezado.insertAdjacentElement('afterend', barra);
   barra.insertAdjacentElement('afterend', espacio);
   /* Pedido del 09-12-2026: lo que pide la actividad, cómo se entrega y cómo se evalúa, explícito y con tips */
+  var RCV = (window.RECORRIDOS_HTML || {})[id], RCD = (window.RECORRIDOS || {})[id];
   var vistoPide = false;
   if (entrega.pide) {
     var pi = entrega.pide;
     var nPide = pasos.map(function (q) { return !!q.pide; }).indexOf(true);
     var bloquePide = h('section', { class: 'g-pide', 'data-paso': String(nPide), 'aria-label': 'Lo que pide la actividad' }, [
       h('p', { class: 'g-pide-para' }, [h('b', { text: 'Para qué: ' }), pi.para]),
-      entrega.alcance ? h('div', { class: 'g-alcance' + (entrega.alcance.completa ? ' completa' : '') }, [
-        h('p', { class: 'g-alc-sello', text: entrega.alcance.completa ? '✔ Esta plantilla resuelve toda la entrega' : '◐ Esta plantilla resuelve una parte: la pieza se hace en otra herramienta' }),
-        h('div', { class: 'g-alc-cols' }, [
-          h('div', {}, [h('h3', { text: 'Lo haces aquí' }), h('ul', {}, entrega.alcance.dentro.map(function (x) { return h('li', { text: x }); }))]),
-          entrega.alcance.fuera.length ? h('div', {}, [h('h3', { text: entrega.alcance.completa ? 'Fuera de aquí' : 'Lo haces en otra herramienta' }),
-            h('ul', {}, entrega.alcance.fuera.map(function (x) { return h('li', { text: x }); }))]) : null
-        ]),
-        entrega.alcance.subes ? h('p', { class: 'g-alc-sube' }, [h('b', { text: 'Subes: ' }), entrega.alcance.subes]) : null
-      ]) : null,
+      RCV ? h('div', { class: 'g-enun' }, [h('p', { class: 'g-enun-et', text: 'El enunciado del aula' }),
+        h('p', {}, [RCD.enunciado + ' ', h('b', { text: 'Formato: ' }), RCD.formato])]) : null,
+      RCV ? h('div', { class: 'g-rc' }, [h('h3', { text: 'Tu recorrido: qué haces aquí y qué en otra herramienta' }),
+        h('p', { class: 'rc-leyenda', html: '<span style="--c:var(--fu)">En la plantilla</span><span style="--c:var(--ce)">En otra herramienta</span><span style="--c:#fff">En el aula</span>' }),
+        h('div', { html: RCV.recorrido })]) : null,
+      RCV ? h('div', { class: 'g-rc', html: RCV.subes }) : null,
+      RCV && RCV.herramientas ? h('div', { class: 'g-rc' }, [h('h3', { text: 'Herramientas: enlace y minitutorial' }),
+        h('p', { class: 'g-rc-nota', text: 'Toca «Cómo se usa» para ver los pasos; «Abrir» la abre en otra pestaña.' }),
+        h('div', { html: RCV.herramientas })]) : null,
       h('div', { class: 'g-pide-col' }, [
         h('div', { class: 'g-pide-caja' }, [h('h3', { text: 'Lo que vas a hacer' }),
           h('ol', { class: 'g-pide-pasos' }, pi.haces.map(function (x) { return h('li', { text: x }); }))]),
@@ -445,8 +446,9 @@
       })));
       extra.appendChild(h('p', { class: 'g-nota', text: faltan.length ? 'Toca un paso para volver a él. Si se acaba el tiempo, descarga y sube lo que tengas: tienes un reenvío.'
         : 'Todo listo: descarga tu archivo y súbelo en el aula.' }));
+      if (RCV) extra.appendChild(h('div', { class: 'g-rc g-rc-final', html: RCV.subes }));
       extra.appendChild(h('div', { class: 'g-tut' }, [
-        h('p', { class: 'g-tut-t' }, [h('b', { text: 'Mira dónde se sube ' }), '(14 s, sin sonido)']),
+        h('p', { class: 'g-tut-t' }, [h('b', { text: 'Mira dónde se sube ' }), '(sin sonido)']),
         h('video', { class: 'g-tut-v', src: '../video/tutorial-' + id + '.mp4', poster: '../video/tutorial-' + id + '.jpg', controls: '', preload: 'none', playsinline: '' }),
         h('p', { class: 'g-tut-pie' }, [h('img', { src: '../img/empo-saludo.webp', alt: '', width: '34', height: '34' }),
           h('span', {}, ['¿Primera vez? Mira el ', h('a', { href: 'index.html#tutorial', text: 'minitutorial completo' }), '.'])])

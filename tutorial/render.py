@@ -11,7 +11,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parent.parent
-FPS = 25
+FPS = 30
 FF = next(iter(sorted(Path.home().glob('AppData/Local/Programs/ffmpeg-*/bin/ffmpeg.exe'))), None) or 'ffmpeg'
 GUIONES = sys.argv[1:] or ['base', 'm4-1', 'm4-2', 'm4-3', 'm4-4', 'm5-1', 'm5-2', 'm5-3']
 
@@ -31,7 +31,7 @@ with sync_playwright() as pw:
         for i in range(n):
             pag.evaluate(f'window.pintar({i / FPS})')
             ff.stdin.write(pag.screenshot(type='jpeg', quality=92))
-            if g == 'base' and i == int(1.8 * FPS) or g != 'base' and i == int(1.5 * FPS):
+            if i == int(2.0 * FPS):
                 (RAIZ / 'video' / f'tutorial-{g}.jpg').write_bytes(pag.screenshot(type='jpeg', quality=82))
         ff.stdin.close(); ff.wait()
         print(f'{salida.name}: {dur:.1f} s, {salida.stat().st_size // 1024} KB')

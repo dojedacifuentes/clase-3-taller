@@ -19,6 +19,7 @@ def empo(texto, clase=''):
 def seccion_t3(B, ico, notas, clave, num, kicker, titulo, pregunta, img, fx):
     return f'''<section class="slide seccion t3-sec" data-titulo="{titulo}" data-parte="{B[clave]}" data-pie="no">
   <img class="fondo-img t3-sec-img" src="img/{img}" alt="">
+  <div class="t3-vivo no-pptx" aria-hidden="true"><i class="t3-halo"></i><i class="t3-sujeto" style="background-image:url(img/{img})"></i><i class="t3-brillo"></i></div>
   <canvas class="t3-fx no-pptx" data-fx="{fx}" aria-hidden="true"></canvas>
   <div class="t3-sec-velo" aria-hidden="true"></div>
   <div class="t3-scan no-pptx" aria-hidden="true"></div>
@@ -31,7 +32,7 @@ def seccion_t3(B, ico, notas, clave, num, kicker, titulo, pregunta, img, fx):
     </div>
   </div>
   {notas('<b>Abre con la pregunta:</b> que respondan en el chat; lee dos o tres respuestas y conversa un par de minutos antes de explicar.',
-         'La imagen se hizo en Google Flow (Nano Banana 2.1) para esta portadilla; la animación es propia de la presentación.')}
+         'La imagen se hizo en Google Flow (Nano Banana 2.1) para esta portadilla; la animación es propia de la presentación: entra desde el negro, el objeto flota en una capa aparte, lo cruza un barrido de luz y sigue al mouse.')}
 </section>'''
 
 
@@ -176,7 +177,7 @@ NODOS = [
 ]
 
 
-def simulador(B, ico, notas, fuente):
+def simulador(B, ico, notas, fuente, herr=lambda: ''):
     n = len(NODOS)
     nodos = ''.join(f'<button type="button" class="sim-nodo" data-k="{k}" style="--x:{k / (n - 1):.3f}"><span class="sim-ico">{ico(i)}</span>'
                     f'<span class="sim-t">{t}</span><span class="sim-d">{d}</span></button>' for k, (i, t, d, _, _) in enumerate(NODOS))
@@ -202,6 +203,7 @@ def simulador(B, ico, notas, fuente):
       </div>
     </div>
   </div>
+  {herr()}
   {fuente('Zapier (2026), «Send data between steps by mapping fields»; Bray (2017), RFC 8259.')}
   {notas('Es el flujo de Rosa, la secretaria del centro médico del aula: recordatorios de hora. Datos inventados.',
          '«Ejecutar con una fila completa»: el paquete pasa por los cinco pasos y el registro muestra cada salida. '

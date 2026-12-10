@@ -181,3 +181,18 @@
     });
   });
 })();
+
+/* Paralaje de las portadillas vivas (09-12): el objeto sigue levemente al mouse. */
+(function () {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var pend = false, ex = 0, ey = 0;
+  document.addEventListener('pointermove', function (e) {
+    ex = e.clientX / innerWidth * 2 - 1; ey = e.clientY / innerHeight * 2 - 1;
+    if (pend) return; pend = true;
+    requestAnimationFrame(function () {
+      pend = false;
+      var s = document.querySelector('.slide.activa.t3-sec');
+      if (s) { s.style.setProperty('--mx', ex.toFixed(3)); s.style.setProperty('--my', ey.toFixed(3)); }
+    });
+  }, { passive: true });
+})();

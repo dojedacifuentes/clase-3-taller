@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Montaje del minitutorial</title>
-<!-- Montaje de los videos tutoriales del taller 3 (09-12-2026). Lo recorre render.py cuadro a cuadro: window.pintar(t).
-     ?guion=base | m4-1 … m5-3. Las capturas son del aula real (vista de estudiante); los recuadros, el cursor y los
-     textos se agregan aquí. -->
+<!-- Montaje de los videos tutoriales del taller 3 (v2, 09-12-2026). Lo recorre render.py cuadro a cuadro: window.pintar(t).
+     ?guion=base | m4-1 … m5-3. Las capturas son del aula real (vista de estudiante). El enunciado, el recorrido y lo que
+     se sube salen de plantillas/recorridos.js (datos/recorridos.py), la misma fuente de las plantillas y las láminas.
+     Las animaciones CSS se fijan al tiempo del video (getAnimations), así el render cuadro a cuadro queda fluido. -->
+<link rel="stylesheet" href="../css/marca.css">
+<link rel="stylesheet" href="../css/recorrido.css">
 <style>
 @font-face{font-family:"Varela Round";src:url(../fonts/varela-round-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Montserrat";src:url(../fonts/montserrat-latin-400-normal.woff2) format("woff2");font-weight:400}
@@ -14,9 +17,11 @@
 html,body{width:1920px;height:1080px;overflow:hidden;background:#02050c;font-family:Montserrat,system-ui,sans-serif;color:#EEF3FA}
 #esc{position:absolute;inset:0;overflow:hidden;
   background:radial-gradient(80% 70% at 85% 0%,rgba(190,52,85,.35),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(61,155,233,.22),transparent 60%),#02050c}
-.arcos{position:absolute;right:-180px;top:-180px;width:640px;height:640px;border-radius:50%;border:3px solid rgba(190,52,85,.45);
-  box-shadow:0 0 0 70px rgba(0,0,0,0),0 0 0 72px rgba(61,155,233,.25)}
-/* ventana del navegador */
+#arcos{position:absolute;right:-180px;top:-180px;width:640px;height:640px;border-radius:50%;border:3px solid rgba(190,52,85,.45)}
+#arcos::after{content:"";position:absolute;inset:-70px;border-radius:50%;border:2px solid rgba(61,155,233,.25)}
+#grilla{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px}
+#progreso{position:absolute;left:80px;right:80px;top:26px;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+#progreso i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ED1566,#3D9BE9)}
 #ventana{position:absolute;left:80px;top:64px;width:1760px;height:820px;border-radius:22px;overflow:hidden;background:#0b0f18;
   border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 120px rgba(0,0,0,.6)}
 #barra{height:44px;display:flex;align-items:center;gap:10px;padding:0 18px;background:#141a26;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -26,46 +31,57 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#02050c;font-fam
 #lienzo{position:absolute;left:0;top:0;transform-origin:0 0}
 #lienzo img{display:block}
 .marco{position:absolute;border:4px solid #ED1566;border-radius:12px;box-shadow:0 0 0 9999px rgba(2,5,12,.42),0 0 30px rgba(237,21,102,.7);pointer-events:none}
+.etiqueta{position:absolute;padding:8px 14px;border-radius:10px;background:#ED1566;color:#fff;font:700 20px Montserrat;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .onda{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:4px solid #ED1566}
 #cursor{position:absolute;width:44px;height:44px;margin:-4px 0 0 -6px;z-index:9;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
 .archivo{position:absolute;z-index:8;display:flex;align-items:center;gap:12px;padding:12px 18px;border-radius:14px;background:#fff;color:#1b2333;
-  font:700 22px Montserrat;box-shadow:0 18px 40px rgba(0,0,0,.35);border:2px solid #3D9BE9}
+  font:700 22px Montserrat;box-shadow:0 18px 40px rgba(0,0,0,.35);border:2px solid #3D9BE9;white-space:nowrap}
 .archivo b{display:grid;place-items:center;width:44px;height:52px;border-radius:6px;background:#BE3455;color:#fff;font-size:14px}
-/* subtítulo */
+.archivo.fuera b{background:#3D9BE9;color:#04132b}
 #sub{position:absolute;left:80px;right:300px;bottom:40px;height:120px;display:flex;align-items:center;gap:22px}
 #paso{flex:none;width:84px;height:84px;border-radius:24px;display:grid;place-items:center;font:400 42px "Varela Round";
   background:linear-gradient(150deg,#ED1566,#0B56C9);box-shadow:0 10px 30px rgba(237,21,102,.4)}
 #txt{font:700 38px/1.2 Montserrat;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 #txt small{display:block;font-weight:400;font-size:24px;color:#B9C5D5;margin-top:6px}
-/* tarjetas */
-#tarjeta{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 160px;gap:22px}
+#tarjeta{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 150px 0 520px;gap:22px}
+#tarjeta.ancha{padding:0 120px}
 #tarjeta .k{font:700 24px Montserrat;letter-spacing:.16em;text-transform:uppercase;color:#FF9DB8}
-#tarjeta h1{font:400 84px/1.08 "Varela Round";max-width:1150px}
-#tarjeta p{font-size:32px;line-height:1.4;color:#B9C5D5;max-width:1100px}
-#tarjeta .chips{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}
-#tarjeta .chip{display:flex;align-items:center;gap:14px;padding:16px 22px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);font:700 28px Montserrat}
-#tarjeta .chip b{display:grid;place-items:center;min-width:64px;height:40px;padding:0 8px;border-radius:8px;background:#BE3455;font-size:17px}
-#tarjeta .chip.ce b{background:#1F6FB2}
-#tarjeta .ok{display:flex;align-items:center;gap:18px;font:700 40px Montserrat;color:#9FD0FA}
-#logo{position:absolute;left:160px;bottom:70px;height:56px}
-/* EMPO */
+#tarjeta h1{font:400 80px/1.08 "Varela Round";max-width:1200px}
+#tarjeta p{font-size:32px;line-height:1.4;color:#B9C5D5;max-width:1150px}
+#tarjeta .enun{font-size:44px;line-height:1.35;color:#EEF3FA;max-width:1200px}
+#tarjeta .enun span{opacity:.12}
+#tarjeta .enun span.v{opacity:1}
+#tarjeta .formato{align-self:flex-start;display:inline-flex;gap:14px;align-items:center;padding:12px 20px;border-radius:14px;background:rgba(61,155,233,.14);border:1px solid rgba(61,155,233,.5);color:#DDEEFF;font-size:28px}
+#tarjeta .rc{font-size:36px;gap:22px}
+#tarjeta .rc-i{width:46px;height:46px}
+#tarjeta .rc-sino{font-size:36px;gap:26px}
+#tarjeta .rc-sino .rc-tipo{width:56px;height:66px}
+#tarjeta .ok{display:flex;align-items:center;gap:18px;font:700 44px Montserrat;color:#9FD0FA}
+#logo{position:absolute;left:150px;bottom:70px;height:56px}
+#pose{position:absolute;left:90px;top:50%;width:380px;z-index:20;filter:drop-shadow(0 24px 40px rgba(237,21,102,.35))}
 #empo{position:absolute;right:46px;bottom:26px;width:230px;height:230px;object-fit:contain;filter:drop-shadow(0 12px 26px rgba(237,21,102,.35));z-index:20}
-#globo{position:absolute;right:270px;bottom:170px;max-width:520px;padding:16px 22px;border-radius:22px 22px 4px 22px;z-index:20;
-  background:rgba(12,28,56,.96);border:1px solid rgba(61,155,233,.5);font-size:26px;line-height:1.35;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+#globo{position:absolute;max-width:560px;padding:16px 22px;border-radius:22px;z-index:21;
+  background:rgba(12,28,56,.96);border:1px solid rgba(61,155,233,.5);font-size:27px;line-height:1.35;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+#globo.esquina{right:270px;bottom:170px;border-radius:22px 22px 4px 22px}
+#globo.pose{left:120px;top:150px;border-radius:22px 22px 22px 4px;max-width:420px}
 .oculto{display:none!important}
 </style>
 </head>
 <body>
 <div id="esc">
-  <div class="arcos"></div>
+  <div id="grilla"></div><div id="arcos"></div>
+  <div id="progreso"><i></i></div>
   <div id="ventana"><div id="barra"><i></i><i></i><i></i><span id="url">formacion.empoderatech.com</span></div>
-    <div id="vista"><div id="lienzo"><img id="cap" alt=""></div></div><svg id="cursor" viewBox="0 0 24 24"><path d="M4 2.5 4 19.5 8.6 15.2 11.6 22 14.8 20.6 11.8 13.9 18 13.9Z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+    <div id="vista"><div id="lienzo"><img id="cap" alt=""></div></div>
+    <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2.5 4 19.5 8.6 15.2 11.6 22 14.8 20.6 11.8 13.9 18 13.9Z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
   <div id="tarjeta" class="oculto"></div>
   <div id="sub"><span id="paso">1</span><p id="txt"></p></div>
   <img id="logo" class="oculto" src="../img/etech-logo-blanco.svg" alt="">
+  <img id="pose" class="oculto" alt="">
   <video id="empo" src="../img/empo-habla.webm" muted playsinline preload="auto"></video>
   <div id="globo" class="oculto"></div>
 </div>
+<script src="../plantillas/recorridos.js"></script>
 <script src="guiones.js"></script>
 <script>
 (function () {
@@ -75,7 +91,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#02050c;font-fam
   var $ = function (id) { return document.getElementById(id); };
   var lienzo = $('lienzo'), cap = $('cap'), vista = $('vista');
   var suave = function (x) { x = Math.max(0, Math.min(1, x)); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
-  function interp(kf, u) {               // kf: [[t, a, b, c], ...]
+  function interp(kf, u) {
     if (!kf || !kf.length) return null;
     if (u <= kf[0][0]) return kf[0].slice(1);
     for (var i = 1; i < kf.length; i++) if (u <= kf[i][0]) {
@@ -84,31 +100,47 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#02050c;font-fam
     }
     return kf[kf.length - 1].slice(1);
   }
-  var precargadas = {};
   window.precargar = function () {
-    return Promise.all(G.escenas.filter(function (e) { return e.img; }).map(function (e) {
-      return new Promise(function (ok) { var i = new Image(); i.onload = ok; i.onerror = ok; i.src = 'capturas/' + e.img; precargadas[e.img] = i; });
+    var srcs = G.escenas.filter(function (e) { return e.img; }).map(function (e) { return 'capturas/' + e.img; })
+      .concat(G.escenas.filter(function (e) { return e.pose; }).map(function (e) { return '../img/' + e.pose; }));
+    return Promise.all(srcs.map(function (s) {
+      return new Promise(function (ok) { var i = new Image(); i.onload = ok; i.onerror = ok; i.src = s; });
     })).then(function () { return document.fonts.ready; });
   };
+  var htmlPuesto = null;
   window.pintar = function (t) {
     var e = G.escenas.filter(function (x) { return t >= x.ini; }).pop(), u = t - e.ini;
-    document.querySelectorAll('.marco,.onda,.archivo').forEach(function (n) { n.remove(); });
+    document.querySelectorAll('.marco,.onda,.archivo,.etiqueta').forEach(function (n) { n.remove(); });
     var esTarjeta = !e.img;
+    var fin = e === G.escenas[G.escenas.length - 1];
+    var fIn = e.ini === 0 ? 1 : suave(u / .45), fOut = fin ? 1 : suave((e.d - u) / .35), f = Math.min(fIn, fOut);
+    var mov = 'translateY(' + ((1 - fIn) * 30 - (1 - fOut) * 20) + 'px) scale(' + (0.985 + 0.015 * f) + ')';
+    $('esc').style.opacity = e.ini === 0 ? Math.min(1, u / .5) : (fin ? Math.min(1, (e.d - u) / .6) : 1);
     $('ventana').classList.toggle('oculto', esTarjeta);
     $('tarjeta').classList.toggle('oculto', !esTarjeta);
     $('logo').classList.toggle('oculto', !e.logo);
-    var fade = Math.min(1, u / .35, (e.d - u) / .3);
-    $('esc').style.opacity = (e.ini === 0 ? Math.min(1, u / .5) : 1);
+    $('progreso').firstChild.style.width = (Math.min(1, t / window.DURACION) * 100) + '%';
     $('sub').classList.toggle('oculto', !e.texto);
-    if (e.texto) { $('paso').textContent = e.paso || '✓'; $('paso').classList.toggle('oculto', !e.paso); $('txt').innerHTML = e.texto; $('sub').style.opacity = Math.min(1, u / .4); }
+    if (e.texto) { $('paso').textContent = e.paso || '✓'; $('paso').classList.toggle('oculto', !e.paso); $('txt').innerHTML = e.texto;
+      $('sub').style.opacity = f; $('sub').style.transform = mov; }
     if (esTarjeta) {
-      $('tarjeta').innerHTML = e.html; $('tarjeta').style.opacity = fade;
-      $('tarjeta').style.transform = 'translateY(' + (1 - suave(u / .6)) * 24 + 'px)';
+      var tj = $('tarjeta');
+      tj.className = e.ancha ? 'ancha' : '';
+      if (htmlPuesto !== e.html) { tj.innerHTML = e.html; htmlPuesto = e.html; }
+      tj.style.opacity = f; tj.style.transform = mov;
+      if (e.tipear) {
+        var sp = tj.querySelectorAll('.enun span'), k = Math.ceil(suave(Math.min(1, Math.max(0, (u - .3) / e.tipear))) * sp.length);
+        sp.forEach(function (s, i) { s.classList.toggle('v', i < k); });
+      }
+      tj.getAnimations({ subtree: true }).forEach(function (a) { a.pause(); a.currentTime = Math.max(0, u - .2) * 1000; });
     } else {
+      htmlPuesto = null;
+      $('ventana').style.opacity = f; $('ventana').style.transform = mov;
       if (cap.getAttribute('src') !== 'capturas/' + e.img) cap.src = 'capturas/' + e.img;
       $('url').textContent = e.url || 'formacion.empoderatech.com';
       var W = vista.clientWidth, H = vista.clientHeight, iw = 1536, ih = e.alto || 639, base = W / iw;
-      var c = interp(e.cam, u) || [iw / 2, ih / 2, 1], s = base * c[2];
+      var c = interp(e.cam, u) || [iw / 2, ih / 2, 1];
+      var s = base * c[2] * (1 + 0.012 * u);
       var tx = W / 2 - c[0] * s, ty = H / 2 - c[1] * s;
       tx = Math.min(0, Math.max(W - iw * s, tx)); ty = Math.min(0, Math.max(H - ih * s, ty));
       if (ih * s < H) ty = (H - ih * s) / 2;
@@ -117,9 +149,11 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#02050c;font-fam
       (e.marcos || []).forEach(function (m) {
         if (u < m[0] || u > m[1]) return;
         var p = aPant(m[2], m[3]), d = document.createElement('div'); d.className = 'marco';
-        var k = suave((u - m[0]) / .35);
+        var k = Math.min(suave((u - m[0]) / .35), suave((m[1] - u) / .25));
         d.style.cssText = 'left:' + (p[0] - 8) + 'px;top:' + (p[1] - 8) + 'px;width:' + (m[4] * s + 16) + 'px;height:' + (m[5] * s + 16) + 'px;opacity:' + k;
         $('ventana').appendChild(d);
+        if (m[6]) { var et = document.createElement('div'); et.className = 'etiqueta'; et.textContent = m[6];
+          et.style.cssText = 'left:' + (p[0] - 8) + 'px;top:' + (p[1] - 58) + 'px;opacity:' + k; $('ventana').appendChild(et); }
       });
       var cur = interp(e.cursor, u);
       $('cursor').style.display = cur ? 'block' : 'none';
@@ -130,30 +164,43 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#02050c;font-fam
         o.style.cssText = 'left:' + p[0] + 'px;top:' + p[1] + 'px;transform:scale(' + (1 + k * 4) + ');opacity:' + (1 - k);
         $('ventana').appendChild(o);
       });
-      if (e.arrastre) {
-        var a = e.arrastre, pa = interp([[a.t0, a.de[0], a.de[1]], [a.t1, a.a[0], a.a[1]]], u), pp = aPant(pa[0], pa[1]);
-        if (u >= a.t0 - .4) {
-          var f = document.createElement('div'); f.className = 'archivo'; f.innerHTML = '<b>' + a.tipo + '</b>' + a.nombre;
-          f.style.left = (pp[0] - 40) + 'px'; f.style.top = (pp[1] - 30) + 'px';
-          f.style.opacity = u > a.t1 + .2 ? Math.max(0, 1 - (u - a.t1 - .2) / .3) : Math.min(1, (u - a.t0 + .4) / .3);
-          f.style.transform = 'scale(' + (u > a.t1 ? 1 - Math.min(.3, (u - a.t1)) : 1.05) + ')';
-          $('ventana').appendChild(f);
-          if (u < a.t1 + .5) { $('cursor').style.display = 'block'; $('cursor').style.left = (pp[0] + 10) + 'px'; $('cursor').style.top = (pp[1] + 10) + 'px'; }
+      (e.arrastres || []).forEach(function (a) {
+        if (u < a.t0 - .4) return;
+        var pa = interp([[a.t0, a.de[0], a.de[1]], [a.t1, a.a[0], a.a[1]]], u), pp = aPant(pa[0], pa[1]);
+        var cls = 'archivo' + (a.fuera ? ' fuera' : '');
+        if (u < a.t1 + .45) {
+          var fl = document.createElement('div'); fl.className = cls; fl.innerHTML = '<b>' + a.tipo + '</b>' + a.nombre;
+          fl.style.left = (pp[0] - 40) + 'px'; fl.style.top = (pp[1] - 30) + 'px';
+          fl.style.opacity = u > a.t1 + .15 ? Math.max(0, 1 - (u - a.t1 - .15) / .3) : Math.min(1, (u - a.t0 + .4) / .3);
+          fl.style.transform = 'scale(' + (u > a.t1 ? 1 - Math.min(.3, (u - a.t1)) : 1.05) + ') rotate(' + (u < a.t1 ? -2 : 0) + 'deg)';
+          $('ventana').appendChild(fl);
+          if (u >= a.t0 - .1) { $('cursor').style.display = 'block'; $('cursor').style.left = (pp[0] + 10) + 'px'; $('cursor').style.top = (pp[1] + 10) + 'px'; }
         }
-        if (u > a.t1 + .25 && a.queda) {
-          var pq = aPant(a.queda[0], a.queda[1]), g = document.createElement('div'); g.className = 'archivo';
-          g.innerHTML = '<b>' + a.tipo + '</b>' + a.nombre; g.style.cssText += 'left:' + pq[0] + 'px;top:' + pq[1] + 'px;font-size:18px;opacity:' + Math.min(1, (u - a.t1 - .25) / .3) + ';transform:scale(' + s / 1.146 * .8 + ');transform-origin:0 0';
+        if (u > a.t1 + .2 && a.queda) {
+          var pq = aPant(a.queda[0], a.queda[1]), g = document.createElement('div'); g.className = cls;
+          g.innerHTML = '<b>' + a.tipo + '</b>' + a.nombre;
+          g.style.cssText += 'left:' + pq[0] + 'px;top:' + pq[1] + 'px;font-size:18px;opacity:' + Math.min(1, (u - a.t1 - .2) / .3) + ';transform:scale(' + s / 1.146 * .78 + ');transform-origin:0 0';
           $('ventana').appendChild(g);
         }
-      }
+      });
     }
-    var gl = e.globo;
-    $('globo').classList.toggle('oculto', !gl);
-    if (gl) { $('globo').innerHTML = gl; $('globo').style.opacity = Math.min(1, u / .4, (e.d - u) / .25); }
+    var pose = $('pose');
+    pose.classList.toggle('oculto', !e.pose);
+    if (e.pose) {
+      if (pose.getAttribute('src') !== '../img/' + e.pose) pose.src = '../img/' + e.pose;
+      pose.style.opacity = f;
+      pose.style.transform = 'translateY(calc(-50% + ' + (Math.sin(t * 2.1) * 10) + 'px)) rotate(' + (Math.sin(t * 1.3) * 2) + 'deg) scale(' + (0.9 + 0.1 * fIn) + ')';
+    }
     var v = $('empo');
-    v.style.width = v.style.height = (e.empoGrande ? 340 : 230) + 'px';
+    v.classList.toggle('oculto', !!e.pose);
+    v.style.width = v.style.height = (e.empoGrande ? 320 : 230) + 'px';
+    var gl = e.globo, glo = $('globo');
+    glo.classList.toggle('oculto', !gl);
+    if (gl) { glo.innerHTML = gl; glo.className = e.pose ? 'pose' : 'esquina'; glo.style.opacity = Math.min(1, u / .4, (e.d - u) / .25);
+      glo.style.transform = 'translateY(' + (1 - suave(u / .5)) * 14 + 'px)'; }
     return new Promise(function (ok) {
-      var tt = (t * 1) % (v.duration || 8);
+      if (e.pose) return ok();
+      var tt = t % (v.duration || 8);
       if (Math.abs(v.currentTime - tt) < 0.001) return ok();
       var listo = function () { v.removeEventListener('seeked', listo); ok(); };
       v.addEventListener('seeked', listo); v.currentTime = tt;

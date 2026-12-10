@@ -312,3 +312,6 @@ textarea.mono{font-family:var(--mono);font-size:15px}
 .tutorial-txt p{line-height:1.5}
 .tutorial-empo{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:.95rem;opacity:.9}
 @media (max-width:760px){.tutorial{grid-template-columns:1fr}}
+.herramientas{margin:8px 0 18px;padding:18px;border-radius:20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1)}
+.herramientas h2{font-family:var(--f-titulo,'Varela Round'),sans-serif;font-weight:400;font-size:1.5rem;margin:.2em 0 .3em}
+.herramientas>p{margin:0 0 12px;color:var(--tx-2)}

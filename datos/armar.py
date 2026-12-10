@@ -16,7 +16,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import t3  # noqa: E402
+import t3
+import recorridos as RC  # noqa: E402
+import hacks as H  # noqa: E402
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
@@ -212,6 +214,15 @@ def equipo():
     return POR_TITULO['El equipo del taller']
 
 
+def noticias():
+    """Pedido del 09-12-2026: después de la portada, vacía, solo con el título. El relator la llena con las noticias de la semana."""
+    return f'''<section class="slide vacia" data-titulo="Noticias de la semana" data-parte="{B['ap']}">
+  {cab('Apertura · Lo nuevo en IA', 'Noticias de la semana')}
+  <div class="vacio crece" aria-hidden="true"></div>
+  {notas('Lámina reservada para las noticias de IA de la semana. Por llenar antes del taller.')}
+</section>'''
+
+
 def interaccion():
     return f'''<section class="slide vacia" data-titulo="Actividad de interacción" data-parte="{B['ap']}">
   {cab('Apertura', 'Actividad de interacción')}
@@ -321,6 +332,51 @@ def hack(n, clave, tema):
 
 
 # ------------------------------------------------------------------ contenido · módulo 4
+USOS = {
+    'm4t1': ([('RR. HH.', 'Afiches de la intranet:', 'antes de usar una herramienta gratuita, revisa si su plan permite uso comercial; si no, usa Canva con la cuenta de la empresa.'),
+              ('Comunicaciones', 'Música de un video corporativo:', 'una pista «gratis» puede no permitir publicar; anota la licencia y la fecha en que la leíste.'),
+              ('Ventas', 'Fotos de catálogo:', 'si la imagen se hizo con IA, dilo en la ficha y confirma que no imita una marca ni a una persona real.')],
+             ('Licencia de uso no es propiedad', ['Cuando generas con IA, la herramienta te da permiso para usar el resultado bajo ciertas condiciones: si es personal o comercial, si debes citarla, si puedes modificarlo. Ese permiso está en sus términos, que cambian por plan (gratuito o pagado).',
+              'En Chile y en la mayoría de los países, una obra hecha solo por una máquina tiene una protección de autor dudosa: por eso importa lo que tú aportas (la selección, la edición, el texto).'],
+              'Regla práctica: tipo de pieza → herramienta → plan → licencia → fecha en que la leíste.'), 'uso-rrhh.jpg'),
+    'm4t2': ([('RR. HH.', 'Campaña de pausas activas:', 'tres versiones del afiche con un detalle distinto y una votación del equipo en el chat interno.'),
+              ('Operaciones', 'Señalética de seguridad:', 'la imagen con IA y el texto siempre puesto en Canva, para que no salgan letras inventadas.'),
+              ('Marketing', 'Banner para redes:', 'la misma imagen en 1:1, 4:5 y 9:16; revisa que el sujeto no quede cortado.')],
+             ('Cómo «piensa» un generador de imágenes', ['Parte de ruido y lo va limpiando en muchos pasos, guiado por tu texto. Cada palabra del prompt empuja el resultado hacia lo que vio en millones de ejemplos: por eso repite estereotipos si no los corriges.',
+              'Los modelos nuevos (como Nano Banana 3) también editan: les das una imagen y les pides un cambio puntual, y conservan el resto. Eso permite mantener el mismo personaje en toda una campaña.'],
+              'Un prompt con sujeto + contexto + estilo + formato rinde más que uno largo y vago.'), 'uso-rrhh.jpg'),
+    'm4t3': ([('Comunicaciones', 'Aviso para el altavoz o el podcast interno:', 'guion de 30 s escrito para el oído y una voz prediseñada.'),
+              ('Capacitación', 'Cápsula de inducción:', 'la misma locución en español y en inglés con tu voz clonada, con tu consentimiento por escrito.'),
+              ('Atención', 'Mensaje de la central telefónica:', 'música baja bajo la voz y una prueba con alguien que no conoce el aviso.')],
+             ('Texto a voz y clonación', ['El texto se convierte en una representación del sonido (un espectrograma) y otro modelo, el vocoder, lo transforma en onda. Clonar una voz es ajustar ese proceso con minutos de grabación de una persona.',
+              'Por eso la voz es un dato personal: con poco audio se puede imitar a alguien. Las plataformas serias exigen consentimiento y prohíben imitar sin permiso.'],
+              'Pregunta clave antes de publicar: ¿de quién es esta voz y quién autorizó usarla?'), 'uso-comunicaciones.jpg'),
+    'm4t4': ([('Ventas', 'Video vertical de producto:', 'tres tomas de 8 s animadas desde una foto, subtítulos automáticos y cierre con el llamado a la acción.'),
+              ('Gerencia', 'Resumen del mes en 60 s:', 'de la minuta a un resumen en video con NotebookLM, recortado y verificado.'),
+              ('RR. HH.', 'Bienvenida a personas nuevas:', 'un avatar con la voz de quien lidera el área, actualizable cada mes sin volver a grabar.')],
+             ('Por qué los clips con IA duran segundos', ['Generar video es generar muchas imágenes que deben ser coherentes entre sí: la misma cara, la misma luz, el mismo objeto en cada cuadro. Mientras más largo, más fácil es que algo cambie.',
+              'Por eso se trabaja por tomas cortas (4 a 15 s) que se montan en un editor, partiendo de una imagen fija como primer cuadro.'],
+              'Planifica tomas, no un video completo: 4 tramos, 60 segundos.'), 'uso-ventas.jpg'),
+    'm5t1': ([('Finanzas', 'Registrar facturas que llegan por correo:', 'se repite cada día y sigue reglas: impacto alto. Pero son montos: con supervisión.'),
+              ('Operaciones', 'Recordatorios de turnos:', 'impacto alto, riesgo bajo si no lleva datos sensibles: buen primer flujo.'),
+              ('Gerencia', 'Responder reclamos de clientes:', 'afecta a personas: la IA redacta, una persona decide y envía.')],
+             ('Qué automatizar y qué no', ['Lo automatizable tiene tres rasgos: se repite, sigue reglas claras y trabaja con información digital. Lo que requiere juicio, empatía o decisiones con consecuencias para una persona se apoya con IA, pero lo decide alguien.',
+              'La matriz impacto-riesgo ordena la lista: empieza donde ganas mucho tiempo y equivocarse cuesta poco.'],
+              'Mide antes y después: minutos por semana que ahorras y errores que evitas.'), 'uso-operaciones.jpg'),
+    'm5t3': ([('Atención', 'Respuestas automáticas a consultas:', 'la IA redacta, una persona aprueba las que mencionan montos o plazos.'),
+              ('RR. HH.', 'Avisos de cambio de turno:', 'una auditoría automática compara fechas con la planilla; la supervisora aprueba.'),
+              ('Operaciones', 'Plan B por escrito:', 'si el flujo cae, quién llama a quién y con qué lista impresa.')],
+             ('Por qué la IA se equivoca con seguridad', ['Un modelo de lenguaje elige la continuación más probable, no la verdadera. Cuando no sabe, igual produce un texto fluido y convincente: eso es una «alucinación».',
+              'En un flujo automático el error se multiplica: el mismo dato mal escrito sale en cien correos. Por eso el control va antes de que algo salga hacia otras personas.'],
+              'Control proporcional al riesgo: más revisión donde un error afecta a personas, dinero o plazos.'), 'uso-operaciones.jpg'),
+}
+
+
+def trabajo(clave, d=6, extra=''):
+    u, p, img = USOS[clave]
+    return H.barra_trabajo(clave, u, p, img, d, extra)
+
+
 def m4_herramientas():
     filas = [
         ('🖼️ Imagen o afiche', 'Gemini · Canva · Designer', 'Designer: licencia <b>personal y no comercial</b>: no cubre una pieza de la empresa.'),
@@ -336,6 +392,7 @@ def m4_herramientas():
     <tbody>{tr}</tbody>
   </table>
   <div class="banda anim" style="--d:3"><span class="ico-b">💡</span><p><b>Tres preguntas a los términos:</b> ¿de quién es el resultado? ¿qué uso permite? ¿qué prohíbe? Y anota la fecha.</p></div>
+  {trabajo('m4t1')}
   {fuente('Microsoft (s. f.), «Preguntas frecuentes sobre Microsoft Designer»; ElevenLabs (s. f.), «Can I publish the content I generate on the platform?».')}
   {notas('Orden de la elección: tipo de pieza (imagen, audio o video), para quién y dónde se verá; después la licencia de lo '
          'generado; al final, un riesgo. Es la tabla que piden en la ficha de la actividad 1.',
@@ -356,6 +413,7 @@ def giro(ic, frente, dorso, d):
 
 def m4_sepuede():
     return f'''<section class="slide" data-titulo="¿Se puede o no se puede?" data-parte="{B['m4t1']}">
+  {H.ilustra('il-licencia.jpg')}
   <header class="cab"><p class="kicker">Interactivo · Responde «se puede» o «no se puede» en el chat antes de que gire</p><h1>¿Se puede o no se puede?</h1></header>
   <div class="grid-3 crece">
     {giro('🖼️', 'Hacer el afiche de la oficina en Designer, porque es gratis', '<b>No.</b> Su licencia es personal y no comercial: una pieza que pone la empresa no es uso personal, aunque no se venda.', 1)}
@@ -367,6 +425,18 @@ def m4_sepuede():
          'Camila en las prácticas del aula.',
          'Cierra: la regla no es «gratis = libre». Cada herramienta y cada recurso trae condiciones que hay que leer.')}
 </section>'''
+
+
+def herr_barra(lam, claves, clave_tema=None):
+    """Pedido del 09-12-2026: en los flujos de trabajo, las herramientas con su enlace y su minitutorial (ventana).
+    Con clave_tema agrega a la misma fila los botones «En tu trabajo» y «Profundiza»."""
+    bots = ''.join(f'<button type="button" class="hb-bot" data-popup="mt-{lam}-{k}">{RC.svg(RC.HERRAMIENTAS[k]["ico"])}'
+                   f'<span>{RC.HERRAMIENTAS[k]["nombre"]}</span></button>' for k in claves)
+    pops = ''.join(f'<template id="pop-mt-{lam}-{k}"><div class="pop-ancho pop-mt">{RC.html_minitutorial(k)}</div></template>' for k in claves)
+    fila = f'<div class="hb anim" style="--d:6"><span class="hb-et">Minitutoriales</span>{bots}</div>{pops}'
+    if clave_tema:
+        return f'<div class="hb-fila">{fila}{trabajo(clave_tema, 6)}</div>'
+    return fila
 
 
 def m4_imagen():
@@ -381,6 +451,7 @@ def m4_imagen():
     <div class="etapa-flecha no-pptx" aria-hidden="true"></div>
     <article class="card etapa clave anim" style="--d:5"><p class="etapa-n">4</p><h3>Canva</h3><p class="mono">El mensaje como título grande y con buen contraste.</p><p class="etapa-nota">👉 Tu actividad 2</p></article>
   </div>
+  {herr_barra('imagen', ['gemini', 'canva'], 'm4t2')}
   {fuente('Google (2026), «Guía de atributos de imágenes y mensajes (Vertex AI)»; Canva (s. f.), «Comprender el uso de la IA».')}
   {notas('Muestra en vivo en Gemini un prompt con las cuatro partes, por ejemplo: «Ilustración plana de una oficina al '
          'atardecer, una persona apaga la luz de la sala al salir, colores cálidos, formato vertical 4:5, sin texto». Cambia '
@@ -406,6 +477,7 @@ def m4_audio():
     </article>
   </div>
   <div class="banda anim" style="--d:4"><span class="ico-b">🎚️</span><p><b>Voz prediseñada o la tuya.</b> La voz de otra persona, solo con su consentimiento por escrito. La música, baja bajo la voz.</p></div>
+  {herr_barra('audio', ['elevenlabs', 'elevenmusic', 'capcut'], 'm4t3')}
   {fuente('ElevenLabs (2026), «Prohibited use policy»; ElevenLabs (s. f.), «Can I publish the content I generate on the platform?».')}
   {notas('Lee en voz alta las dos frases: la primera es la apertura que Gemini le dio a Camila en el caso del aula; se entiende '
          'leída, pero cuesta decirla y escucharla. La segunda: oraciones cortas, una idea por oración, una pregunta para '
@@ -430,6 +502,7 @@ def m4_clip():
     <article class="card etapa clave anim" style="--d:5"><p class="etapa-n">4</p><h3>Cierre · ~8 s</h3><p class="mono">El mensaje de la campaña.</p><p class="etapa-nota">👉 Tu actividad 4</p></article>
   </div>
   <div class="banda anim" style="--d:6"><span class="ico-b">🧾</span><p><b>Ficha de uso ético:</b> cada herramienta con su plan, la licencia de cada recurso y el consentimiento (o «no aparecen personas ni voces reales»).</p></div>
+  {herr_barra('clip', ['gemini', 'elevenlabs', 'capcut', 'notebooklm'], 'm4t4')}
   {fuente('OMPI (2024), «IA generativa: cómo abordar la propiedad intelectual»; Universidad Simón Bolívar (s. f.), «Guía para la creación de videos educativos».')}
   {notas('Los segundos son una guía, no una regla: lo que se pide es que sumen 60 (se acepta de 55 a 65). Se cronometra la '
          'locución antes de montar y no se acelera la voz para que quepa.',
@@ -457,6 +530,7 @@ def m5_matriz():
     <div class="grid-2 matriz">{tarjetas}</div>
   </div>
   <div class="banda anim" style="--d:7"><span class="ico-b">✅</span><p><b>Dos o tres «sí» = alto.</b> Sirven las tareas que se repiten, siguen reglas y trabajan con información.</p></div>
+  {trabajo('m5t1', 8)}
   {fuente('University of Bath (s. f.), «Automation standards for Microsoft Power Automate».')}
   {notas('Pide una tarea en el chat («registrar facturas», «agendar reuniones», «responder la misma consulta») y pásala en vivo '
          'por las seis preguntas. Ubícala en el cuadrante.',
@@ -467,6 +541,7 @@ def m5_matriz():
 
 def m5_control():
     return f'''<section class="slide" data-titulo="¿Dónde revisa una persona?" data-parte="{B['m5t3']}">
+  {H.ilustra('il-revisa.jpg')}
   {cab('Módulo 5 · Tema 3 · Supervisión humana · Vota en el chat', 'En el flujo de Rosa, ¿dónde pondrías el control?')}
   <article class="card contra-reloj votacion crece anim" style="--d:2" data-segundos="20">
     <div class="opciones">
@@ -494,6 +569,7 @@ def m5_contingencia():
   {cab('Módulo 5 · Tema 3 · Plan de contingencia', 'Si el flujo falla: seis respuestas')}
   <div class="grid-3 crece">{t}</div>
   <div class="banda anim" style="--d:8"><span class="ico-b">⚠️</span><p><b>Seguir a mano es sin la herramienta que falló.</b> Y quien decide es una persona con cargo, no «el equipo» ni «el sistema».</p></div>
+  {trabajo('m5t3', 9)}
   {fuente('NIST (2024), «AI risk management framework: Generative AI profile».')}
   {notas('Pide que respondan en el chat, para el flujo de Rosa, la pregunta 3: ¿cómo siguen los recordatorios mañana si el '
          'flujo se cae? (Por ejemplo: la secretaria llama a los pacientes de la planilla impresa.)',
@@ -520,6 +596,9 @@ def mision(mod, acts, clave, minutos):
         return f'''<template id="pop-act-{i}"><div class="pop-ancho pa">
     <p class="kicker">Actividad {k} de 7 · Módulo {m} · Tema {t} · {n}</p>
     <h3>{titulo}</h3>
+    <div class="pa-enun"><p class="mini-et">El enunciado del aula</p><p>{RC.ENUNCIADO['m' + i][0]} <b>Formato:</b> {RC.ENUNCIADO['m' + i][1]}</p></div>
+    <div class="pa-rc"><p class="mini-et">Tu recorrido · fucsia = en la plantilla · celeste = en otra herramienta</p>{RC.html_recorrido('m' + i, archivos=False)}</div>
+    <div class="pa-sino-herr">{RC.html_subes('m' + i)}<div class="pa-herr"><p class="mini-et">Herramientas · enlace y minitutorial</p>{RC.html_herramientas('m' + i) or '<p class="pa-txt">No necesitas otra herramienta: todo se hace en la plantilla.</p>'}</div></div>
     <ol class="pa-pasos">
       <li><p class="pa-et"><b>1</b>Qué hacer</p><ol class="pa-lista">{pasos}</ol>
         <a class="btn sec" href="{PLANTILLAS_URL}entrega-m{m}-{t}.html" target="_blank" rel="noopener">{ico('pen-line')}<span>Abrir la plantilla guiada</span></a></li>
@@ -608,7 +687,9 @@ def plenaria(mod, clave, preguntas):
     t = ''.join(f'<article class="card tarjeta-q anim" style="--d:{k + 1}"><span class="tq-ico">{e}</span><p>{q}</p></article>'
                 for k, (e, q) in enumerate(preguntas))
     grid = 'grid-2' if len(preguntas) == 4 else 'grid-3'
+    il = H.ilustra('il-automatizar.jpg' if mod == 5 else 'ej-gpt-pausas.jpg')
     return f'''<section class="slide" data-titulo="Plenaria: módulo {mod}" data-parte="{B[clave]}">
+  {il}
   <header class="cab"><p class="kicker">Plenaria · Entregas del módulo {mod}</p><h1>¿Qué descubrió tu sala?</h1></header>
   <div class="{grid} crece">{t}</div>
   {notas('Pide dos o tres voluntarios que compartan pantalla. Repite con tus palabras lo que dijo cada uno y conéctalo con la rúbrica.')}
@@ -684,20 +765,20 @@ def referencias():
 def laminas():
     m4, m5 = ACT[:4], ACT[4:]
     return [
-        bienvenida(), portada(), equipo(), interaccion(), donde(), ruta(), siete(),
+        bienvenida(), portada(), noticias(), equipo(), interaccion(), H.por_que(B, notas, fuente), donde(), ruta(), siete(),
         # Módulo 4
         seccion('m4t1', 1, 'Módulo 4 · Tema 1', 'Ecosistema multimedia con IA', '¿Con qué herramienta harías un afiche para tu oficina?',
                 'tema-ecosistema.jpg', 'red'),
         tec('m4t1'), m4_herramientas(), m4_sepuede(),
         seccion('m4t2', 2, 'Módulo 4 · Tema 2', 'Imágenes y gráficos', '¿Qué necesita recordar tu equipo este mes?',
                 'tema-imagenes.jpg', 'particulas'),
-        tec('m4t2'), m4_imagen(), hack(1, 'm4t2', 'Módulo 4 · Tema 2'),
+        tec('m4t2'), m4_imagen(), H.hack1(B, notas, fuente),
         seccion('m4t3', 3, 'Módulo 4 · Tema 3', 'Audio y música', '¿Qué aviso de tu trabajo se entiende mejor escuchado que leído?',
                 'tema-audio.jpg', 'onda'),
-        tec('m4t3'), m4_audio(),
+        tec('m4t3'), m4_audio(), H.clonar(B, notas, fuente),
         seccion('m4t4', 4, 'Módulo 4 · Tema 4', 'Clips y video breve', '¿Qué le contarías a tu equipo en un minuto?',
                 'tema-clips.jpg', 'cabezal'),
-        tec('m4t4'), m4_clip(), hack(2, 'm4t4', 'Módulo 4 · Tema 4'),
+        tec('m4t4'), m4_clip(), H.hack2(B, notas, fuente),
         mision(4, m4, 's1', 70), abre(4, m4, 's1'), trabajar(4, m4, 's1', 66),
         plenaria(4, 'p1', [('📜', '¿Qué descubriste al leer una licencia?'), ('🖼️', '¿Qué sesgo o defecto corregiste?'),
                            ('🎙️', '¿Cómo cambió tu aviso al escribirlo para el oído?'), ('🎬', '¿Qué fue lo más difícil de tu clip?')]),
@@ -708,10 +789,10 @@ def laminas():
         tec('m5t1'), m5_matriz(),
         seccion('m5t2', 6, 'Módulo 5 · Tema 2', 'Flujos simples con IA', '¿Qué haces siempre en los mismos pasos?',
                 'tema-flujos.jpg', 'paquetes'),
-        tec('m5t2'), t3.simulador(B, ico, notas, fuente), hack(3, 'm5t2', 'Módulo 5 · Tema 2'),
+        tec('m5t2'), t3.simulador(B, ico, notas, fuente, lambda: herr_barra('flujo', ['make', 'sheets', 'rosa'])), H.hack3(B, notas, fuente),
         seccion('m5t3', 7, 'Módulo 5 · Tema 3', 'Supervisión humana y riesgos', '¿Qué no dejarías nunca que una máquina envíe sola?',
                 'tema-supervision.jpg', 'escaner'),
-        tec('m5t3'), m5_control(), m5_contingencia(), hack(4, 'm5t3', 'Módulo 5 · Tema 3'),
+        tec('m5t3'), m5_control(), m5_contingencia(), H.hack4(B, notas, fuente),
         mision(5, m5, 's2', 63), abre(5, m5, 's2'), trabajar(5, m5, 's2', 60),
         plenaria(5, 'p2', [('🧮', '¿Qué tarea quedó en «Empieza aquí»?'), ('🧪', '¿Qué falla encontraste en tu flujo?'),
                            ('🧑‍⚖️', '¿Dónde pusiste a una persona a revisar?')]),
@@ -721,8 +802,8 @@ def laminas():
 
 def cabecera():
     css = ['marca', 'motor', 'clase', 'reparos', 'equipo', 'experiencias', 'clase2', 'exp-curso', 'exp-portada', 'v3',
-           'rendimiento', 'clase3', 't3']
-    js = ['motor', 'experiencias', 'exp-curso', 'exp-portada', 'v3', 'clase3']
+           'rendimiento', 'clase3', 't3', 'recorrido', 'hacks']
+    js = ['motor', 'experiencias', 'exp-curso', 'exp-portada', 'v3', 'clase3', 'hacks']
     enlaces = '\n'.join(f'<link rel="stylesheet" href="css/{c}.css">' for c in css)
     scripts = '\n'.join(f'<script src="js/{j}.js" defer></script>' for j in js)
     return f'''<!doctype html>
@@ -755,6 +836,8 @@ def config():
 
 
 def main():
+    H.ICO, H.CAB = ico, cab
+    RC.escribir_js()
     ls = laminas()
     i = BASE.index('<main')
     abre_main = BASE[i:BASE.index('\n', BASE.index('<div class="escenario"', i)) + 1]

@@ -324,3 +324,14 @@ html.rc-abierto .pagina{transition:transform .5s cubic-bezier(.2,.75,.2,1)}
 .g-tut-t{margin:0 0 8px}
 .g-tut-v{width:100%;aspect-ratio:16/9;border-radius:10px;background:#02050c;display:block}
 .g-tut-pie{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-size:.92rem}
+
+/* Enunciado, recorrido, subes/no subes y herramientas en «Lo que pide» (09-12) */
+.g-enun{margin:0 0 16px;padding:12px 16px;border-left:4px solid var(--fu);border-radius:4px 12px 12px 4px;background:rgba(var(--fu-rgb),.08)}
+.g-enun-et{margin:0 0 4px;font:700 .72rem Montserrat;letter-spacing:.12em;text-transform:uppercase;color:var(--rosa-tx)}
+.g-enun p:last-child{margin:0;line-height:1.5}
+.g-rc{margin:0 0 18px}
+.g-rc h3{margin:0 0 8px;font-size:1.05rem}
+.g-rc .rc-leyenda{margin:0 0 10px}
+.g-rc-nota{margin:0 0 8px;font-size:.88rem;color:var(--tx-2)}
+.g-rc-final .rc-sino{grid-template-columns:1fr;font-size:.92rem}
+.g-pide .g-alcance{display:none}
