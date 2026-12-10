@@ -27,7 +27,7 @@ SECS = re.findall(r'<section class="slide.*?</section>', BASE, flags=re.S)
 POR_TITULO = {re.search(r'data-titulo="([^"]+)"', s).group(1): s for s in SECS}
 
 PLANTILLAS_URL = 'plantillas/'          # relativo: funciona en local y en Vercel
-PLANTILLAS_TXT = 'esta presentación → /plantillas'   # se cambia por el dominio cuando se publique
+PLANTILLAS_TXT = 'clase-3-taller.vercel.app/plantillas'
 AULA = 'https://formacion.empoderatech.com/course/view.php?id=2'
 
 B = {
