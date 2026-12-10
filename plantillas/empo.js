@@ -1,6 +1,6 @@
 /* =====================================================================
    EMPO en cada plantilla (10-12-2026, pedido del equipo):
-   1 · Arriba, el video de EMPO de esta actividad: qué pide, qué se sube y dónde.
+   1 · Arriba, «¿Qué hago y cómo lo subo?»: el video de esta actividad y el de cómo subirla (antes era la lámina 3).
    2 · Abajo a la izquierda, una pestaña de chat: EMPO responde con un árbol de
        decisiones («Hola, ¿cómo puedo ayudarte, homo sapiens?»). No es una IA: las
        respuestas salen de los mismos datos de la plantilla (entregas.js y
@@ -41,16 +41,30 @@
   function ponerVideo() {
     var cab = document.querySelector('.encabezado');
     if (!cab || document.querySelector('.empo-top')) return;
-    var video = h('video', { class: 'empo-top-v', src: '../video/tutorial-' + id + '.mp4', poster: '../video/tutorial-' + id + '.jpg',
-      controls: '', preload: 'none', playsinline: '' });
-    var caja = h('section', { class: 'empo-top', 'aria-label': 'Video de EMPO sobre esta actividad' }, [
-      h('div', { class: 'empo-top-txt' }, [
-        h('p', { class: 'empo-top-k' }, [h('img', { src: '../img/empo-saludo.webp', alt: '', width: '40', height: '40' }), 'Empieza aquí · menos de 1 minuto']),
-        h('h2', { text: 'EMPO te muestra esta actividad' }),
-        h('p', { text: 'Qué pide, qué haces aquí y qué en otra herramienta, qué subes y dónde. Menos de un minuto: lo grabé con 4 % de batería, así que valóralo.' }),
-        h('p', { class: 'empo-top-ruta' }, [h('b', { text: 'Se sube en: ' }), ruta])
+    function ver(src, clase) {
+      return h('video', { class: clase, src: '../video/' + src + '.mp4', poster: '../video/' + src + '.jpg', controls: '', preload: 'none', playsinline: '' });
+    }
+    var caja = h('section', { class: 'empo-top', 'aria-labelledby': 'empo-top-t' }, [
+      h('header', { class: 'empo-top-cab' }, [
+        h('div', {}, [h('p', { class: 'empo-top-k', text: 'Antes de empezar' }), h('h2', { id: 'empo-top-t', text: '¿Qué hago y cómo lo subo?' })]),
+        h('p', { class: 'empo-top-globo' }, [h('img', { src: '../img/empo-cafe.webp', alt: 'EMPO', width: '72', height: '72' }),
+          h('span', { text: 'Lo grabé para no repetirlo. Véanlo. Eso, y un enchufe.' })])
       ]),
-      video
+      h('div', { class: 'empo-top-a' }, [
+        ver('tutorial-' + id, 'empo-top-v'),
+        h('h3', { text: 'Qué hago en esta actividad' }),
+        h('p', { text: 'Qué pide, qué haces aquí, qué haces en otra herramienta y qué subes.' }),
+        h('button', { type: 'button', class: 'empo-top-rec', text: 'Cómo funciona esta plantilla', onclick: function () { if (window.RECORRIDO) window.RECORRIDO.abrir(); } })
+      ]),
+      h('div', { class: 'empo-top-b' }, [
+        ver('tutorial-base', 'empo-top-v2'),
+        h('h3', { text: 'Cómo subir tu entrega al aula' }),
+        h('ol', { class: 'empo-top-pasos' }, [
+          h('li', { text: 'Módulo ' + entrega.modulo + ', tema ' + entrega.tema }),
+          h('li', { text: 'Entrega y revisión docente' }),
+          h('li', { text: 'Agregar entrega y Guardar cambios' })
+        ])
+      ])
     ]);
     cab.parentNode.insertBefore(caja, cab.nextSibling);
   }

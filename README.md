@@ -108,7 +108,10 @@ con el nivel «logrado», tips y errores que bajan la nota.
 
 ## Sexta versión (10-12)
 
-- Lámina 3: un video de EMPO por entrega; el mismo video va arriba de cada plantilla, con un chat de EMPO (`plantillas/empo.js`).
+- Arriba de cada plantilla, «¿Qué hago y cómo lo subo?»: el video de EMPO de esa actividad y el de cómo subirla; abajo, el chat de EMPO
+  (`plantillas/empo.js`). No hay lámina de videos en la presentación. El recorrido de la plantilla se abre solo con su botón.
+- **Hack 4, «Cómo se hace un video de EVA»** (`datos/eva.py`, `css/eva.css`, `js/eva.js`): rueda de seis estaciones con Claude Code al
+  centro. Muestra solo el proceso; el video terminado lo presenta el relator. Los hacks son cinco.
 - Portadillas 3D con partículas (`js/exp-portadilla-t3.js`, Three.js en `js/vendor/`), al estilo de la clase 1.
 - Noticias en mosaico y Hack 1 con «Tres identidades».
 - «Por dentro» de imagen, voz y video: demostraciones en pixel art (`js/demos.js`). «Así te clona»: diagrama de flujo (`datos/flujos.py`, `js/flujos.js`).

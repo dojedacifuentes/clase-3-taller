@@ -230,7 +230,8 @@
     // Se abre por defecto cada vez que se entra (pedido del 04-12); solo no se repite al recargar en la misma pestaña
     var visto = null;
     try { visto = sessionStorage.getItem(cfg.clave); } catch (e) { /* sin almacenamiento */ }
-    if (!visto || /[?&]recorrido\b/.test(location.search)) setTimeout(abrir, 350);
+    // En las plantillas no se abre solo (10-12): primero se ve el video «¿Qué hago y cómo lo subo?».
+    if ((!visto && !cfg.manual) || /[?&]recorrido\b/.test(location.search)) setTimeout(abrir, 350);
     return api;
   }
 
@@ -279,7 +280,7 @@
     function en(n) { return function () { if (G.actual() !== n) G.ir(n); }; }
 
     window.RECORRIDO = crearRecorrido({
-      clave: 'plantillas-recorrido-' + G.id,
+      clave: 'plantillas-recorrido-' + G.id, manual: true,
       pagina: document.querySelector('.pagina'),
       alAbrir: function () { pasoAntes = G.actual(); },
       alCerrar: function (terminado) { G.ir(terminado ? 0 : pasoAntes); },

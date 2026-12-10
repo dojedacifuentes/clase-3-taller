@@ -149,7 +149,7 @@ def hack1(B, notas, fuente):
     prompt = ('Foto para una campaña interna de pausas activas: una trabajadora de unos 30 años estira los brazos junto a su '
               'escritorio, luz cálida de tarde, plantas, ambiente tranquilo, espacio libre arriba para el titular. Sin texto.')
     return f'''<section class="slide hk hk1" data-titulo="Hack 1" data-parte="{B['m4t2']}">
-  <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack 1 de 4</span> Módulo 4 · Tema 2</p><h1 class="anim" style="--d:1">Un prompt, dos motores: compáralos antes de elegir</h1></header>
+  <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack 1 de 5</span> Módulo 4 · Tema 2</p><h1 class="anim" style="--d:1">Un prompt, dos motores: compáralos antes de elegir</h1></header>
   <div class="hk1-grid crece">
     <div class="hk1-izq anim" style="--d:2">
       <p class="mini-et">El mismo prompt</p>
@@ -204,7 +204,7 @@ def hack2(B, notas, fuente):
     ]
     return f'''<section class="slide hk hk2" data-titulo="Hack 2" data-parte="{B['m4t4']}">
   {ilustra('il-clip.jpg')}
-  <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack 2 de 4</span> Módulo 4 · Tema 4</p><h1 class="anim" style="--d:1">Tres atajos para pasar de una idea a un video</h1></header>
+  <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack 2 de 5</span> Módulo 4 · Tema 4</p><h1 class="anim" style="--d:1">Tres atajos para pasar de una idea a un video</h1></header>
   {flujo(esc)}
   {fuente('Sitios oficiales de Google (Flow, Veo y NotebookLM), HeyGen, ElevenLabs y CapCut, consultados el 09-12-2026.')}
   {notas('Cambia de pestaña para ver tres flujos distintos. Cada estación se ilumina sola; tócala para explicar qué hace.',
@@ -245,7 +245,7 @@ def hack3(B, notas, fuente):
            ('El repositorio', 'html', [], repo), ('El panel', 'html', [], panel)]
     return f'''<section class="slide hk hk3" data-titulo="Hack 3" data-parte="{B['m5t2']}">
   {ilustra('il-flujo-auto.jpg')}
-  <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack 3 de 4</span> Módulo 5 · Tema 2</p><h1 class="anim" style="--d:1">Cuatro IA en cadena, un repositorio y un panel: un proceso repetible</h1></header>
+  <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack 3 de 5</span> Módulo 5 · Tema 2</p><h1 class="anim" style="--d:1">Cuatro IA en cadena, un repositorio y un panel: un proceso repetible</h1></header>
   {flujo(esc)}
   {fuente('Documentación de Claude Code (skills, MCP y GitHub Actions) y de Model Context Protocol, consultada el 09-12-2026. Ejemplo ficticio.')}
   {notas('Ejemplo ficticio: el equipo de RR. HH. de una empresa inventada publica una pieza semanal de bienestar.',
@@ -268,9 +268,9 @@ def hack4(B, notas, fuente):
     botones = (f'<div class="hk-sim"><button type="button" class="hk-sim-bot" data-err="1">{ICO("triangle-alert")} Error evidente: fecha cambiada</button>'
                f'<button type="button" class="hk-sim-bot" data-err="2">{ICO("eye-off")} Error sutil: tono inadecuado</button>'
                f'<p class="hk-sim-res" aria-live="polite"></p></div>')
-    return f'''<section class="slide hk hk4" data-titulo="Hack 4" data-parte="{B['m5t3']}">
+    return f'''<section class="slide hk hk4" data-titulo="Hack 5" data-parte="{B['m5t3']}">
   {ilustra('il-control.jpg')}
-  <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack 4 de 4</span> Módulo 5 · Tema 3</p><h1 class="anim" style="--d:1">Una IA audita a otra; una persona decide</h1></header>
+  <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack 5 de 5</span> Módulo 5 · Tema 3</p><h1 class="anim" style="--d:1">Una IA audita a otra; una persona decide</h1></header>
   {flujo([('Auditoría cruzada', 'linea', nodos, botones)], pista='Simula un error y mira dónde lo atrapan')}
   {fuente('NIST (2024), «AI risk management framework: Generative AI profile»; Grupo independiente de expertos de alto nivel sobre IA (2019), «Directrices éticas para una IA fiable».')}
   {notas('El hack: pedirle a una segunda IA que revise con una rúbrica atrapa los errores evidentes y ahorra tiempo a quien revisa.',

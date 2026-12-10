@@ -1,0 +1,106 @@
+/* Hack 4 · cómo se hace un video de EVA (10-12). Colores de EVA: #2a8cff, #5a60ff, #a24dff. */
+.ev{--e1:#2a8cff;--e2:#5a60ff;--e3:#a24dff}
+.ev-cuerpo{display:grid;grid-template-columns:470px minmax(0,1fr);gap:36px;align-items:center}
+.ev-rueda{position:relative;width:470px;height:440px}
+.ev-svg{position:absolute;inset:0;width:100%;height:100%}
+.ev-orb{fill:none;stroke:rgba(255,255,255,.14);stroke-width:2}
+.ev-avance{fill:none;stroke:var(--e2);stroke-width:4;stroke-dasharray:0 6;transition:stroke-dasharray .9s cubic-bezier(.3,.7,.2,1)}
+.ev-rayo{stroke:rgba(255,255,255,.1);stroke-width:2;stroke-dasharray:3 7;transition:stroke .4s}
+.ev-rayo.act{stroke:#8fb4ff;stroke-dasharray:6 6;animation:ev-corre .6s linear infinite}
+@keyframes ev-corre{to{stroke-dashoffset:-12}}
+.ev-centro{position:absolute;width:142px;height:142px;margin:-71px 0 0 -71px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 25%,#33408f,#10142e 72%);border:1px solid rgba(143,180,255,.55);box-shadow:0 0 50px rgba(90,96,255,.4);color:#fff;text-align:center}
+.ev-centro .i{width:30px;height:30px;margin-bottom:6px;color:#b9ccff}
+.ev-centro b{font:700 16px/1.2 var(--cuerpo)}
+.ev-centro small{font:500 15px/1.3 var(--cuerpo);color:#cfdafc}
+.ev-n{position:absolute;width:150px;margin:-30px 0 0 -75px;padding:0;border:0;background:none;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ev-ico{position:relative;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:#0d1430;border:2px solid rgba(255,255,255,.25);
+  transition:transform .35s,background .35s,border-color .35s,box-shadow .35s}
+.ev-ico .i{width:26px;height:26px}
+.ev-ico b{position:absolute;right:-6px;top:-6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#10142e;font:700 14px/1 var(--cuerpo)}
+.ev-et{display:flex;flex-direction:column;align-items:center;font:700 16px/1.2 var(--cuerpo);padding:2px 8px;border-radius:8px;background:#030814}
+.ev-et small{font:500 15px/1.25 var(--cuerpo);color:#b8c6dd}
+.ev-n.act .ev-ico{transform:scale(1.14);background:linear-gradient(135deg,var(--e1),var(--e3));border-color:#fff;box-shadow:0 0 34px rgba(90,96,255,.75)}
+.ev-n.hecha .ev-ico{border-color:var(--e2);background:#1b2358}
+.ev-n:focus-visible .ev-ico{outline:3px solid #fff;outline-offset:3px}
+.ev-vis{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ev-ms{position:relative;height:350px;border-radius:22px;overflow:hidden;background:linear-gradient(140deg,#080c1d,#0d1030 60%,#180c33);border:1px solid rgba(143,180,255,.28)}
+.ev-m{position:absolute;inset:0;padding:24px 30px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .4s,transform .5s,visibility .4s}
+.ev-m.act{opacity:1;visibility:visible;transform:none}
+.ev-fs{position:relative;min-height:54px}
+.ev-f{position:absolute;inset:0 0 auto;margin:0;font:500 18px/1.42 var(--cuerpo);color:#dfe8f5;opacity:0;transition:opacity .35s}
+.ev-f.act{opacity:1}.ev-f b{color:#fff}
+
+/* 1 marca */
+.evm-logo{display:flex;align-items:center;justify-content:center;gap:34px}
+.evm-logo img:first-child{height:150px}.evm-logo img:last-child{height:78px}
+.evm-col{display:flex;justify-content:center;gap:14px;margin:24px 0 18px}
+.evm-col i{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35)}
+.ev-m.act .evm-col i{animation:ev-salta .5s calc(.2s + var(--k)*.09s) cubic-bezier(.2,1.5,.4,1) both}
+@keyframes ev-salta{from{opacity:0;transform:scale(.2)}}
+.evm-let{margin:0;text-align:center;font:500 17px/1.3 var(--cuerpo);color:#dfe8f5}.evm-let i{margin:0 8px}
+
+/* 2 voz */
+.evv{display:flex;flex-direction:column;gap:14px}
+.evv p{margin:0;padding:12px 18px;border-radius:14px;font:500 20px/1.35 var(--cuerpo);color:#fff}
+.evv small{display:block;font:700 15px/1.3 var(--cuerpo);color:#b8c6dd;margin-bottom:2px}
+.evv-a{background:rgba(255,255,255,.07)}
+.evv-a s{color:#ffb0c8;text-decoration-color:#ED1566;text-decoration-thickness:3px}
+.evv-f{display:flex;align-items:center;gap:20px;padding-left:18px;color:#a9bdff}.evv-f .i{flex:none;width:44px;height:44px}
+.evv-f ul{margin:0;padding:0;list-style:none;font:600 16px/1.6 var(--cuerpo);color:#dfe8f5}
+.evv-f li::before{content:"✓ ";color:#7ea0ff}
+.evv-b{background:linear-gradient(100deg,rgba(42,140,255,.35),rgba(162,77,255,.35))}
+.ev-m.act .evv-b{animation:ev-sube .6s 1.3s both}
+.ev-m.act .evv-f li{animation:ev-sube .4s .5s both}
+.ev-m.act .evv-f li:nth-child(2){animation-delay:.75s}.ev-m.act .evv-f li:nth-child(3){animation-delay:1s}
+@keyframes ev-sube{from{opacity:0;transform:translateY(12px)}}
+
+/* 3 guion */
+.evg p{margin:0;display:grid;grid-template-columns:1.35fr 1fr;gap:22px;padding:14px 6px;border-top:1px solid rgba(255,255,255,.14);font:500 18px/1.35 var(--cuerpo);color:#fff}
+.evg .evg-c{border:0;padding:0 6px 12px;font:700 16px/1.2 var(--cuerpo);color:#a9bdff}
+.evg-f span:last-child{color:#d3ddec;font-size:17px}
+.evg small{display:block;margin-top:5px;font:600 15px/1.3 var(--cuerpo);color:#7fe0b0}.evg small .i{width:15px;height:15px;vertical-align:-2px}
+.ev-m.act .evg-f{animation:ev-sube .5s calc(.2s + var(--k)*.5s) both}
+
+/* 4 personaje */
+.evp{display:flex;align-items:center;gap:20px;justify-content:center}
+.evp figure{margin:0}.evp img{display:block;object-fit:cover;border-radius:14px}
+.evp figcaption{margin-top:6px;text-align:center;font:600 15px/1.2 var(--cuerpo);color:#dfe8f5}
+.evp-r img{width:180px;height:220px;box-shadow:0 0 0 3px #7ea0ff,0 0 40px rgba(90,96,255,.5)}
+.evp-fl .i{width:34px;height:34px;color:#a9bdff}
+.evp-g{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.evp-g img{width:140px;height:118px;object-position:50% 25%}
+.ev-m.act .evp-g figure{animation:ev-revela .7s calc(.4s + var(--k)*.35s) both}
+@keyframes ev-revela{from{opacity:0;filter:blur(14px);transform:scale(.92)}}
+
+/* 5 habla */
+.evh{display:grid;grid-template-columns:1fr 234px;gap:30px;align-items:center}
+.evh video{width:234px;height:296px;object-fit:cover;border-radius:18px;border:1px solid rgba(143,180,255,.5);background:#05060f}
+.evh p{margin:0;font:500 20px/1.35 var(--cuerpo);color:#fff}
+.evh-o{display:flex;align-items:center;gap:4px;height:104px;margin:14px 0}
+.evh-o i{flex:1;height:var(--h);border-radius:4px;background:linear-gradient(180deg,var(--e1),var(--e3))}
+.slide.activa .ev-m.act .evh-o i{animation:ev-onda .9s calc(var(--k)*-.11s) ease-in-out infinite alternate}
+@keyframes ev-onda{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
+.evh .evh-p{display:flex;gap:10px;font:600 15px/1.2 var(--cuerpo)}
+.evh-p span{display:inline-flex;align-items:center;gap:6px;color:#dfe8f5}
+.evh-p span+span::before{content:"→";margin-right:4px;color:#7ea0ff}
+.evh-p .i{width:18px;height:18px;color:#a9bdff}
+
+/* 6 montaje */
+.evt{position:relative;display:flex;flex-direction:column;gap:10px}
+.evt-p{margin:0;display:grid;grid-template-columns:96px 1fr;align-items:center;font:600 15px/1.2 var(--cuerpo);color:#b8c6dd}
+.evt-c{display:flex;gap:4px;height:92px;align-items:center}
+.evt-c i{height:100%;border-radius:8px;background:50% 25%/cover;font-style:normal}
+.evt-s .evt-c{height:36px}
+.evt-s i{display:flex;align-items:center;justify-content:center;background:rgba(90,96,255,.4);color:#fff;font:600 15px/1 var(--cuerpo);white-space:nowrap}
+.evt-a .evt-c{height:48px;gap:3px}.evt-a i{flex:1;border-radius:3px;background:var(--e1);opacity:.8}
+.evt-x{position:absolute;left:96px;top:-6px;height:208px;width:2px;background:#fff;box-shadow:0 0 12px #fff}
+.slide.activa .ev-m.act .evt-x{animation:ev-cabeza 6s linear infinite}
+@keyframes ev-cabeza{from{left:96px}to{left:calc(100% - 2px)}}
+.evt-fin{display:flex;gap:18px;align-items:center;justify-content:space-between;margin:14px 0 0;font:500 15px/1.3 var(--cuerpo);color:#d3ddec}
+.evt-fin strong{flex:none;display:inline-flex;gap:7px;align-items:center;padding:9px 15px;border-radius:999px;background:#F5B83D;color:#1b1303;font-weight:700}
+.evt-fin .i{width:18px;height:18px}
+.modo-export .ev *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.ev *{animation:none!important}}
+.ev .empo-globo{max-width:none;white-space:nowrap}
+.ev-f{visibility:hidden}.ev-f.act{visibility:visible}

@@ -53,6 +53,6 @@ cromo sobre #02050c, luz de borde fucsia #ED1566 y celeste #3D9BE9, sujeto en el
 | Archivo | Dónde |
 |---|---|
 | nv-riesgo / nv-notebook / nv-minis / nv-riemann.jpg | Noticias de la semana |
-| empo-cafe / empo-critico / empo-hamaca / empo-manta.webp | Escenas de EMPO: láminas 3, 18, 38 y 49 (referencia: empo-saludo.webp) |
+| empo-cafe / empo-critico / empo-hamaca / empo-manta.webp | Escenas de EMPO: plantillas (cafe), Hack 1 y Hack 4 (critico), Hack 3 (hamaca) y cierre (manta) (referencia: empo-saludo.webp) |
 | idv-corporativa / idv-ilustrada / idv-energica.jpg | Hack 1, «Tres identidades» (referencia: ej-nb3-pausas.jpg) |
-| eva-cara.webp, eva-simbolo.svg, eva-nombre.svg | Reservadas para el hack de EVA (aún no se usan) |
+| eva-cara.webp, eva-simbolo.svg, eva-nombre.svg, eva-e1 a e4.jpg, video/eva-habla.mp4 | Hack 4: marca, retrato y cuadros de la cápsula de EVA (material del relator) |

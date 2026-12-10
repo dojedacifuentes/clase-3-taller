@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import t3
 import recorridos as RC  # noqa: E402
 import hacks as H  # noqa: E402
+import eva as EV  # noqa: E402
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
@@ -273,44 +274,6 @@ def noticias():
 </section>'''
 
 
-def videos_entrega():
-    """Pedido del 10-12-2026: «es lo primero que quiero que vean los alumnos»: el video de EMPO de cada entrega (cómo se
-    sube y cómo se lee ese trabajo), antes de todo lo demás. Los videos se cargan solo al abrirlos (preload none)."""
-    def tarjeta(a, d):
-        i, m, t, n, titulo = a[:5]
-        return (f'<button type="button" class="ve-card anim" style="--d:{d}" data-popup="ve-{i}" aria-label="Ver el video de la actividad {i}: {titulo}">'
-                f'<span class="ve-img"><img src="video/tutorial-m{m}-{t}.jpg" alt="" loading="lazy"><span class="ve-play">{ico("play")}</span></span>'
-                f'<span class="ve-n">M{m} · Actividad {t}</span><span class="ve-t">{titulo}</span></button>')
-    def pop(src, kick, tit):
-        return (f'<div class="pop-ancho"><p class="kicker">{kick}</p><h3>{tit}</h3>'
-                f'<video class="tut-v" src="video/{src}.mp4" poster="video/{src}.jpg" controls autoplay playsinline preload="none"></video></div>')
-    m4 = ''.join(tarjeta(a, 3 + k) for k, a in enumerate(ACT[:4]))
-    m5 = ''.join(tarjeta(a, 4 + k) for k, a in enumerate(ACT[4:]))
-    pops = ''.join(f'<template id="pop-ve-{a[0]}">{pop(f"tutorial-m{a[1]}-{a[2]}", f"Video de EMPO · Módulo {a[1]} · Actividad {a[2]}", a[4])}</template>' for a in ACT)
-    pops += f'<template id="pop-ve-base">{pop("tutorial-base", "Video de EMPO · Para todas las entregas", "Cómo subir tu entrega al aula")}</template>'
-    return f'''<section class="slide ve" data-titulo="Antes de empezar: cómo se entrega cada trabajo" data-parte="{B['ap']}">
-  <header class="cab"><p class="kicker anim">Antes de empezar · Míralo una vez y vuelve cuando lo necesites</p><h1 class="anim" style="--d:1">¿Qué hago y cómo lo subo?</h1></header>
-  <div class="ve-cuerpo crece">
-    <button type="button" class="ve-base anim" style="--d:2" data-popup="ve-base" aria-label="Ver el video base: cómo subir tu entrega al aula">
-      <span class="ve-img"><img src="video/tutorial-base.jpg" alt="" loading="lazy"><span class="ve-play">{ico("play")}</span></span>
-      <span class="ve-n">Para las 7 entregas · 1 min</span><span class="ve-t">Cómo subir tu entrega al aula</span>
-      <span class="ve-pasos"><span><b>1</b>Módulo y tema</span><span><b>2</b>Entrega y revisión docente</span><span><b>3</b>Agregar entrega · Guardar</span></span>
-    </button>
-    <div class="ve-grid">
-      <p class="ve-mod anim" style="--d:2">Módulo 4 · una pieza por tema</p>
-      <div class="ve-fila ve-4">{m4}</div>
-      <p class="ve-mod anim" style="--d:3">Módulo 5 · de la tarea al flujo controlado</p>
-      <div class="ve-fila ve-3">{m5}</div>
-    </div>
-    {t3.empo('Grabé siete videos para no repetirlo siete veces. Véanlos. Eso, y un enchufe.', 've-empo', 'empo-cafe')}
-  </div>
-  {pops}
-  {notas('Pedido del equipo: es lo primero que ven, porque la duda más común es qué hacer y cómo subirlo.',
-         'Abre el video base (1 min) y muestra uno de actividad. Diles que la lámina queda en la presentación publicada: pueden volver a ella durante la semana.',
-         'Cada video de actividad muestra el enunciado del aula, el recorrido (plantilla, otra herramienta y aula), lo que se sube y lo que no, y la subida.')}
-</section>'''
-
-
 def interaccion():
     return f'''<section class="slide vacia" data-titulo="Actividad de interacción" data-parte="{B['ap']}">
   {cab('Apertura', 'Actividad de interacción')}
@@ -413,7 +376,7 @@ def tec(clave):
 
 def hack(n, clave, tema):
     return f'''<section class="slide vacia" data-titulo="Hack {n}" data-parte="{B[clave]}">
-  <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack {n} de 4</span> {tema}</p><h1 class="anim" style="--d:1">Hack {n}</h1></header>
+  <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack {n} de 5</span> {tema}</p><h1 class="anim" style="--d:1">Hack {n}</h1></header>
   <div class="vacio crece" aria-hidden="true"></div>
   {notas(f'Lámina reservada para el hack {n} ({tema}). Por definir.')}
 </section>'''
@@ -856,7 +819,7 @@ def referencias():
 def laminas():
     m4, m5 = ACT[:4], ACT[4:]
     return [
-        bienvenida(), portada(), videos_entrega(), noticias(), equipo(), interaccion(), H.por_que(B, notas, fuente), donde(), ruta(), siete(),
+        bienvenida(), portada(), noticias(), equipo(), interaccion(), H.por_que(B, notas, fuente), donde(), ruta(), siete(),
         # Módulo 4
         seccion('m4t1', 1, 'Módulo 4 · Tema 1', 'Ecosistema multimedia con IA', '¿Con qué herramienta harías un afiche para tu oficina?',
                 'tema-ecosistema.jpg', 'red'),
@@ -881,6 +844,7 @@ def laminas():
         seccion('m5t2', 6, 'Módulo 5 · Tema 2', 'Flujos simples con IA', '¿Qué haces siempre en los mismos pasos?',
                 'tema-flujos.jpg', 'paquetes'),
         tec('m5t2'), t3.simulador(B, ico, notas, fuente, lambda: herr_barra('flujo', ['make', 'sheets', 'rosa'])), H.hack3(B, notas, fuente),
+        EV.hack(B, ico, notas, fuente),
         seccion('m5t3', 7, 'Módulo 5 · Tema 3', 'Supervisión humana y riesgos', '¿Qué no dejarías nunca que una máquina envíe sola?',
                 'tema-supervision.jpg', 'escaner'),
         tec('m5t3'), m5_control(), m5_contingencia(), H.hack4(B, notas, fuente),
@@ -893,8 +857,8 @@ def laminas():
 
 def cabecera():
     css = ['marca', 'motor', 'clase', 'reparos', 'equipo', 'experiencias', 'clase2', 'exp-curso', 'exp-portada', 'v3',
-           'rendimiento', 'clase3', 't3', 'recorrido', 'hacks', 'esquemas', 'exp-portadilla-t3']
-    js = ['legible', 'motor', 'experiencias', 'exp-curso', 'exp-portada', 'exp-portadilla-t3', 'v3', 'clase3', 'hacks', 'esquemas', 'flujos', 'demos']
+           'rendimiento', 'clase3', 't3', 'recorrido', 'hacks', 'esquemas', 'eva', 'exp-portadilla-t3']
+    js = ['legible', 'motor', 'experiencias', 'exp-curso', 'exp-portada', 'exp-portadilla-t3', 'v3', 'clase3', 'hacks', 'esquemas', 'flujos', 'demos', 'eva']
     enlaces = '\n'.join(f'<link rel="stylesheet" href="css/{c}.css">' for c in css)
     scripts = '\n'.join(f'<script src="js/{j}.js" defer></script>' for j in js)
     return f'''<!doctype html>
