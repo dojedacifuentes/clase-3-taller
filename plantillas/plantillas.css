@@ -299,3 +299,7 @@ textarea.mono{font-family:var(--mono);font-size:15px}
   ::placeholder{color:#999}
   .parte{break-inside:avoid}
 }
+
+/* Taller 3: qué resuelve cada plantilla */
+.alc{margin:6px 0 0;font-size:13px;font-weight:600;color:#FFC86B}
+.alc.completa{color:#9FD0FA}

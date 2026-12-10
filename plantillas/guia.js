@@ -236,6 +236,15 @@
     var nPide = pasos.map(function (q) { return !!q.pide; }).indexOf(true);
     var bloquePide = h('section', { class: 'g-pide', 'data-paso': String(nPide), 'aria-label': 'Lo que pide la actividad' }, [
       h('p', { class: 'g-pide-para' }, [h('b', { text: 'Para qué: ' }), pi.para]),
+      entrega.alcance ? h('div', { class: 'g-alcance' + (entrega.alcance.completa ? ' completa' : '') }, [
+        h('p', { class: 'g-alc-sello', text: entrega.alcance.completa ? '✔ Esta plantilla resuelve toda la entrega' : '◐ Esta plantilla resuelve una parte: la pieza se hace en otra herramienta' }),
+        h('div', { class: 'g-alc-cols' }, [
+          h('div', {}, [h('h3', { text: 'Lo haces aquí' }), h('ul', {}, entrega.alcance.dentro.map(function (x) { return h('li', { text: x }); }))]),
+          entrega.alcance.fuera.length ? h('div', {}, [h('h3', { text: entrega.alcance.completa ? 'Fuera de aquí' : 'Lo haces en otra herramienta' }),
+            h('ul', {}, entrega.alcance.fuera.map(function (x) { return h('li', { text: x }); }))]) : null
+        ]),
+        entrega.alcance.subes ? h('p', { class: 'g-alc-sube' }, [h('b', { text: 'Subes: ' }), entrega.alcance.subes]) : null
+      ]) : null,
       h('div', { class: 'g-pide-col' }, [
         h('div', { class: 'g-pide-caja' }, [h('h3', { text: 'Lo que vas a hacer' }),
           h('ol', { class: 'g-pide-pasos' }, pi.haces.map(function (x) { return h('li', { text: x }); }))]),

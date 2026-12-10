@@ -15,6 +15,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import t3  # noqa: E402
+
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
 BASE = (AQUI / 'base-clase2.html').read_text(encoding='utf-8')
@@ -58,30 +61,6 @@ PLAN = [
     {"bloque": B['ci'], "min": 6},
 ]
 assert sum(p['min'] for p in PLAN) == 240, sum(p['min'] for p in PLAN)
-
-# ------------------------------------------------------------------ logos (svg en img/logos o monograma)
-H = {
-    'gemini': ('Gemini', 'https://gemini.google.com/app', 'googlegemini', '#A98BE0', ''),
-    'canva': ('Canva', 'https://www.canva.com', None, '#00C4CC', 'Ca'),
-    'designer': ('Designer', 'https://designer.microsoft.com', None, '#2B88D8', 'De'),
-    'eleven': ('ElevenLabs', 'https://elevenlabs.io', None, '#E8E8E8', '11'),
-    'capcut': ('CapCut', 'https://www.capcut.com', None, '#F2F2F2', 'Cc'),
-    'flow': ('Flow', 'https://labs.google/fx/tools/flow', None, '#5B9BF8', 'Fl'),
-    'make': ('Make', 'https://www.make.com', None, '#A259FF', 'Mk'),
-    'chatgpt': ('ChatGPT', 'https://chatgpt.com', None, '#10A37F', 'GPT'),
-    'sheets': ('Hojas de cálculo', 'https://sheets.google.com', 'googlesheets', '#34A853', ''),
-    'gmail': ('Gmail', 'https://mail.google.com', 'gmail', '#EA4335', ''),
-    'docs': ('Documentos', 'https://docs.google.com', 'googledocs', '#5B9BF8', ''),
-}
-
-
-def logo(k):
-    n, url, svg, color, mono = H[k]
-    marca = (f'<span class="lg-ic"><img src="img/logos/{svg}.svg" alt=""></span>' if svg
-             else f'<span class="lg-mono" aria-hidden="true">{mono}</span>')
-    return (f'<a class="lg" href="{url}" target="_blank" rel="noopener" style="--c:{color}" '
-            f'title="Abrir {n}">{marca}<span class="lg-n">{n}</span></a>')
-
 
 def ico(n):
     return f'<svg class="i"><use href="#i-{n}"/></svg>'
@@ -325,24 +304,12 @@ def siete():
 </section>'''
 
 
-def seccion(clave, num, kicker, titulo, pregunta, img, logos_k, extra=''):
-    flotas = ''.join(f'<span class="v3-flota" style="--k:{k}">{logo(x)}</span>' for k, x in enumerate(logos_k))
-    return f'''<section class="slide seccion v3-sec {extra}" data-titulo="{titulo}" data-parte="{B[clave]}" data-pie="no">
-  <img class="fondo-img v3-sec-img" src="img/{img}" alt="">
-  <div class="v3-sec-velo" aria-hidden="true"></div>
-  <div class="v3-aurora no-pptx" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="sec-cont">
-    <p class="sec-num v3-num no-pptx anim" aria-hidden="true">{num:02d}</p>
-    <div class="sec-txt">
-      <p class="kicker anim" style="--d:1">{kicker}</p>
-      <h1 class="titulo-xl anim" style="--d:2">{titulo}</h1>
-      <p class="lead sec-pregunta anim" style="--d:3">{pregunta}</p><p class="ps-chat sec-chat anim" style="--d:4">{ico('message-circle')}<span>Responde en el chat</span></p>
-    </div>
-  </div>
-  <div class="v3-flotas">{flotas}</div>
-  {notas('<b>Abre con la pregunta:</b> que respondan en el chat; lee dos o tres respuestas y conversa un par de minutos antes de explicar.',
-         'Los logos de la derecha abren las herramientas del tema.')}
-</section>'''
+def seccion(clave, num, kicker, titulo, pregunta, img, fx):
+    return t3.seccion_t3(B, ico, notas, clave, num, kicker, titulo, pregunta, img, fx)
+
+
+def tec(clave):
+    return t3.tecnica(B, ico, notas, fuente, clave)
 
 
 def hack(n, clave, tema):
@@ -498,32 +465,6 @@ def m5_matriz():
 </section>'''
 
 
-def m5_flujo():
-    pasos = [('clock', 'Se inicia', 'Todos los días a las 16:00.'), ('table', 'Lee la planilla', 'Nombre, correo y hora de cada persona.'),
-             ('sparkles', 'La IA redacta', 'Un mensaje por fila.'), ('mail', 'Se envía', 'Un correo a cada uno.')]
-    li = ''.join(f'<li class="h4-paso{" fin" if k == 3 else ""}"><span class="h4-n">{k + 1}</span><span class="h4-ico">{ico(i)}</span>'
-                 f'<div><p class="h4-t">{t}</p><p class="h4-d">{d}</p></div></li>' for k, (i, t, d) in enumerate(pasos))
-    return f'''<section class="slide" data-titulo="Un flujo de 3 a 5 pasos" data-parte="{B['m5t2']}">
-  {cab('Módulo 5 · Tema 2 · Flujos simples con IA', 'Un flujo: cada paso recibe algo y entrega algo')}
-  <div class="dos-col crece" style="--cols:minmax(0,1.1fr) minmax(0,.9fr);--gap:30px;--alinea:center">
-    <ol class="h4-flujo anim" style="--d:2">{li}</ol>
-    <div class="anim" style="--d:3">
-      <p class="mini-et">Dónde se arma</p>
-      <div class="lg-fila">{logo('make')}{logo('gemini')}{logo('chatgpt')}</div>
-      <p class="mono">Make en el computador · acciones programadas de Gemini o tareas programadas de ChatGPT en el celular.</p>
-    </div>
-  </div>
-  <div class="banda anim" style="--d:4"><span class="ico-b">🧪</span><p><b>Pruébalo para que falle:</b> una fila casi vacía muestra si la IA inventa. Ubica el paso, corrige y repite.</p></div>
-  {fuente('Make (s. f.), «Pricing»; Zapier (2026), «Send data between steps by mapping fields».')}
-  {notas('Es el flujo de Rosa, la secretaria del centro médico del aula: recordatorios de hora. Muestra en vivo un flujo '
-         'parecido en Make o una acción programada de Gemini.',
-         'Para la actividad 6: tabla de 3 a 5 pasos con lo que recibe y entrega cada uno, al menos un paso con IA y otro con '
-         'correo, planilla o calendario; dos capturas (el flujo armado y un resultado) y una falla corregida.',
-         'Recuerda: conectar solo la cuenta de práctica y leer los permisos que pide. Si en su empresa hay una herramienta de '
-         'automatización, preguntar antes a la jefatura.')}
-</section>'''
-
-
 def m5_control():
     return f'''<section class="slide" data-titulo="¿Dónde revisa una persona?" data-parte="{B['m5t3']}">
   {cab('Módulo 5 · Tema 3 · Supervisión humana · Vota en el chat', 'En el flujo de Rosa, ¿dónde pondrías el control?')}
@@ -583,7 +524,8 @@ def mision(mod, acts, clave, minutos):
       <li><p class="pa-et"><b>1</b>Qué hacer</p><ol class="pa-lista">{pasos}</ol>
         <a class="btn sec" href="{PLANTILLAS_URL}entrega-m{m}-{t}.html" target="_blank" rel="noopener">{ico('pen-line')}<span>Abrir la plantilla guiada</span></a></li>
       <li><p class="pa-et"><b>2</b>Qué entregar</p><p class="pa-txt">{entregar}</p><div class="act-crs"><p class="mini-et">Cómo se evalúa · se aprueba con 60 puntos</p>{crs}</div><div class="pa-tips"><p class="mini-et">Tips</p><ul>{tp}</ul></div></li>
-      <li><p class="pa-et"><b>3</b>Dónde se sube</p><p class="pa-ruta">Módulo {m} → Tema {t} → «Entrega y revisión docente»</p><p class="pa-txt">Ahí: «Agregar entrega» → adjunta tu archivo → «Guardar cambios». Con datos reales queda en 0 puntos y se reenvía.</p></li>
+      <li><p class="pa-et"><b>3</b>Dónde se sube</p><p class="pa-ruta">Módulo {m} → Tema {t} → «Entrega y revisión docente»</p><p class="pa-txt">Ahí: «Agregar entrega» → adjunta tu archivo → «Guardar cambios». Con datos reales queda en 0 puntos y se reenvía.</p>
+        <video class="pa-video" src="video/tutorial-m{m}-{t}.mp4" poster="video/tutorial-m{m}-{t}.jpg" controls preload="none" playsinline></video></li>
     </ol>
   </div></template>'''
     base = 0 if mod == 4 else 4
@@ -598,7 +540,7 @@ def mision(mod, acts, clave, minutos):
   </div>
   <div class="mis4-pie anim" style="--d:5">
     <p>{ico('clock')}<span>{minutos} minutos: unos {por} por actividad</span></p>
-    <div class="acciones"><a class="btn" href="{AULA}" target="_blank" rel="noopener">{ico('graduation-cap')}<span>Abrir el aula</span></a><a class="btn sec" href="https://gemini.google.com/app" target="_blank" rel="noopener"><img class="btn-logo" src="img/gemini.svg" alt=""><span>Abrir Gemini</span></a></div>
+    <div class="acciones"><a class="btn" href="{AULA}" target="_blank" rel="noopener">{ico('graduation-cap')}<span>Abrir el aula</span></a><a class="btn sec" href="https://gemini.google.com/app" target="_blank" rel="noopener">{ico("sparkles")}<span>Abrir Gemini</span></a></div>
   </div>
   <p class="mis4-roles">En la sala: una persona facilita, otra comparte su avance y otra revisa con la rúbrica.</p>
   {pops}
@@ -623,7 +565,16 @@ def abre(mod, acts, clave):
       <p class="ds-pasos anim" style="--d:3">Se suben en el aula: <b>Módulo {mod} → su tema → «Entrega y revisión docente»</b> → «Agregar entrega» → «Guardar cambios».</p>
       <div class="acciones anim" style="--d:3">{bot}</div>
     </div>
+    <div class="tut anim" style="--d:3">
+      <button type="button" class="tut-video" data-popup="tut-base" aria-label="Ver el minitutorial: cómo subir tu entrega al aula">
+        <img src="video/tutorial-base.jpg" alt=""><span class="tut-play">{ico('play')}</span>
+        <span class="tut-t"><b>Minitutorial · 1 min</b>Cómo subir tu entrega al aula</span>
+      </button>
+      {t3.empo('¿Dudas al subir? Mira el minitutorial: son unos segundos.', 'empo-abre')}
+    </div>
   </div>
+  <template id="pop-tut-base"><div class="pop-ancho"><p class="kicker">Minitutorial</p><h3>Cómo subir tu entrega al aula</h3>
+    <video class="tut-v" src="video/tutorial-base.mp4" poster="video/tutorial-base.jpg" controls autoplay playsinline></video></div></template>
   {notas('Muestra una plantilla en vivo: el primer paso «Lo que pide esta actividad» (requisitos, formato, rúbrica y tips), el '
          'ejemplo en gris, los datos de prueba, el prompt con «Copiar y abrir Gemini», la cuenta regresiva y la descarga en '
          'Word o PDF. Lo que escriben queda solo en su navegador.',
@@ -711,17 +662,18 @@ REFS = [
     'Universidad Simón Bolívar. (s. f.). <i>Guía para la creación de videos educativos</i>. https://unisimon.edu.co/showimagen/v/Comunicaciones/20200925103940_0.pdf',
     'University of Bath. (s. f.). <i>Automation standards for Microsoft Power Automate</i>. https://bath.ac.uk/guides/automation-standards-for-microsoft-power-automate',
     'Zapier. (2026, 18 de junio). <i>Send data between steps by mapping fields</i>. Zapier Help Center. https://help.zapier.com/hc/en-us/articles/8496343026701',
-]
+] + t3.REFS_NUEVAS
+REFS.sort(key=lambda r: re.sub(r'<[^>]+>', '', r).lower())
 
 
 def referencias():
     def li(r):
         return '<li>' + re.sub(r'(https?://\S+)', r'<a href="\1" target="_blank" rel="noopener">\1</a>', r) + '</li>'
-    mitad = (len(REFS) + 1) // 2
+    t = (len(REFS) + 2) // 3
     out = []
-    for k, parte in enumerate((REFS[:mitad], REFS[mitad:]), 1):
-        out.append(f'''<section class="slide" data-titulo="Referencias ({k} de 2)" data-parte="{B['ci']}">
-  <header class="cab"><p class="kicker">Referencias · APA 7</p><h1>Referencias ({k} de 2)</h1></header>
+    for k, parte in enumerate((REFS[:t], REFS[t:2 * t], REFS[2 * t:]), 1):
+        out.append(f'''<section class="slide" data-titulo="Referencias ({k} de 3)" data-parte="{B['ci']}">
+  <header class="cab"><p class="kicker">Referencias · APA 7</p><h1>Referencias ({k} de 3)</h1></header>
   <ol class="refs crece">{''.join(li(r) for r in parte)}</ol>
   {notas('Fuentes citadas en las láminas, las mismas de las prácticas del aula.')}
 </section>''')
@@ -735,31 +687,31 @@ def laminas():
         bienvenida(), portada(), equipo(), interaccion(), donde(), ruta(), siete(),
         # Módulo 4
         seccion('m4t1', 1, 'Módulo 4 · Tema 1', 'Ecosistema multimedia con IA', '¿Con qué herramienta harías un afiche para tu oficina?',
-                'banner-modulo-4.jpg', ['gemini', 'canva', 'designer', 'eleven']),
-        m4_herramientas(), m4_sepuede(),
+                'tema-ecosistema.jpg', 'red'),
+        tec('m4t1'), m4_herramientas(), m4_sepuede(),
         seccion('m4t2', 2, 'Módulo 4 · Tema 2', 'Imágenes y gráficos', '¿Qué necesita recordar tu equipo este mes?',
-                'banner-modulo-4.jpg', ['gemini', 'canva'], 'v3-sec-prompt'),
-        m4_imagen(), hack(1, 'm4t2', 'Módulo 4 · Tema 2'),
+                'tema-imagenes.jpg', 'particulas'),
+        tec('m4t2'), m4_imagen(), hack(1, 'm4t2', 'Módulo 4 · Tema 2'),
         seccion('m4t3', 3, 'Módulo 4 · Tema 3', 'Audio y música', '¿Qué aviso de tu trabajo se entiende mejor escuchado que leído?',
-                'banner-modulo-4.jpg', ['eleven', 'canva', 'capcut'], 'v3-sec-negra'),
-        m4_audio(),
+                'tema-audio.jpg', 'onda'),
+        tec('m4t3'), m4_audio(),
         seccion('m4t4', 4, 'Módulo 4 · Tema 4', 'Clips y video breve', '¿Qué le contarías a tu equipo en un minuto?',
-                'banner-modulo-4.jpg', ['gemini', 'eleven', 'capcut', 'flow']),
-        m4_clip(), hack(2, 'm4t4', 'Módulo 4 · Tema 4'),
+                'tema-clips.jpg', 'cabezal'),
+        tec('m4t4'), m4_clip(), hack(2, 'm4t4', 'Módulo 4 · Tema 4'),
         mision(4, m4, 's1', 70), abre(4, m4, 's1'), trabajar(4, m4, 's1', 66),
         plenaria(4, 'p1', [('📜', '¿Qué descubriste al leer una licencia?'), ('🖼️', '¿Qué sesgo o defecto corregiste?'),
                            ('🎙️', '¿Cómo cambió tu aviso al escribirlo para el oído?'), ('🎬', '¿Qué fue lo más difícil de tu clip?')]),
         receso(),
         # Módulo 5
         seccion('m5t1', 5, 'Módulo 5 · Tema 1', 'Potencial de automatización', '¿Qué tarea repites tanto que te gustaría no volver a hacer?',
-                'banner-modulo-5.jpg', ['docs', 'sheets']),
-        m5_matriz(),
+                'tema-matriz.jpg', 'grilla'),
+        tec('m5t1'), m5_matriz(),
         seccion('m5t2', 6, 'Módulo 5 · Tema 2', 'Flujos simples con IA', '¿Qué haces siempre en los mismos pasos?',
-                'banner-modulo-5.jpg', ['make', 'gemini', 'chatgpt', 'sheets'], 'v3-sec-celdas'),
-        m5_flujo(), hack(3, 'm5t2', 'Módulo 5 · Tema 2'),
+                'tema-flujos.jpg', 'paquetes'),
+        tec('m5t2'), t3.simulador(B, ico, notas, fuente), hack(3, 'm5t2', 'Módulo 5 · Tema 2'),
         seccion('m5t3', 7, 'Módulo 5 · Tema 3', 'Supervisión humana y riesgos', '¿Qué no dejarías nunca que una máquina envíe sola?',
-                'banner-modulo-5.jpg', ['make', 'gmail'], 'v3-sec-negra'),
-        m5_control(), m5_contingencia(), hack(4, 'm5t3', 'Módulo 5 · Tema 3'),
+                'tema-supervision.jpg', 'escaner'),
+        tec('m5t3'), m5_control(), m5_contingencia(), hack(4, 'm5t3', 'Módulo 5 · Tema 3'),
         mision(5, m5, 's2', 63), abre(5, m5, 's2'), trabajar(5, m5, 's2', 60),
         plenaria(5, 'p2', [('🧮', '¿Qué tarea quedó en «Empieza aquí»?'), ('🧪', '¿Qué falla encontraste en tu flujo?'),
                            ('🧑‍⚖️', '¿Dónde pusiste a una persona a revisar?')]),
@@ -769,8 +721,8 @@ def laminas():
 
 def cabecera():
     css = ['marca', 'motor', 'clase', 'reparos', 'equipo', 'experiencias', 'clase2', 'exp-curso', 'exp-portada', 'v3',
-           'rendimiento', 'clase3']
-    js = ['motor', 'experiencias', 'exp-curso', 'exp-portada', 'v3']
+           'rendimiento', 'clase3', 't3']
+    js = ['motor', 'experiencias', 'exp-curso', 'exp-portada', 'v3', 'clase3']
     enlaces = '\n'.join(f'<link rel="stylesheet" href="css/{c}.css">' for c in css)
     scripts = '\n'.join(f'<script src="js/{j}.js" defer></script>' for j in js)
     return f'''<!doctype html>

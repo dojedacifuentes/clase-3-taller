@@ -310,3 +310,11 @@ html.rc-abierto .pagina{transition:transform .5s cubic-bezier(.2,.75,.2,1)}
 .g-pide-tips li::marker{content:"💡  "}
 .g-pide-err li::marker{content:"⚠️  "}
 @media (max-width:900px){.g-pide-col{grid-template-columns:1fr}}
+.g-alcance{border-radius:16px;padding:14px 16px;border:1px solid rgba(255,190,90,.45);background:rgba(255,170,40,.07)}
+.g-alcance.completa{border-color:rgba(var(--ce-rgb),.5);background:rgba(var(--ce-rgb),.08)}
+.g-alc-sello{margin:0 0 10px;font-weight:700;font-size:15px}
+.g-alc-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g-alc-cols h3{margin:0 0 6px;font:400 15px/1.2 var(--titulo)}
+.g-alc-cols ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13.5px;line-height:1.4}
+.g-alc-sube{margin:10px 0 0;font-size:13.5px}
+@media (max-width:900px){.g-alc-cols{grid-template-columns:1fr}}

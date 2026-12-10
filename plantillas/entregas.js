@@ -487,6 +487,27 @@
     ]
   };
 
+  /* Qué resuelve la plantilla y qué se hace en otra herramienta (pedido del 09-12-2026) */
+  var ALCANCE = {
+    'm4-1': { completa: true, dentro: ['La ficha completa: tu pieza, la tabla que compara dos herramientas, lo que dicen sus términos (con la fecha) y tu elección.'],
+      fuera: ['Leer los términos de cada herramienta en su sitio web (los copias aquí).'] },
+    'm4-2': { completa: false, dentro: ['La nota del afiche: tu mensaje, las tres versiones, el prompt final y el sesgo o defecto que corregiste.'],
+      fuera: ['Generar las tres imágenes en Gemini.', 'Componer el afiche en Canva y descargarlo en PNG, JPG o PDF.'],
+      subes: 'Dos archivos juntos: el afiche + esta nota.' },
+    'm4-3': { completa: false, dentro: ['El guion para el oído y la nota de tres líneas (herramientas, derechos y consentimiento).'],
+      fuera: ['La locución en ElevenLabs y la música en Eleven Music o Canva.', 'Juntar voz y música en CapCut o Canva y exportar un MP3 o M4A.'],
+      subes: 'Dos archivos juntos: el audio + esta nota.' },
+    'm4-4': { completa: false, dentro: ['El guion por secuencias (que suma 60 s) y la ficha de uso ético de cada recurso.'],
+      fuera: ['Las imágenes, la voz y la música (puedes reutilizar las de los temas 2 y 3).', 'El montaje en CapCut o Canva y el MP4 de 55 a 65 s.'],
+      subes: 'El clip en MP4 (o su enlace de Drive o YouTube «no listado») + esta ficha.' },
+    'm5-1': { completa: true, dentro: ['La matriz completa: tus tres tareas, su impacto y su riesgo, el cuadrante y cuál va primero.'], fuera: [] },
+    'm5-2': { completa: false, dentro: ['La tarea, la tabla de pasos, qué muestra cada captura y la falla corregida.'],
+      fuera: ['Armar y hacer correr el flujo en Make, Gemini o ChatGPT, con datos inventados.', 'Tomar dos capturas y pegarlas en el Word descargado.'],
+      subes: 'Un archivo: el Word con tus dos capturas pegadas (o en PDF).' },
+    'm5-3': { completa: true, dentro: ['Todo: el flujo, los riesgos con sus controles, el plan de contingencia y el efecto de los controles.'],
+      fuera: ['Nada: puedes usar tu flujo del tema 2 o el de Rosa, aunque el tuyo no haya funcionado.'] }
+  };
+
   /* Lo que se repite en cada entrega: la línea de arriba del archivo, dónde se sube y la regla de aprobación */
   window.PLANTILLAS.entregas.forEach(function (e) {
     e.cabecera = window.PLANTILLAS.taller + ' · Módulo ' + e.modulo + ' · Tema ' + e.tema + ' · ' + CURSO;
@@ -494,5 +515,6 @@
       e.subir = 'Adjunta tu PDF o Word (' + (e.paginas === 2 ? 'de 1 a 2 páginas' : 'una página') + ').';
     }
     if (e.pide) e.pide.aprueba = APRUEBA;
+    e.alcance = ALCANCE[e.id];
   });
 })();

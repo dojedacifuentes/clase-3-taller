@@ -1,0 +1,169 @@
+/* Taller 3 · segunda vuelta (09-12-2026): portadillas animadas, láminas «Por dentro», simulador del flujo y EMPO */
+
+/* ---------- Portadillas: imagen de Flow nítida a la derecha + animación propia del tema ---------- */
+.t3-sec{background:#02050c;overflow:hidden}
+.t3-sec .t3-sec-img{opacity:1;filter:saturate(1.05) contrast(1.04);object-position:right center}
+.slide.activa.t3-sec .t3-sec-img{animation:t3-kb 26s ease-in-out infinite alternate}
+@keyframes t3-kb{from{transform:scale(1.03) translate(.8%,0)}to{transform:scale(1.11) translate(-1.6%,-1%)}}
+.t3-sec-velo{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(2,5,12,.97) 0%,rgba(2,5,12,.88) 30%,rgba(2,5,12,.35) 52%,rgba(2,5,12,0) 68%),
+             linear-gradient(0deg,rgba(2,5,12,.75),rgba(2,5,12,0) 28%)}
+.t3-fx{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mix-blend-mode:screen}
+.t3-scan{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px)}
+.slide.activa .t3-scan::after{content:"";position:absolute;left:0;right:0;height:22%;top:-22%;
+  background:linear-gradient(180deg,transparent,rgba(var(--ce-rgb),.07),transparent);animation:t3-barrido 7s linear infinite}
+@keyframes t3-barrido{to{top:100%}}
+.t3-sec .sec-txt{max-width:760px;position:relative;z-index:2}
+.t3-sec .titulo-xl{text-shadow:0 4px 40px rgba(0,0,0,.6)}
+
+/* ---------- EMPO pequeño, con su globo ---------- */
+.empo-tip{position:absolute;display:flex;align-items:flex-end;gap:8px;pointer-events:none;z-index:3}
+.empo-v{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 8px 18px rgba(var(--fu-rgb),.28))}
+.slide.activa .empo-v{animation:empo-flota 5s ease-in-out infinite}
+@keyframes empo-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.empo-globo{max-width:250px;margin:0 0 54px;padding:9px 13px;border-radius:14px 14px 14px 4px;font-size:13.5px;line-height:1.35;
+  color:var(--tx);background:rgba(12,28,56,.92);border:1px solid rgba(var(--ce-rgb),.35);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.slide.activa .empo-globo{animation:empo-globo .5s 1.2s both cubic-bezier(.2,.9,.3,1.2)}
+@keyframes empo-globo{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+.tec .empo-tip{left:6px;bottom:-6px}
+
+/* ---------- «Por dentro» ---------- */
+.tec-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 8px;margin-right:6px;border-radius:999px;
+  background:rgba(var(--ce-rgb),.16);border:1px solid rgba(var(--ce-rgb),.45);color:var(--ce-tx)}
+.tec-chip svg{width:15px;height:15px}
+.tec-cuerpo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;align-items:stretch;min-height:0}
+.tec-izq{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tec-pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:relative}
+.tec-pasos::before{content:"";position:absolute;left:8%;right:8%;top:29px;height:2px;z-index:0;
+  background:linear-gradient(90deg,rgba(var(--ce-rgb),.15),rgba(var(--fu-rgb),.6),rgba(var(--ce-rgb),.15));background-size:200% 100%}
+.slide.activa .tec-pasos::before{animation:tec-flujo 3s linear infinite}
+@keyframes tec-flujo{to{background-position:-200% 0}}
+.tec-paso{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;
+  cursor:pointer;color:var(--tx-2);font:inherit;text-align:center}
+.tec-n{display:none}
+.tec-ico{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:rgba(12,28,56,.95);
+  border:1px solid var(--linea);transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.tec-ico svg{width:26px;height:26px}
+.tec-nom{font-size:14px;line-height:1.2;font-weight:600}
+.tec-paso:hover .tec-ico{transform:translateY(-3px);border-color:rgba(var(--ce-rgb),.7)}
+.tec-paso.activo{color:var(--tx)}
+.tec-paso.activo .tec-ico{background:linear-gradient(150deg,rgba(var(--fu-rgb),.9),rgba(var(--en-rgb),.9));border-color:transparent;
+  box-shadow:0 0 0 4px rgba(var(--fu-rgb),.18),0 10px 30px rgba(var(--fu-rgb),.35);transform:scale(1.06)}
+.tec-paso.visto:not(.activo) .tec-ico{border-color:rgba(var(--ce-rgb),.55)}
+.tec-caja{flex:1;min-height:0;padding:14px 20px;border-radius:18px;border:1px solid var(--linea);background:var(--vidrio);display:flex;align-items:center}
+.tec-det{margin:0;font-size:19px;line-height:1.4;color:var(--tx)}
+.tec-det b{color:var(--rosa-tx)}
+.tec-det code,.sim code{font-family:var(--mono);font-size:.86em;padding:1px 6px;border-radius:6px;background:rgba(var(--ce-rgb),.14);color:var(--ce-tx)}
+.tec-det:not([hidden]){animation:tec-entra .35s ease-out both}
+@keyframes tec-entra{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.tec-pista{margin:0;font-size:13px;color:var(--tx-3);display:flex;align-items:center;gap:6px}
+.tec-pista svg{width:15px;height:15px}
+.tec-der{position:relative;min-height:0;display:flex}
+.tec-vis{position:relative;flex:1;border-radius:20px;overflow:hidden;border:1px solid var(--linea);background:radial-gradient(120% 90% at 70% 30%,#0b1c3a,#02050c 70%)}
+.vis-et{position:absolute;left:14px;top:12px;margin:0;font-size:12.5px;letter-spacing:.04em;color:var(--tx-2);
+  padding:4px 10px;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid var(--linea)}
+/* difusión */
+.vis-dif img,.vis-dif canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%}
+.vis-dif img{transition:filter .8s ease}
+.vis-dif canvas{transition:opacity .8s ease}
+/* onda */
+.vis-onda{display:flex;align-items:center;justify-content:center}
+.espectro{display:flex;align-items:center;gap:5px;height:62%;padding:0 26px}
+.espectro i{width:8px;border-radius:4px;height:20%;background:linear-gradient(180deg,rgb(var(--fu-claro-rgb)),rgb(var(--ce-rgb)))}
+.slide.activa .espectro i{animation:eq 1.1s ease-in-out infinite alternate;animation-delay:calc(var(--k) * -73ms)}
+@keyframes eq{0%{height:12%}35%{height:78%}70%{height:34%}100%{height:92%}}
+.vis-onda .vis-et{top:auto;bottom:14px;left:50%;transform:translateX(-50%)}
+/* cinta */
+.vis-cinta{display:flex;align-items:center}
+.cinta{display:flex;gap:10px;padding:0 10px;will-change:transform}
+.slide.activa .cinta{animation:cinta 8s linear infinite}
+@keyframes cinta{to{transform:translateX(-50%)}}
+.cinta i{flex:none;width:150px;height:100px;border-radius:8px;border:2px solid rgba(255,255,255,.18);
+  background:url(../img/tema-clips.jpg) calc(70% + var(--k) * 6px) 50%/420% auto;filter:hue-rotate(calc(var(--k) * 6deg))}
+.vis-cinta::after{content:"";position:absolute;top:8%;bottom:8%;left:50%;width:3px;background:rgb(var(--fu-claro-rgb));
+  box-shadow:0 0 18px rgb(var(--fu-rgb))}
+/* json */
+.vis-json{display:flex;align-items:center;justify-content:center}
+.json{margin:0;font:500 21px/1.6 var(--mono);color:var(--tx-2)}
+.json .k{color:var(--ce-tx)}.json .v{color:var(--rosa-tx)}.json .b{color:var(--alerta-tx)}
+.vis-json .vis-et{top:auto;bottom:14px}
+/* reglas */
+.vis-reglas{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:24px}
+.rg{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;border:1px solid rgba(var(--ce-rgb),.4);background:rgba(var(--ce-rgb),.08)}
+.rg.ia{border-color:rgba(var(--fu-rgb),.45);background:rgba(var(--fu-rgb),.08)}
+.rg-t{font:400 20px/1 var(--titulo);min-width:64px}
+.rg-x{font:500 17px/1.3 var(--mono);color:var(--tx-2)}
+.slide.activa .rg.ia .rg-x{animation:titila 2.4s steps(3) infinite}
+@keyframes titila{50%{opacity:.55}}
+/* control */
+.vis-ctrl{display:flex;align-items:center;justify-content:center}
+.ctrl-fila{display:flex;align-items:center;gap:10px}
+.ctrl-fila .cn{width:74px;height:74px;border-radius:20px;display:grid;place-items:center;font:400 22px/1 var(--titulo);
+  background:rgba(12,28,56,.95);border:1px solid var(--linea)}
+.ctrl-fila .persona{border-color:rgba(var(--alerta-rgb),.8);box-shadow:0 0 0 6px rgba(var(--alerta-rgb),.12)}
+.slide.activa .ctrl-fila .persona{animation:pulso 2s ease-in-out infinite}
+@keyframes pulso{50%{box-shadow:0 0 0 14px rgba(var(--alerta-rgb),0)}}
+.ctrl-fila .ct{width:56px;height:2px;background:linear-gradient(90deg,rgba(var(--ce-rgb),.2),rgba(var(--ce-rgb),.9));background-size:200% 100%}
+.slide.activa .ctrl-fila .ct{animation:tec-flujo 1.6s linear infinite}
+.vis-ctrl .vis-et{top:auto;bottom:14px}
+.vis-red canvas{position:absolute;inset:0;width:100%;height:100%}
+
+/* ---------- Simulador del flujo de Rosa ---------- */
+.sim-cuerpo{display:flex;flex-direction:column;gap:20px;min-height:0}
+.sim-pista{position:relative;height:150px;margin:0 46px}
+.sim-linea{position:absolute;left:0;right:0;top:36px;width:100%;height:20px;overflow:visible}
+.sim-linea line{stroke:rgba(var(--ce-rgb),.45);stroke-width:2;stroke-dasharray:6 6}
+.slide.activa .sim-linea line{animation:sim-dash 1s linear infinite}
+@keyframes sim-dash{to{stroke-dashoffset:-12}}
+.sim-nodo{position:absolute;left:calc(var(--x) * 100%);top:0;transform:translateX(-50%);width:170px;display:flex;flex-direction:column;
+  align-items:center;gap:5px;padding:0;border:0;background:none;color:var(--tx);font:inherit;cursor:pointer;text-align:center}
+.sim-ico{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;background:rgba(12,28,56,.97);border:1px solid var(--linea);
+  transition:all .25s}
+.sim-ico svg{width:30px;height:30px}
+.sim-t{font-weight:700;font-size:15px}
+.sim-d{font-size:12.5px;line-height:1.3;color:var(--tx-3)}
+.sim-nodo:hover .sim-ico,.sim-nodo.sel .sim-ico{border-color:rgba(var(--ce-rgb),.8);transform:translateY(-3px)}
+.sim-nodo.ok .sim-ico{background:linear-gradient(150deg,rgba(var(--ce-rgb),.85),rgba(var(--en-rgb),.9));border-color:transparent;box-shadow:0 0 24px rgba(var(--ce-rgb),.45)}
+.sim-nodo.ia.ok .sim-ico{background:linear-gradient(150deg,rgba(var(--fu-rgb),.9),rgba(var(--en-rgb),.9));box-shadow:0 0 24px rgba(var(--fu-rgb),.5)}
+.sim-nodo.alto .sim-ico{background:rgba(var(--alerta-rgb),.22);border-color:rgb(var(--alerta-rgb));box-shadow:0 0 26px rgba(var(--alerta-rgb),.55)}
+.sim-nodo.off{opacity:.35}
+.sim-paquete{position:absolute;top:24px;left:0;transform:translateX(-50%);z-index:2;padding:4px 9px;border-radius:9px;font:700 14px/1 var(--mono);
+  color:#fff;background:rgb(var(--fu-rgb));box-shadow:0 0 18px rgba(var(--fu-rgb),.8);opacity:0;transition:left .7s cubic-bezier(.6,0,.3,1),opacity .2s}
+.sim-paquete.va{opacity:1}
+.sim-paquete.error{background:rgb(var(--alerta-rgb));color:#1a1000;box-shadow:0 0 18px rgba(var(--alerta-rgb),.8)}
+.sim-abajo{display:grid;grid-template-columns:300px 1fr;gap:20px;min-height:0;flex:1}
+.sim-ctrl{display:flex;flex-direction:column;gap:10px}
+.sim-ctrl .btn{justify-content:flex-start}
+.sim-panel{position:relative;padding:14px 18px;border-radius:16px;border:1px solid var(--linea);background:rgba(2,5,12,.7);overflow:auto;min-height:150px}
+.sim-ayuda{margin:0;color:var(--tx-2);font-size:15px}
+.sim-io p{margin:4px 0;font-size:15.5px;line-height:1.4}
+.sim-io-t{display:flex;align-items:center;gap:8px;font-weight:700}
+.sim-io-t svg{width:18px;height:18px}
+.sim-log{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.55;color:var(--tx-2)}
+.sim-log li{animation:tec-entra .3s ease-out both}
+.sim-log .ok{color:var(--ce-tx)}.sim-log .warn{color:var(--alerta-tx)}.sim-log .fin{color:var(--rosa-tx);font-weight:700}
+
+/* En el PPTX y la impresión, todo quieto y a la vista */
+.modo-export .tec-det[hidden]{display:block!important;font-size:15px}
+.modo-export .t3-fx,.modo-export .empo-tip{display:none}
+@media (prefers-reduced-motion:reduce){.slide.activa .t3-sec-img,.slide.activa .espectro i,.slide.activa .cinta,.slide.activa .empo-v{animation:none}}
+
+/* ---------- Minitutorial en «Abre tus plantillas» ---------- */
+.abre{grid-template-columns:minmax(0,1fr) 420px}
+.tut{position:relative;display:flex;flex-direction:column;gap:12px;align-self:center}
+.tut-video{position:relative;display:block;padding:0;border:1px solid rgba(var(--ce-rgb),.45);border-radius:18px;overflow:hidden;cursor:pointer;
+  background:#02050c;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:transform .25s,box-shadow .25s}
+.tut-video:hover{transform:translateY(-3px);box-shadow:0 22px 60px rgba(var(--fu-rgb),.25)}
+.tut-video img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;opacity:.85}
+.tut-play{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;display:grid;place-items:center;
+  background:rgb(var(--fu-rgb));color:#fff;box-shadow:0 0 0 10px rgba(var(--fu-rgb),.2)}
+.slide.activa .tut-play{animation:pulso-fu 2.2s ease-in-out infinite}
+@keyframes pulso-fu{50%{box-shadow:0 0 0 18px rgba(var(--fu-rgb),0)}}
+.tut-play svg{width:28px;height:28px;margin-left:4px}
+.tut-t{position:absolute;left:0;right:0;bottom:0;padding:12px 16px;text-align:left;font-size:15px;color:var(--tx);
+  background:linear-gradient(0deg,rgba(2,5,12,.95),rgba(2,5,12,0))}
+.tut-t b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--rosa-tx)}
+.empo-tip.empo-abre{position:relative;left:auto;bottom:auto;align-self:flex-start}
+.tut-v,.pa-video{display:block;width:100%;border-radius:14px;margin-top:10px;background:#000;aspect-ratio:16/9}
+.pa-video{margin-top:12px;max-height:190px}
