@@ -318,3 +318,9 @@ html.rc-abierto .pagina{transition:transform .5s cubic-bezier(.2,.75,.2,1)}
 .g-alc-cols ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:13.5px;line-height:1.4}
 .g-alc-sube{margin:10px 0 0;font-size:13.5px}
 @media (max-width:900px){.g-alc-cols{grid-template-columns:1fr}}
+
+/* Tramo de video del aula en el paso final */
+.g-tut{margin-top:16px;padding:12px;border-radius:14px;background:rgba(61,155,233,.08);border:1px solid rgba(61,155,233,.3)}
+.g-tut-t{margin:0 0 8px}
+.g-tut-v{width:100%;aspect-ratio:16/9;border-radius:10px;background:#02050c;display:block}
+.g-tut-pie{display:flex;align-items:center;gap:10px;margin:8px 0 0;font-size:.92rem}

@@ -445,6 +445,12 @@
       })));
       extra.appendChild(h('p', { class: 'g-nota', text: faltan.length ? 'Toca un paso para volver a él. Si se acaba el tiempo, descarga y sube lo que tengas: tienes un reenvío.'
         : 'Todo listo: descarga tu archivo y súbelo en el aula.' }));
+      extra.appendChild(h('div', { class: 'g-tut' }, [
+        h('p', { class: 'g-tut-t' }, [h('b', { text: 'Mira dónde se sube ' }), '(14 s, sin sonido)']),
+        h('video', { class: 'g-tut-v', src: '../video/tutorial-' + id + '.mp4', poster: '../video/tutorial-' + id + '.jpg', controls: '', preload: 'none', playsinline: '' }),
+        h('p', { class: 'g-tut-pie' }, [h('img', { src: '../img/empo-saludo.webp', alt: '', width: '34', height: '34' }),
+          h('span', {}, ['¿Primera vez? Mira el ', h('a', { href: 'index.html#tutorial', text: 'minitutorial completo' }), '.'])])
+      ]));
       if (enBlanco) extra.appendChild(enBlanco);
       return;
     }

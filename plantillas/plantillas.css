@@ -303,3 +303,12 @@ textarea.mono{font-family:var(--mono);font-size:15px}
 /* Taller 3: qué resuelve cada plantilla */
 .alc{margin:6px 0 0;font-size:13px;font-weight:600;color:#FFC86B}
 .alc.completa{color:#9FD0FA}
+
+/* Minitutorial (video del aula) */
+.tutorial{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center;margin:26px 0 8px;padding:18px;
+  border-radius:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)}
+.tutorial-v{width:100%;aspect-ratio:16/9;border-radius:14px;background:#02050c;display:block}
+.tutorial-txt h2{font-family:var(--f-titulo,'Varela Round'),sans-serif;font-weight:400;font-size:1.6rem;margin:.2em 0 .4em}
+.tutorial-txt p{line-height:1.5}
+.tutorial-empo{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:.95rem;opacity:.9}
+@media (max-width:760px){.tutorial{grid-template-columns:1fr}}
