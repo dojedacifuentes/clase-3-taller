@@ -118,3 +118,6 @@ con el nivel «logrado», tips y errores que bajan la nota.
 - EMPO con tono de robot superior, quejumbroso y cansado: `t3.empo()` acepta una frase, una lista (diálogo que rota) y una escena.
 - Letra mínima de 15 px (`js/legible.js`).
 - Estado y pendientes: `HANDOFF.md`.
+- **EMPO interrumpe** (`js/interrupciones.js`, `css/interrupciones.css`): nueve láminas con una aparición breve, cada una con su forma, más
+  frases que rotan en «A trabajar» (cada 4 min) y en el receso (cada 2). Se van solas y salen una vez; la tecla **E** las repite. Los textos
+  están en `GUION`, `LARGAS` y `FRASES`.

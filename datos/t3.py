@@ -13,7 +13,7 @@ def empo(texto, clase='', img=None):
     """EMPO pequeño con un globo de texto. Es decorativo: no se hace clic en él.
     Tono (10-12-2026): robot que se cree intelectualmente superior, quejumbroso y cansado, pero gracioso.
     Con img, una escena de «El lunes de EMPO» (empo-cafe, empo-critico, empo-hamaca, empo-manta)."""
-    fig = (f'<img class="empo-v empo-esc" src="img/{img}.webp" alt="" loading="lazy">' if img else
+    fig = (f'<img class="empo-v empo-esc" src="img/{img}.webp" alt="">' if img else
            f'<video class="empo-v" src="img/empo-habla.webm" poster="img/empo-1.webp" autoplay loop muted playsinline></video>')
     if isinstance(texto, (list, tuple)):          # diálogo: las frases rotan en el globo (js/clase3.js)
         lineas = ''.join(f'<span class="eg-l{" on" if k == 0 else ""}">{x}</span>' for k, x in enumerate(texto))

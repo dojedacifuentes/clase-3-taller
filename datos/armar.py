@@ -857,8 +857,8 @@ def laminas():
 
 def cabecera():
     css = ['marca', 'motor', 'clase', 'reparos', 'equipo', 'experiencias', 'clase2', 'exp-curso', 'exp-portada', 'v3',
-           'rendimiento', 'clase3', 't3', 'recorrido', 'hacks', 'esquemas', 'eva', 'exp-portadilla-t3']
-    js = ['legible', 'motor', 'experiencias', 'exp-curso', 'exp-portada', 'exp-portadilla-t3', 'v3', 'clase3', 'hacks', 'esquemas', 'flujos', 'demos', 'eva']
+           'rendimiento', 'clase3', 't3', 'recorrido', 'hacks', 'esquemas', 'eva', 'interrupciones', 'exp-portadilla-t3']
+    js = ['legible', 'motor', 'experiencias', 'exp-curso', 'exp-portada', 'exp-portadilla-t3', 'v3', 'clase3', 'hacks', 'esquemas', 'flujos', 'demos', 'eva', 'interrupciones']
     enlaces = '\n'.join(f'<link rel="stylesheet" href="css/{c}.css">' for c in css)
     scripts = '\n'.join(f'<script src="js/{j}.js" defer></script>' for j in js)
     return f'''<!doctype html>

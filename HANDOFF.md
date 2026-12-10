@@ -18,16 +18,17 @@ con cada push a `main`.
 - Portadillas 3D con partículas; noticias nuevas; Hack 1 con tres identidades; letra mínima de 15 px.
 - Demostraciones animadas distintas para imagen (ruido → EMPO), voz y video; diagrama de flujo en «Así te clona».
 - EMPO con su tono nuevo: chat, escenas (láminas 17, 37, 38 y 49, y las plantillas) y diálogos que rotan (15, 19, 23 y 38).
+- EMPO interrumpe en las láminas 4, 8, 14, 18, 31, 34, 39, 42 y 47, en «A trabajar» y en el receso. Tecla **E** para repetir.
+- Ojo: las imágenes dentro de algo oculto no llevan `loading="lazy"`, porque `exportar.py` se queda esperándolas.
 
 ## Falta (pedido y no hecho), en orden
 
 1. **Tips con ejemplos** (imagen, voz y video): pedido débil → pedido bueno, con sus partes marcadas y el resultado al lado.
    Una idea por pestaña; el relator hace la demostración en vivo.
-2. **Más interrupciones y diálogos de EMPO** en otras láminas. Idea: que se asome unos segundos y se vaya, para no tapar contenido.
-3. **Menos información compitiendo:** las láminas 7, 9, 12, 17, 21, 24, 26, 33 y 44 pasan de 115 palabras.
-4. Los esquemas de las láminas 11, 32, 35 y 40 siguen con el diseño anterior.
-5. La lámina 5 (actividad de interacción) sigue vacía a pedido. El demo de avatar con labios sincronizados no tiene video.
-6. Los videos de EMPO se grabaron antes del tono nuevo: su voz y sus textos siguen neutros.
+2. **Menos información compitiendo:** las láminas 7, 9, 12, 17, 21, 24, 26, 33 y 44 pasan de 115 palabras.
+3. Los esquemas de las láminas 11, 32, 35 y 40 siguen con el diseño anterior.
+4. La lámina 5 (actividad de interacción) sigue vacía a pedido. El demo de avatar con labios sincronizados no tiene video.
+5. Los videos de EMPO se grabaron antes del tono nuevo: su voz y sus textos siguen neutros.
 
 ## Reglas del relator
 
