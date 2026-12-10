@@ -141,24 +141,31 @@ def visual(tipo):
 
 
 def tecnica(B, ico, notas, fuente, clave):
+    import esquemas as E
+    E.ICO = ico
     kicker, titulo, vis, pasos, idea, fte, nts, dice = TEC[clave]
-    bts = ''.join(f'<button type="button" class="tec-paso{" activo" if k == 0 else ""}" data-k="{k}" aria-pressed="{"true" if k == 0 else "false"}">'
-                  f'<span class="tec-n">{k + 1}</span><span class="tec-ico">{ico(i)}</span><span class="tec-nom">{n}</span></button>'
-                  for k, (i, n, _) in enumerate(pasos))
-    det = ''.join(f'<p class="tec-det" data-k="{k}"{"" if k == 0 else " hidden"}>{d}</p>' for k, (_, _, d) in enumerate(pasos))
-    return f'''<section class="slide tec" data-titulo="Por dentro: {titulo}" data-parte="{B[clave]}">
+    cortos = E.CORTO[clave]
+    filas = ''.join(f'<button type="button" class="tec-paso{" activo" if k == 0 else ""}" data-k="{k}" aria-pressed="{"true" if k == 0 else "false"}">'
+                    f'<span class="tec-ico">{ico(i)}</span><span class="tec-txt"><span class="tec-nom">{k + 1} · {n}</span>'
+                    f'<span class="tec-corto">{cortos[k]}</span></span><span class="tec-barra" aria-hidden="true"></span></button>'
+                    for k, (i, n, _) in enumerate(pasos))
+    prof = (f'<template id="pop-tec-{clave}"><div class="pop-ancho pop-prof pop-tec"><p class="kicker">Profundiza · {titulo}</p>'
+            + ''.join(f'<div class="pt-paso"><span class="pt-ico">{ico(i)}</span><div><h3>{k + 1}. {n}</h3><p>{d}</p></div></div>'
+                      for k, (i, n, d) in enumerate(pasos))
+            + f'<p class="pp-dato">{ico('lightbulb')}<span>{idea}</span></p><p class="pt-fte">{fte}</p></div></template>')
+    return f'''<section class="slide tec tec2" data-titulo="Por dentro: {titulo}" data-parte="{B[clave]}">
   <header class="cab"><p class="kicker anim"><span class="tec-chip">{ico('cpu')} Por dentro</span> {kicker.split(' · ', 1)[1]}</p><h1 class="anim" style="--d:1">{titulo}</h1></header>
   <div class="tec-cuerpo crece">
+    <div class="tec-der anim" style="--d:2">{E.esquema(vis)}</div>
     <div class="tec-izq">
-      <div class="tec-pasos anim" style="--d:2" role="group" aria-label="Pasos: haz clic en cada uno">{bts}</div>
-      <div class="tec-caja anim" style="--d:3" aria-live="polite">{det}</div>
-      <p class="tec-pista no-pptx anim" style="--d:4">{ico('mouse-pointer-click')} Haz clic en cada paso</p>
+      <div class="tec-lista anim" style="--d:3" role="group" aria-label="Pasos: el esquema avanza solo; haz clic para fijar uno">{filas}</div>
+      <button type="button" class="tb-bot tb-prof tec-prof anim" style="--d:4" data-popup="tec-{clave}">{ico('book-open')}<span>Profundiza</span></button>
     </div>
-    <div class="tec-der anim" style="--d:3">{visual(vis)}{empo(dice)}</div>
   </div>
   <div class="banda anim" style="--d:5"><span class="ico-b">🔑</span><p>{idea}</p></div>
+  {prof}
   {fuente(fte)}
-  {notas(*nts)}
+  {notas(*nts, 'El esquema de la izquierda avanza solo por los cuatro pasos; un clic en un paso lo fija. El detalle de cada paso está en «Profundiza».')}
 </section>'''
 
 

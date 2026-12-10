@@ -14,12 +14,13 @@
       if (es) b.classList.add('visto');
     });
     sec.querySelectorAll('.tec-det').forEach(function (p) { p.hidden = Number(p.dataset.k) !== k; });
+    var esq = sec.querySelector('.esq'); if (esq) esq.dataset.s = String(k);
     var dif = sec.querySelector('.vis-dif');
     if (dif) {
       var ruido = [1, .82, .4, 0][k], desenfoque = [24, 14, 4, 0][k];
       dif.querySelector('canvas').style.opacity = ruido;
       dif.querySelector('img').style.filter = 'blur(' + desenfoque + 'px) saturate(' + (0.4 + k * .2) + ')';
-      dif.querySelector('.vis-n').textContent = ['0', '1', '25', '50'][k];
+      sec.querySelector('.vis-n').textContent = ['0', '1', '25', '50'][k];
     }
   }
   document.querySelectorAll('.slide.tec').forEach(function (sec) {

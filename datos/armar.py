@@ -215,12 +215,46 @@ def equipo():
 
 
 def noticias():
-    """Pedido del 09-12-2026: después de la portada, vacía, solo con el título. El relator la llena con las noticias de la semana."""
-    return f'''<section class="slide vacia" data-titulo="Noticias de la semana" data-parte="{B['ap']}">
+    """Noticias de la semana (10-12-2026), tomadas de los correos de Google AI Studio, Google Cloud y MIT Technology Review."""
+    N = [
+        ('neon', '03-12 · Google', 'Llega Gemini 4 Neon',
+         'Google lanza una familia nueva: Neon para el trabajo del día a día, Carbon para lo más difícil e Hydrogen como modelo rápido.',
+         '<div class="nv-chips"><span style="--k:0">Hydrogen<small>rápido</small></span><span class="on" style="--k:1">Neon<small>trabajo</small></span><span style="--k:2">Carbon<small>lo más difícil</small></span></div>',
+         'Google AI Studio (2026), «Introducing Gemini 4 Neon», correo del 03-12-2026.',
+         'Gemini 4 Neon promete inteligencia de frontera con tareas completas de principio a fin: programación, trabajo de oficina y ciencia. Ventana de contexto de 1 millón de tokens. Para el taller: los modelos cambian cada pocas semanas; lo que se queda es saber pedir, revisar y decidir.'),
+        ('minis', '09-12 · Google Cloud', 'Agentes con correo propio y un responsable',
+         'El agente de Gemini llega a empresas de todo tamaño. Sus «minis» tienen correo propio, acceso limitado y piden aprobación humana antes de lo sensible.',
+         '<div class="nv-mini"><span class="ag">mini</span><span class="sobre">✉ ventas@agents…</span><span class="ok">Aprobar ✓</span></div>',
+         'Google Cloud (2026), «Scaling the Gemini agent for every business», 09-12-2026.',
+         'Cada mini lleva una insignia visible, un dueño humano, acceso mínimo y registro de lo que hace. Es lo mismo que veremos en el módulo 5: automatizar con un punto de control y un registro. Entre los primeros clientes que comentan su uso aparece Accenture.'),
+        ('deck', 'Caso real · Google Cloud', 'De la bandeja a la presentación, dos veces al día',
+         'Un consultor de Deloitte recibe de 5 a 10 pedidos diarios. El agente los encuentra en su correo y arma la presentación; él la revisa y la envía.',
+         '<div class="nv-deck"><span class="bx">✉ ✉ ✉</span><i></i><span class="sl"><b></b><b></b><b></b></span><span class="rv">revisa</span></div>',
+         'Google Cloud (2026), testimonio de Deloitte Consulting en «Scaling the Gemini agent for every business».',
+         '«Antes me tomaba un par de horas con mi equipo; ahora menos de 30 minutos». Fíjate en el orden: la IA prepara, la persona revisa y envía. Es el flujo del hack 3 de hoy.'),
+        ('riemann', '04-12 · MIT Technology Review', 'Una IA ayudó a resolver la hipótesis de Riemann',
+         'Un matemático de Anthropic usó Claude para avanzar en el problema abierto más famoso de la matemática. Los expertos hablan de un momento histórico.',
+         '<svg class="nv-curva" viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0,35 C15,5 25,65 40,35 S65,5 80,35 S105,65 120,35 S145,8 160,35 S185,62 200,35"/></svg>',
+         'Heaven, W. D. (2026), «AI has helped crack the No. 1 problem in math. What now?», MIT Technology Review, 04-12-2026.',
+         'El matemático Timothy Gowers lo llamó «un momento asombroso en la historia de la matemática». La pregunta abierta ahora es qué sigue. Para el trabajo: estas mismas capacidades de razonamiento son las que hoy ordenan, resumen y revisan documentos.'),
+    ]
+    tarj = ''
+    pops = ''
+    for k, (cl, fecha, tit, txt, vis, fte, mas) in enumerate(N):
+        tarj += (f'<div role="button" tabindex="0" class="nv-card anim" style="--d:{2 + k}" data-popup="nv-{cl}"><div class="nv-vis nv-{cl}" aria-hidden="true">{vis}</div>'
+                 f'<p class="nv-fecha">{fecha}</p><h3>{tit}</h3><p class="nv-txt">{txt}</p><span class="nv-mas">Leer más →</span></div>')
+        pops += (f'<template id="pop-nv-{cl}"><div class="pop-prof"><p class="kicker">{fecha}</p><h2>{tit}</h2><p>{txt}</p><p>{mas}</p>'
+                 f'<p class="pt-fte">{fte}</p></div></template>')
+    return f'''<section class="slide nv" data-titulo="Noticias de la semana" data-parte="{B['ap']}">
   {cab('Apertura · Lo nuevo en IA', 'Noticias de la semana')}
-  <div class="vacio crece" aria-hidden="true"></div>
-  {notas('Lámina reservada para las noticias de IA de la semana. Por llenar antes del taller.')}
+  <div class="nv-grid crece">{tarj}</div>
+  {pops}
+  {fuente('Google AI Studio (03-12-2026); Google Cloud, «Scaling the Gemini agent for every business» (09-12-2026); MIT Technology Review (04-12-2026).')}
+  {notas('Pregunta al abrir: «¿cuál de estas cuatro les cambia algo en su trabajo?». Que respondan en el chat con el número.',
+         'La 2 y la 3 conectan con el módulo 5: agentes con un responsable humano y aprobación antes de enviar.',
+         'Cada tarjeta abre más detalle. Revisa el día del taller si hay algo más reciente.')}
 </section>'''
+
 
 
 def interaccion():
@@ -802,8 +836,8 @@ def laminas():
 
 def cabecera():
     css = ['marca', 'motor', 'clase', 'reparos', 'equipo', 'experiencias', 'clase2', 'exp-curso', 'exp-portada', 'v3',
-           'rendimiento', 'clase3', 't3', 'recorrido', 'hacks']
-    js = ['motor', 'experiencias', 'exp-curso', 'exp-portada', 'v3', 'clase3', 'hacks']
+           'rendimiento', 'clase3', 't3', 'recorrido', 'hacks', 'esquemas']
+    js = ['motor', 'experiencias', 'exp-curso', 'exp-portada', 'v3', 'clase3', 'hacks', 'esquemas']
     enlaces = '\n'.join(f'<link rel="stylesheet" href="css/{c}.css">' for c in css)
     scripts = '\n'.join(f'<script src="js/{j}.js" defer></script>' for j in js)
     return f'''<!doctype html>

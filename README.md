@@ -49,6 +49,16 @@ python datos/armar.py        # rehace index.html (y los íconos)
 - **Lámina 3 · Noticias de la semana:** vacía, solo con el título.
 - Videos a 30 cuadros, con transiciones suaves; las animaciones de las tarjetas siguen el tiempo del video.
 
+## Quinta versión (10-12): esquemas animados y noticias
+
+- **Láminas «Por dentro»** (11, 15, 19, 23, 32, 35 y 39): cada una tiene un esquema animado que muestra el mecanismo
+  con un ejemplo concreto (tokens y mapa de significados, difusión, texto a voz, cuadros y montaje, reglas frente a IA,
+  el paquete JSON que viaja entre pasos, por qué la IA se equivoca). El esquema avanza solo por los cuatro pasos cada
+  4,2 s; un clic en un paso lo fija 15 s. Junto al esquema queda una línea por paso; el detalle pasa a «Profundiza».
+  Código: `datos/esquemas.py`, `css/esquemas.css`, `js/esquemas.js`.
+- **Noticias de la semana** (lámina 3): cuatro tarjetas con esquema animado y ventana «Leer más», sacadas de los
+  correos de Google AI Studio, Google Cloud y MIT Technology Review de la semana del 03 al 09-12-2026.
+
 ## Cuarta versión (09-12, noche): hacks, estadísticas, clonación e imágenes
 
 - **Hacks llenos** (`datos/hacks.py`, `css/hacks.css`, `js/hacks.js`), cada uno con un formato distinto:
@@ -67,7 +77,6 @@ python datos/armar.py        # rehace index.html (y los íconos)
 
 ## Láminas reservadas (vacías a propósito)
 
-- 3 · Noticias de la semana
 
 - 5 · Actividad de interacción
 
