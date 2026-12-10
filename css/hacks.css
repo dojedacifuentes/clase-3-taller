@@ -215,3 +215,17 @@
 .pq-f{white-space:nowrap}
 .hk .il-fondo{opacity:.2}
 .slide:has(.tarjeta-q) .il-fondo{opacity:.28}
+/* Hack 1 · vista «Tres identidades» (10-12) */
+.hk1-der{display:flex;flex-direction:column;gap:12px;min-width:0}
+.hk1-vistas{display:flex;gap:6px;align-self:flex-start;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.hk1-v{font:700 15px/1 var(--cuerpo);color:#c9d5e6;background:none;border:0;padding:9px 16px;border-radius:999px;cursor:pointer}
+.hk1-v.on{background:var(--fu);color:#fff}
+.idv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.idv[hidden]{display:none}
+.idv-p{margin:0;display:flex;flex-direction:column;gap:8px;animation:idv-in .6s calc(var(--k) * .12s) cubic-bezier(.2,.8,.2,1) both}
+.idv-p img{width:88%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.5);transition:transform .4s}
+.idv-p:hover img{transform:translateY(-6px)}
+.idv-p figcaption{display:flex;flex-direction:column;font:500 15px/1.3 var(--cuerpo);color:#c9d5e6}
+.idv-p figcaption b{color:#fff;font-size:16px}
+.idv-cap{grid-column:1/-1;margin:2px 0 0;font:500 16px/1.4 var(--cuerpo);color:#dfe8f5}
+@keyframes idv-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}

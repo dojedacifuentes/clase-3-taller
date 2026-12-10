@@ -335,3 +335,41 @@ html.rc-abierto .pagina{transition:transform .5s cubic-bezier(.2,.75,.2,1)}
 .g-rc-nota{margin:0 0 8px;font-size:.88rem;color:var(--tx-2)}
 .g-rc-final .rc-sino{grid-template-columns:1fr;font-size:.92rem}
 .g-pide .g-alcance{display:none}
+
+/* ---------- EMPO: video arriba y chat con árbol de decisiones (empo.js, 10-12) ---------- */
+.empo-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:center;margin:18px 0 26px;padding:20px;
+  border-radius:20px;background:linear-gradient(135deg,rgba(237,21,102,.12),rgba(61,155,233,.10));border:1px solid rgba(255,122,165,.35)}
+.empo-top-k{display:flex;align-items:center;gap:10px;margin:0 0 6px;font:700 13px/1.2 var(--cuerpo,inherit);letter-spacing:.1em;text-transform:uppercase;color:#FF7AA5}
+.empo-top h2{margin:0 0 8px;font-size:clamp(22px,2.4vw,30px);line-height:1.15}
+.empo-top p{margin:0 0 8px;font-size:16px;line-height:1.45}
+.empo-top-ruta{padding:8px 12px;border-radius:10px;background:rgba(0,0,0,.25);font-size:15px!important}
+.empo-top-v{width:100%;aspect-ratio:16/9;border-radius:14px;background:#02050c;display:block;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+@media (max-width:760px){.empo-top{grid-template-columns:1fr}}
+
+.empo-chat{position:fixed;left:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-start;gap:10px;font-family:var(--cuerpo,inherit)}
+.ec-pest{display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;border:1px solid rgba(255,122,165,.55);
+  background:#0b1222;color:#fff;font:600 16px/1 var(--cuerpo);cursor:pointer;box-shadow:0 12px 34px rgba(0,0,0,.45);transition:transform .25s,background .25s}
+.ec-pest:hover,.ec-pest:focus-visible{transform:translateY(-2px);background:#141d33}
+.ec-pest img{border-radius:50%;background:rgba(237,21,102,.18)}
+.ec-pest:not(.abierta) img{animation:ec-hola 3.2s ease-in-out infinite}
+@keyframes ec-hola{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-12deg)}90%{transform:rotate(10deg)}95%{transform:rotate(-6deg)}}
+.ec-panel{width:min(400px,calc(100vw - 36px));height:min(560px,calc(100vh - 110px));display:flex;flex-direction:column;border-radius:20px;overflow:hidden;
+  background:#070d1a;border:1px solid rgba(61,155,233,.35);box-shadow:0 24px 70px rgba(0,0,0,.6);animation:ec-abre .3s cubic-bezier(.2,.8,.2,1)}
+.ec-panel[hidden]{display:none}
+@keyframes ec-abre{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.ec-cab{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(90deg,rgba(237,21,102,.25),rgba(61,155,233,.15))}
+.ec-cab div{flex:1;display:flex;flex-direction:column}.ec-cab b{font-size:17px}.ec-cab small{font-size:13px;opacity:.8}
+.ec-x{width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
+.ec-log{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.ec-b{max-width:88%;padding:10px 13px;border-radius:16px 16px 16px 4px;background:#13203a;color:#e9eef7;font-size:15px;line-height:1.45;animation:ec-b .25s ease both}
+.ec-b.mia{align-self:flex-end;border-radius:16px 16px 4px 16px;background:#ED1566;color:#fff}
+.ec-b ol,.ec-b ul{margin:6px 0 0;padding-left:20px}.ec-b li{margin:3px 0}.ec-b small{opacity:.75}.ec-b a{color:#7cc4ff}
+@keyframes ec-b{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ec-pts{display:inline-flex;gap:4px}.ec-pts i{width:7px;height:7px;border-radius:50%;background:#9fb3d1;animation:ec-pt 1s infinite}
+.ec-pts i:nth-child(2){animation-delay:.15s}.ec-pts i:nth-child(3){animation-delay:.3s}
+@keyframes ec-pt{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.ec-ops{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px 14px;border-top:1px solid rgba(255,255,255,.08)}
+.ec-op{padding:8px 12px;border-radius:999px;border:1px solid rgba(61,155,233,.5);background:transparent;color:#cfe6ff;font:600 14px/1.2 var(--cuerpo);cursor:pointer}
+.ec-op:hover,.ec-op:focus-visible{background:rgba(61,155,233,.18)}
+@media print{.empo-chat,.empo-top{display:none}}
+@media (prefers-reduced-motion:reduce){.ec-pest img,.ec-b,.ec-panel{animation:none}}

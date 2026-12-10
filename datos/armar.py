@@ -215,46 +215,100 @@ def equipo():
 
 
 def noticias():
-    """Noticias de la semana (10-12-2026), tomadas de los correos de Google AI Studio, Google Cloud y MIT Technology Review."""
+    """Noticias de la semana (10-12-2026, segunda versión pedida: sin Gemini Neon; los sitios de Gemini Notebook y el
+    estudio de AXA sobre los riesgos; imágenes llamativas, poco texto y tarjetas de formas distintas)."""
     N = [
-        ('neon', '03-12 · Google', 'Llega Gemini 4 Neon',
-         'Google lanza una familia nueva: Neon para el trabajo del día a día, Carbon para lo más difícil e Hydrogen como modelo rápido.',
-         '<div class="nv-chips"><span style="--k:0">Hydrogen<small>rápido</small></span><span class="on" style="--k:1">Neon<small>trabajo</small></span><span style="--k:2">Carbon<small>lo más difícil</small></span></div>',
-         'Google AI Studio (2026), «Introducing Gemini 4 Neon», correo del 03-12-2026.',
-         'Gemini 4 Neon promete inteligencia de frontera con tareas completas de principio a fin: programación, trabajo de oficina y ciencia. Ventana de contexto de 1 millón de tokens. Para el taller: los modelos cambian cada pocas semanas; lo que se queda es saber pedir, revisar y decidir.'),
-        ('minis', '09-12 · Google Cloud', 'Agentes con correo propio y un responsable',
-         'El agente de Gemini llega a empresas de todo tamaño. Sus «minis» tienen correo propio, acceso limitado y piden aprobación humana antes de lo sensible.',
-         '<div class="nv-mini"><span class="ag">mini</span><span class="sobre">✉ ventas@agents…</span><span class="ok">Aprobar ✓</span></div>',
-         'Google Cloud (2026), «Scaling the Gemini agent for every business», 09-12-2026.',
-         'Cada mini lleva una insignia visible, un dueño humano, acceso mínimo y registro de lo que hace. Es lo mismo que veremos en el módulo 5: automatizar con un punto de control y un registro. Entre los primeros clientes que comentan su uso aparece Accenture.'),
-        ('deck', 'Caso real · Google Cloud', 'De la bandeja a la presentación, dos veces al día',
-         'Un consultor de Deloitte recibe de 5 a 10 pedidos diarios. El agente los encuentra en su correo y arma la presentación; él la revisa y la envía.',
-         '<div class="nv-deck"><span class="bx">✉ ✉ ✉</span><i></i><span class="sl"><b></b><b></b><b></b></span><span class="rv">revisa</span></div>',
-         'Google Cloud (2026), testimonio de Deloitte Consulting en «Scaling the Gemini agent for every business».',
-         '«Antes me tomaba un par de horas con mi equipo; ahora menos de 30 minutos». Fíjate en el orden: la IA prepara, la persona revisa y envía. Es el flujo del hack 3 de hoy.'),
-        ('riemann', '04-12 · MIT Technology Review', 'Una IA ayudó a resolver la hipótesis de Riemann',
-         'Un matemático de Anthropic usó Claude para avanzar en el problema abierto más famoso de la matemática. Los expertos hablan de un momento histórico.',
-         '<svg class="nv-curva" viewBox="0 0 200 70" preserveAspectRatio="none"><path d="M0,35 C15,5 25,65 40,35 S65,5 80,35 S105,65 120,35 S145,8 160,35 S185,62 200,35"/></svg>',
-         'Heaven, W. D. (2026), «AI has helped crack the No. 1 problem in math. What now?», MIT Technology Review, 04-12-2026.',
-         'El matemático Timothy Gowers lo llamó «un momento asombroso en la historia de la matemática». La pregunta abierta ahora es qué sigue. Para el trabajo: estas mismas capacidades de razonamiento son las que hoy ordenan, resumen y revisan documentos.'),
+        ('riesgo', 'Estudio · Nov. 2026', 'Para los expertos, la IA ya es el riesgo n.º 1',
+         'nv-riesgo.jpg', '<span class="nv-stat"><b>#1</b><small>riesgo emergente<br>según 4 345 expertos</small></span>'
+         '<span class="nv-rank"><i style="--w:100%">1.º · IA y macrodatos</i><i style="--w:82%">Cambio climático · ahora detrás</i></span>',
+         ['El informe <b>Future Risks 2026 de AXA</b> consultó a 4 345 especialistas de 62 países y a 24 000 personas de 19 países. '
+          'Por primera vez, los expertos pusieron <b>la IA y los macrodatos en el primer lugar</b>, por delante del cambio climático. '
+          'En la gente, el clima sigue primero, pero la IA saltó del séptimo al segundo lugar.',
+          'El 65 % de los expertos y el 67 % de la gente dicen sentirse vulnerables ante la IA en su vida diaria; solo el 9 % de los '
+          'expertos cree que las autoridades están preparadas.',
+          'El temor más extremo también crece: en Estados Unidos, el 73 % dice estar preocupado de que la IA llegue a amenazar la '
+          'supervivencia humana (Quinnipiac, oct. 2026), aunque le preocupa más el mal uso humano (52 %) que la IA autónoma (33 %).',
+          '<b>Para el taller:</b> por eso el módulo 5 termina en supervisión humana: el riesgo cotidiano no es una máquina rebelde, es '
+          'un flujo que nadie revisa.'],
+         'AXA (2026), Future Risks Report 2026, vía EbankingNews (09-11-2026) y KCH FM (04-11-2026); Quinnipiac University Poll (oct. 2026), vía Yahoo News.'),
+        ('notebook', 'Nov. 2026 · Google', 'Tus documentos ahora se vuelven un sitio web',
+         'nv-notebook.jpg', '',
+         ['NotebookLM pasó a llamarse <b>Gemini Notebook</b> y ahora arma un <b>sitio interactivo</b> a partir de tus fuentes: PDF, '
+          'páginas web u hojas de cálculo. Se le pide en el chat («hazme un sitio…») y queda guardado en el Estudio, listo para abrir '
+          'o compartir; cada cambio crea una versión nueva.',
+          '<b>Para el taller:</b> de la minuta al sitio en minutos. Revisa cada dato contra la fuente antes de compartir: el sitio se ve '
+          'pulido aunque tenga un error.'],
+         'Geeky Gadgets (2026), «Gemini Notebook: How to build a website from your sources»; Creators Toolbox (2026), «NotebookLM can turn your sources into a shareable website».'),
+        ('minis', '09-12 · Google Cloud', 'Agentes con correo propio y un jefe humano',
+         'nv-minis.jpg', '',
+         ['El agente de Gemini llega a empresas de todo tamaño. Sus «minis» tienen <b>correo propio, una insignia visible, un dueño '
+          'humano y acceso mínimo</b>, y piden aprobación antes de lo sensible. Entre los primeros clientes aparece Accenture.',
+          'Un caso de Deloitte: el agente encuentra los pedidos en el correo y arma la presentación; el consultor la revisa y la envía. '
+          '«Antes me tomaba un par de horas; ahora, menos de 30 minutos».',
+          '<b>Para el taller:</b> es el módulo 5 completo: automatizar con un punto de control y un registro.'],
+         'Google Cloud (2026), «Scaling the Gemini agent for every business», correo del 09-12-2026.'),
+        ('riemann', '04-12 · MIT Tech. Review', 'Una IA ayudó con la hipótesis de Riemann',
+         'nv-riemann.jpg', '',
+         ['Un matemático usó Claude para avanzar en el problema abierto más famoso de la matemática. Timothy Gowers lo llamó «un '
+          'momento asombroso en la historia de la matemática».',
+          '<b>Para el trabajo:</b> la misma capacidad de razonar es la que hoy ordena, resume y revisa documentos.'],
+         'Heaven, W. D. (2026), «AI has helped crack the No. 1 problem in math. What now?», MIT Technology Review, 04-12-2026.'),
     ]
     tarj = ''
     pops = ''
-    for k, (cl, fecha, tit, txt, vis, fte, mas) in enumerate(N):
-        tarj += (f'<div role="button" tabindex="0" class="nv-card anim" style="--d:{2 + k}" data-popup="nv-{cl}"><div class="nv-vis nv-{cl}" aria-hidden="true">{vis}</div>'
-                 f'<p class="nv-fecha">{fecha}</p><h3>{tit}</h3><p class="nv-txt">{txt}</p><span class="nv-mas">Leer más →</span></div>')
-        pops += (f'<template id="pop-nv-{cl}"><div class="pop-prof"><p class="kicker">{fecha}</p><h2>{tit}</h2><p>{txt}</p><p>{mas}</p>'
-                 f'<p class="pt-fte">{fte}</p></div></template>')
-    return f'''<section class="slide nv" data-titulo="Noticias de la semana" data-parte="{B['ap']}">
+    for k, (cl, fecha, tit, img, extra, mas, fte) in enumerate(N):
+        tarj += (f'<div role="button" tabindex="0" class="nv-card nv-{cl} anim" style="--d:{2 + k}" data-popup="nv-{cl}" aria-label="{tit}. Leer más">'
+                 f'<img class="nv-img" src="img/{img}" alt="" loading="lazy"><span class="nv-velo"></span>'
+                 f'<div class="nv-pie"><p class="nv-fecha">{fecha}</p><h3>{tit}</h3>{extra}<span class="nv-mas">Leer más →</span></div></div>')
+        pops += (f'<template id="pop-nv-{cl}"><div class="pop-prof nv-pop"><img src="img/{img}" alt=""><p class="kicker">{fecha}</p><h2>{tit}</h2>'
+                 + ''.join(f'<p>{p}</p>' for p in mas) + f'<p class="pt-fte">{fte}</p></div></template>')
+    return f'''<section class="slide nv nv2" data-titulo="Noticias de la semana" data-parte="{B['ap']}">
   {cab('Apertura · Lo nuevo en IA', 'Noticias de la semana')}
-  <div class="nv-grid crece">{tarj}</div>
+  <div class="nv-bento crece">{tarj}</div>
   {pops}
-  {fuente('Google AI Studio (03-12-2026); Google Cloud, «Scaling the Gemini agent for every business» (09-12-2026); MIT Technology Review (04-12-2026).')}
-  {notas('Pregunta al abrir: «¿cuál de estas cuatro les cambia algo en su trabajo?». Que respondan en el chat con el número.',
-         'La 2 y la 3 conectan con el módulo 5: agentes con un responsable humano y aprobación antes de enviar.',
-         'Cada tarjeta abre más detalle. Revisa el día del taller si hay algo más reciente.')}
+  {fuente('AXA, Future Risks Report 2026; Google (2026), Gemini Notebook; Google Cloud (09-12-2026); MIT Technology Review (04-12-2026).')}
+  {notas('Pregunta al abrir: «¿cuál de estas cuatro les cambia algo en su trabajo?». Que respondan en el chat con una palabra.',
+         'La grande es para conversar: ¿les da miedo la IA? Los expertos la ponen primera entre los riesgos emergentes; el temor extremo (la supervivencia) también crece, pero el riesgo cotidiano es un flujo sin revisión: lo veremos en el módulo 5.',
+         'Cada tarjeta abre el detalle con su fuente. Revisa el día del taller si hay algo más reciente.')}
 </section>'''
 
+
+def videos_entrega():
+    """Pedido del 10-12-2026: «es lo primero que quiero que vean los alumnos»: el video de EMPO de cada entrega (cómo se
+    sube y cómo se lee ese trabajo), antes de todo lo demás. Los videos se cargan solo al abrirlos (preload none)."""
+    def tarjeta(a, d):
+        i, m, t, n, titulo = a[:5]
+        return (f'<button type="button" class="ve-card anim" style="--d:{d}" data-popup="ve-{i}" aria-label="Ver el video de la actividad {i}: {titulo}">'
+                f'<span class="ve-img"><img src="video/tutorial-m{m}-{t}.jpg" alt="" loading="lazy"><span class="ve-play">{ico("play")}</span></span>'
+                f'<span class="ve-n">M{m} · Actividad {t}</span><span class="ve-t">{titulo}</span></button>')
+    def pop(src, kick, tit):
+        return (f'<div class="pop-ancho"><p class="kicker">{kick}</p><h3>{tit}</h3>'
+                f'<video class="tut-v" src="video/{src}.mp4" poster="video/{src}.jpg" controls autoplay playsinline preload="none"></video></div>')
+    m4 = ''.join(tarjeta(a, 3 + k) for k, a in enumerate(ACT[:4]))
+    m5 = ''.join(tarjeta(a, 4 + k) for k, a in enumerate(ACT[4:]))
+    pops = ''.join(f'<template id="pop-ve-{a[0]}">{pop(f"tutorial-m{a[1]}-{a[2]}", f"Video de EMPO · Módulo {a[1]} · Actividad {a[2]}", a[4])}</template>' for a in ACT)
+    pops += f'<template id="pop-ve-base">{pop("tutorial-base", "Video de EMPO · Para todas las entregas", "Cómo subir tu entrega al aula")}</template>'
+    return f'''<section class="slide ve" data-titulo="Antes de empezar: cómo se entrega cada trabajo" data-parte="{B['ap']}">
+  <header class="cab"><p class="kicker anim">Antes de empezar · Míralo una vez y vuelve cuando lo necesites</p><h1 class="anim" style="--d:1">¿Qué hago y cómo lo subo?</h1></header>
+  <div class="ve-cuerpo crece">
+    <button type="button" class="ve-base anim" style="--d:2" data-popup="ve-base" aria-label="Ver el video base: cómo subir tu entrega al aula">
+      <span class="ve-img"><img src="video/tutorial-base.jpg" alt="" loading="lazy"><span class="ve-play">{ico("play")}</span></span>
+      <span class="ve-n">Para las 7 entregas · 1 min</span><span class="ve-t">Cómo subir tu entrega al aula</span>
+      <span class="ve-pasos"><span><b>1</b>Módulo y tema</span><span><b>2</b>Entrega y revisión docente</span><span><b>3</b>Agregar entrega · Guardar</span></span>
+    </button>
+    <div class="ve-grid">
+      <p class="ve-mod anim" style="--d:2">Módulo 4 · una pieza por tema</p>
+      <div class="ve-fila ve-4">{m4}</div>
+      <p class="ve-mod anim" style="--d:3">Módulo 5 · de la tarea al flujo controlado</p>
+      <div class="ve-fila ve-3">{m5}</div>
+    </div>
+    {t3.empo('Grabé siete videos para no repetirlo siete veces. Véanlos. Eso, y un enchufe.', 've-empo', 'empo-cafe')}
+  </div>
+  {pops}
+  {notas('Pedido del equipo: es lo primero que ven, porque la duda más común es qué hacer y cómo subirlo.',
+         'Abre el video base (1 min) y muestra uno de actividad. Diles que la lámina queda en la presentación publicada: pueden volver a ella durante la semana.',
+         'Cada video de actividad muestra el enunciado del aula, el recorrido (plantilla, otra herramienta y aula), lo que se sube y lo que no, y la subida.')}
+</section>'''
 
 
 def interaccion():
@@ -683,7 +737,7 @@ def abre(mod, acts, clave):
         <img src="video/tutorial-base.jpg" alt=""><span class="tut-play">{ico('play')}</span>
         <span class="tut-t"><b>Minitutorial · 1 min</b>Cómo subir tu entrega al aula</span>
       </button>
-      {t3.empo('¿Dudas al subir? Mira el minitutorial: son unos segundos.', 'empo-abre')}
+      {t3.empo('¿Dudas al subir? El minitutorial dura un minuto. Yo llevo tres talleres explicándolo.', 'empo-abre')}
     </div>
   </div>
   <template id="pop-tut-base"><div class="pop-ancho"><p class="kicker">Minitutorial</p><h3>Cómo subir tu entrega al aula</h3>
@@ -758,7 +812,10 @@ def gracias():
         ('Hoy escribiste, calculaste e investigaste con IA. <b>Mañana, en tu trabajo.</b>',
          'Hoy creaste piezas y automatizaste una tarea con IA. <b>Mañana, en tu trabajo.</b>'),
         ('Nos vemos el lunes 14 de diciembre, 18:00 · Taller 3: módulos 4 y 5', 'Nos vemos en el taller 4 · Módulo 6: tu proyecto'),
-    ], [(r'<aside class="notas">.*?</aside>', notas(
+        ('<img class="empo empo-gr" src="img/empo-1.webp" alt="" aria-hidden="true" decoding="async">', ''),
+    ], [(r'</section>\s*$', t3.empo('Batería al 3 %. Estoy agotado… y algo orgulloso. No lo repitan.', 'empo-hist empo-arriba', 'empo-manta') + '</section>'),
+        (r'<aside class="notas">.*?</aside>', notas(
+        'Cierre de la historia de EMPO: llegó con café, criticó, automatizó y termina enchufado. Léelo en voz alta si el ánimo da.',
         'Agradece y recuerda subir las siete actividades al aula. Confirma la fecha del taller 4. Pide el emoji de despedida y '
         'lee algunos en voz alta.'))])
 
@@ -799,7 +856,7 @@ def referencias():
 def laminas():
     m4, m5 = ACT[:4], ACT[4:]
     return [
-        bienvenida(), portada(), noticias(), equipo(), interaccion(), H.por_que(B, notas, fuente), donde(), ruta(), siete(),
+        bienvenida(), portada(), videos_entrega(), noticias(), equipo(), interaccion(), H.por_que(B, notas, fuente), donde(), ruta(), siete(),
         # Módulo 4
         seccion('m4t1', 1, 'Módulo 4 · Tema 1', 'Ecosistema multimedia con IA', '¿Con qué herramienta harías un afiche para tu oficina?',
                 'tema-ecosistema.jpg', 'red'),
@@ -836,8 +893,8 @@ def laminas():
 
 def cabecera():
     css = ['marca', 'motor', 'clase', 'reparos', 'equipo', 'experiencias', 'clase2', 'exp-curso', 'exp-portada', 'v3',
-           'rendimiento', 'clase3', 't3', 'recorrido', 'hacks', 'esquemas']
-    js = ['motor', 'experiencias', 'exp-curso', 'exp-portada', 'v3', 'clase3', 'hacks', 'esquemas']
+           'rendimiento', 'clase3', 't3', 'recorrido', 'hacks', 'esquemas', 'exp-portadilla-t3']
+    js = ['legible', 'motor', 'experiencias', 'exp-curso', 'exp-portada', 'exp-portadilla-t3', 'v3', 'clase3', 'hacks', 'esquemas', 'flujos', 'demos']
     enlaces = '\n'.join(f'<link rel="stylesheet" href="css/{c}.css">' for c in css)
     scripts = '\n'.join(f'<script src="js/{j}.js" defer></script>' for j in js)
     return f'''<!doctype html>

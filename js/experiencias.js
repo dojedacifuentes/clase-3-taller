@@ -97,7 +97,7 @@
        uno o dos segundos. Mientras una lámina está a la vista, se arma en segundo plano la experiencia pesada
        de la siguiente (queda quieta: arranca recién en entrar) y se decodifican sus imágenes. Así el trabajo
        pasa mientras se habla sobre la lámina anterior (antes de la portadilla del tema 3, en el receso). */
-    const PESADAS = new Set(['apertura', 'portadilla-02', 'portadilla-03', 'portadilla-04', 'portadilla-05', 'interior']);
+    const PESADAS = new Set(['apertura', 'portadilla-02', 'portadilla-03', 'portadilla-04', 'portadilla-05', 'interior', 'p3d']);
     const laminas = Array.from(document.querySelectorAll('.escenario > .slide'));
     let ultima = null;
     let tPrecarga = 0;

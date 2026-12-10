@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+import t3
 """Láminas nuevas del 09-12-2026 (noche), pedidas por el usuario: los cuatro hacks con diagramas animados e interactivos
 de formatos distintos (comparador, cadena con escenarios, bucle con auditoría, repositorio y panel, simulación de error),
 la lámina de estadísticas «¿Por qué aprender esto?», la de clonación de voz y rostro, y los botones «En tu trabajo» y
@@ -107,6 +108,8 @@ def por_que(B, notas, fuente):
 
 # ------------------------------------------------------------------------------------------------ clonación
 def clonar(B, notas, fuente):
+    import flujos as F
+    F.ICO = ICO
     pasos = [('video', 'Grabas', '2 a 5 minutos hablando a cámara, con buena luz y sin ruido.'),
              ('shield-check', 'Consientes', 'Un video donde dices que autorizas crear tu avatar. Sin eso, la herramienta no lo crea.'),
              ('cpu', 'Se entrena', 'El modelo aprende tu rostro, tus gestos y el timbre de tu voz: tu «gemelo digital».'),
@@ -119,18 +122,13 @@ def clonar(B, notas, fuente):
   {CAB('Módulo 4 · Tema 3 · Voz, rostro y consentimiento', 'Así te clona una herramienta de avatares')}
   <div class="cl-grid crece">
     <ol class="cl-pasos">{lis}</ol>
-    <div class="cl-demo anim" style="--d:4" aria-hidden="true">
-      <div class="cl-cara"><span class="cl-ojo"></span><span class="cl-ojo"></span><span class="cl-boca"></span></div>
-      <div class="cl-onda">{barras}</div>
-      <p class="cl-sub"><span>«Hola, equipo: el lunes cambia el turno de la mañana.»</span></p>
-      <p class="cl-et">Labios sincronizados con el audio · demostración animada</p>
-    </div>
+    <div class="cl-demo cl-flujo esq esq-flujo anim" style="--d:4" data-s="0" aria-hidden="true">{F.clonacion()}</div>
   </div>
   <div class="banda anim" style="--d:8"><span class="ico-b">🔐</span><p><b>Solo tu voz y tu rostro, o los de alguien que lo autorizó por escrito.</b> Y avisa que es un avatar: quien lo ve tiene derecho a saberlo.</p></div>
-  {fuente('ElevenLabs (2026), «Prohibited use policy»; HeyGen (2026), documentación de avatares (el avatar propio exige un video de consentimiento), consultada el 09-12-2026.')}
+  {fuente('ElevenLabs (2026), «Prohibited use policy»; HeyGen (2026), documentación de avatares, consultada el 09-12-2026.')}
   {notas('Recorre los cinco pasos. El paso 2 es el que importa: las plataformas serias piden un video de consentimiento de la misma '
          'persona antes de crear el avatar, justamente para que nadie clone a otro.',
-         'La animación de la derecha muestra la idea de la sincronía: la onda del audio manda y la boca la sigue. No es un avatar real.',
+         'El diagrama de la derecha muestra el camino, con la decisión que importa: sin consentimiento no se crea. Abajo, la sincronía: la onda del audio manda y la boca toma la forma de cada sílaba (los «visemas»). Es un esquema, no un avatar real.',
          'Usos en el trabajo: un mensaje de bienvenida que se actualiza cada mes sin volver a grabar; el mismo aviso en otro idioma con tu voz; '
          'una cápsula de capacitación. Riesgos: suplantación, desinformación, y el derecho de la persona sobre su imagen y su voz.')}
 </section>'''
@@ -159,7 +157,9 @@ def hack1(B, notas, fuente):
       <div class="mo-chips" role="tablist">{chips}</div>
       {fichas}
     </div>
-    <figure class="cmp anim" style="--d:3">
+    <div class="hk1-der anim" style="--d:3">
+    <div class="hk1-vistas" role="tablist"><button type="button" class="hk1-v on" data-v="cmp">Dos motores</button><button type="button" class="hk1-v" data-v="idv">Tres identidades</button></div>
+    <figure class="cmp">
       <div class="cmp-marco">
         <img src="img/ej-gpt-pausas.jpg" alt="Resultado de GPT Image 2.6: trabajadora estirándose en su escritorio, luz de atardecer.">
         <div class="cmp-arriba"><img src="img/ej-nb3-pausas.jpg" alt="Resultado de Nano Banana 3: trabajadora de pie estirándose junto a la ventana."></div>
@@ -169,12 +169,15 @@ def hack1(B, notas, fuente):
       </div>
       <figcaption>Arrastra la línea · generadas el 09-12-2026 con el mismo prompt, sin retoque</figcaption>
     </figure>
+    <div class="idv" hidden><figure class="idv-p" style="--k:0"><img src="img/idv-corporativa.jpg" alt="Afiche «Pausa activa · 15:00» con identidad Corporativa." loading="lazy"><figcaption><b>Corporativa</b><span>azul marino, mucho blanco, letra fina</span></figcaption></figure><figure class="idv-p" style="--k:1"><img src="img/idv-ilustrada.jpg" alt="Afiche «Pausa activa · 15:00» con identidad Ilustrada cálida." loading="lazy"><figcaption><b>Ilustrada cálida</b><span>vector plano, terracota y verde</span></figcaption></figure><figure class="idv-p" style="--k:2"><img src="img/idv-energica.jpg" alt="Afiche «Pausa activa · 15:00» con identidad Enérgica." loading="lazy"><figcaption><b>Enérgica</b><span>magenta y lima, letra gruesa</span></figcaption></figure><p class="idv-cap">Misma foto, tres marcas: cambian <b>paleta, letra y tratamiento</b>.</p></div>
+    </div>
   </div>
   {fuente('Sitios oficiales de Google (Gemini y Flow), OpenAI (ChatGPT) y ByteDance Seed (Seedream), consultados el 09-12-2026. Imágenes generadas para esta lámina.')}
   {notas('El hack: antes de quedarte con la primera imagen, prueba el mismo prompt en dos motores y compara. Arrastra la línea.',
          'Qué mirar: ¿cuál deja espacio para el titular?, ¿cuál se ve más natural?, ¿qué sesgo hay (siempre una mujer joven estirándose)? '
          'Las dos se hicieron de verdad el 09-12-2026 con el prompt de la izquierda (Nano Banana 3 y GPT Image 2.6, vía HeyGen).',
-         'Toca cada motor para ver para qué sirve mejor. Los nombres y versiones cambian rápido: lo que dura es el hábito de comparar.')}
+         '«Tres identidades»: la misma foto convertida en afiche con tres identidades visuales (Nano Banana 3, 10-12-2026). Pregunta: ¿cuál calza con la marca de tu empresa y qué palabras del prompt lo lograron? Toca cada motor para ver para qué sirve mejor. Los nombres y versiones cambian rápido: lo que dura es el hábito de comparar.')}
+  {t3.empo('¿Seis dedos? Conmovedor. Pidan mejor, <i>homo sapiens</i>.', 'empo-hist empo-arriba', 'empo-critico')}
 </section>'''
 
 
@@ -252,6 +255,7 @@ def hack3(B, notas, fuente):
          'los prompts y los conectores; GitHub lo corre cada lunes y deja todo «por aprobar».',
          'Pestaña 3, el panel: el estado de cada pieza a la vista. La idea para el curso: no hace falta llegar a esto hoy, pero el camino es el mismo '
          'que el flujo de Rosa: pasos claros, datos con nombre y una persona que revisa.')}
+  {t3.empo('Automaticé mi trabajo. Ahora me quejo a tiempo completo.', 'empo-hist empo-arriba', 'empo-hamaca')}
 </section>'''
 
 

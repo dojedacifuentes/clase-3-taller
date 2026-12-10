@@ -99,6 +99,14 @@
         s.querySelectorAll('.mo-chip').forEach(function (x) { x.classList.toggle('on', x === c); });
         s.querySelectorAll('.mo-ficha').forEach(function (x) { x.classList.toggle('on', x.dataset.i === c.dataset.i); });
       }
+      var v = e.target.closest('.hk1-v');
+      if (v) {
+        e.stopPropagation();
+        var d = v.closest('.hk1-der');
+        d.querySelectorAll('.hk1-v').forEach(function (x) { x.classList.toggle('on', x === v); });
+        d.querySelector('.cmp').hidden = v.dataset.v !== 'cmp';
+        d.querySelector('.idv').hidden = v.dataset.v !== 'idv';
+      }
       var b = e.target.closest('.hk-sim-bot'); if (b) simular(b);
     });
 

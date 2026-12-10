@@ -22,8 +22,10 @@
       if (Date.now() > sec._hasta) { sec.classList.remove('pausado'); sec._t = Date.now(); }
       return;
     }
-    if (Date.now() - sec._t >= DUR) {
-      var act = sec.querySelector('.tec-paso.activo'), k = act ? Number(act.dataset.k) : 0;
+    var act = sec.querySelector('.tec-paso.activo'), k = act ? Number(act.dataset.k) : 0;
+    // en las demostraciones (js/demos.js) el paso 3 dura más: el bucle de 50 pasos, los clips
+    var dur = sec.querySelector('.esq-demo') ? [4200, 4200, 7500, 6000][k] : DUR;
+    if (Date.now() - sec._t >= dur) {
       sec._t = Date.now(); paso(sec, (k + 1) % 4);
     }
   }

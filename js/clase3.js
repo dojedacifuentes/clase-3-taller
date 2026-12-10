@@ -30,6 +30,15 @@
     marcarPaso(sec, 0);
   });
 
+  /* Diálogos de EMPO: las frases del globo rotan cada 5 s en la lámina activa */
+  if (!exportar) setInterval(function () {
+    document.querySelectorAll('.slide.activa .empo-dialogo').forEach(function (g) {
+      var ls = g.querySelectorAll('.eg-l'), k = 0;
+      ls.forEach(function (l, i) { if (l.classList.contains('on')) k = i; });
+      ls[k].classList.remove('on'); ls[(k + 1) % ls.length].classList.add('on');
+    });
+  }, 5000);
+
   /* Ruido de la difusión (se dibuja una vez y se mueve un poco) */
   document.querySelectorAll('.t3-ruido').forEach(function (c) {
     var x = c.getContext('2d'); c.width = 320; c.height = 200;

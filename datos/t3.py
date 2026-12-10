@@ -9,11 +9,20 @@ Lo usa datos/armar.py.
 """
 
 
-def empo(texto, clase=''):
-    """EMPO pequeño con un globo de texto. Es decorativo: no se hace clic en él."""
-    return (f'<div class="empo-tip no-pptx {clase}" aria-hidden="true">'
-            f'<video class="empo-v" src="img/empo-habla.webm" poster="img/empo-1.webp" autoplay loop muted playsinline></video>'
-            f'<p class="empo-globo">{texto}</p></div>')
+def empo(texto, clase='', img=None):
+    """EMPO pequeño con un globo de texto. Es decorativo: no se hace clic en él.
+    Tono (10-12-2026): robot que se cree intelectualmente superior, quejumbroso y cansado, pero gracioso.
+    Con img, una escena de «El lunes de EMPO» (empo-cafe, empo-critico, empo-hamaca, empo-manta)."""
+    fig = (f'<img class="empo-v empo-esc" src="img/{img}.webp" alt="" loading="lazy">' if img else
+           f'<video class="empo-v" src="img/empo-habla.webm" poster="img/empo-1.webp" autoplay loop muted playsinline></video>')
+    if isinstance(texto, (list, tuple)):          # diálogo: las frases rotan en el globo (js/clase3.js)
+        lineas = ''.join(f'<span class="eg-l{" on" if k == 0 else ""}">{x}</span>' for k, x in enumerate(texto))
+        return f'<div class="empo-tip no-pptx {clase}" aria-hidden="true">{fig}<p class="empo-globo empo-dialogo">{lineas}</p></div>'
+    return f'<div class="empo-tip no-pptx {clase}" aria-hidden="true">{fig}<p class="empo-globo">{texto}</p></div>'
+
+
+# estructura 3D de cada portadilla (js/exp-portadilla-t3.js) según el efecto que tenía
+MODO_P3D = {'red': 'red', 'particulas': 'ruido', 'onda': 'onda', 'cabezal': 'cinta', 'grilla': 'grilla', 'paquetes': 'paquetes', 'escaner': 'escaner'}
 
 
 def seccion_t3(B, ico, notas, clave, num, kicker, titulo, pregunta, img, fx):
@@ -21,6 +30,7 @@ def seccion_t3(B, ico, notas, clave, num, kicker, titulo, pregunta, img, fx):
   <img class="fondo-img t3-sec-img" src="img/{img}" alt="">
   <div class="t3-vivo no-pptx" aria-hidden="true"><i class="t3-halo"></i><i class="t3-sujeto" style="background-image:url(img/{img})"></i><i class="t3-brillo"></i></div>
   <canvas class="t3-fx no-pptx" data-fx="{fx}" aria-hidden="true"></canvas>
+  <div class="p3d no-pptx" data-exp="p3d" data-modo="{MODO_P3D.get(fx, 'red')}" data-img="img/{img}" aria-hidden="true"><canvas width="1280" height="720"></canvas></div>
   <div class="t3-sec-velo" aria-hidden="true"></div>
   <div class="t3-scan no-pptx" aria-hidden="true"></div>
   <div class="sec-cont">
@@ -32,7 +42,7 @@ def seccion_t3(B, ico, notas, clave, num, kicker, titulo, pregunta, img, fx):
     </div>
   </div>
   {notas('<b>Abre con la pregunta:</b> que respondan en el chat; lee dos o tres respuestas y conversa un par de minutos antes de explicar.',
-         'La imagen se hizo en Google Flow (Nano Banana 2.1) para esta portadilla; la animación es propia de la presentación: entra desde el negro, el objeto flota en una capa aparte, lo cruza un barrido de luz y sigue al mouse.')}
+         '<b>Apertura de unos 6 segundos:</b> una chispa sigue al mouse; con un clic o Enter (o sola, al segundo y medio) estalla en partículas que arman la estructura del tema y, después, la imagen de la portadilla, que queda viva y se mueve con el mouse. S salta al final y A la repite.', 'La imagen se hizo en Google Flow (Nano Banana 2.1); la animación es propia de la presentación.')}
 </section>'''
 
 
@@ -69,7 +79,7 @@ TEC = {
              ['Si escribes «Ud.» o «16:00», la voz tiene que adivinar cómo leerlo: por eso el guion se escribe como se dice.',
               'La puntuación es la partitura: comas y puntos marcan las pausas de la voz.'],
              'Escribe como se dice: la voz lee la puntuación como si fuera una partitura.'),
-    'm4t4': ('Por dentro · Módulo 4 · Tema 4', '¿Por qué un clip con IA dura solo unos segundos?', 'cinta',
+    'm4t4': ('Por dentro · Módulo 4 · Tema 4', '¿Por qué los clips con IA son tan cortos?', 'cinta',
              [('film', 'Cuadros', 'Un video son <b>24 a 30 imágenes por segundo</b>: un minuto son más de 1 400 imágenes.'),
               ('git-compare', 'Coherencia en el tiempo', 'El modelo genera los cuadros juntos y cuida que <b>la persona y la luz no cambien</b> de uno al siguiente.'),
               ('timer', 'Clips cortos', 'Mantener esa coherencia cuesta mucho cómputo: cada generación dura <b>pocos segundos</b>.'),
@@ -140,6 +150,17 @@ def visual(tipo):
     return ('<div class="tec-vis vis-red" aria-hidden="true"><canvas class="t3-red"></canvas></div>')
 
 
+# Interrupciones de EMPO en las demostraciones (10-12-2026): diálogos que rotan en el globo.
+EMPO_TEC = {
+    'difusion': empo(['Yo también nací del ruido. Por eso soy tan complejo.', 'Cincuenta pasos para dibujarme. Y aun así me salió un ojo chueco.',
+                      'Relator: «EMPO, no interrumpas». EMPO: «Es mi lámina».'], 'empo-demo'),
+    'onda': empo(['«Dieciséis horas». Yo lo habría dicho con más elegancia.', 'Mi voz es de ensueño. Literal: soñé que tenía una.',
+                  '24 000 muestras por segundo. Yo escucho 48 000. Presumo, sí.'], 'empo-demo'),
+    'cinta': empo(['24 cuadros por segundo. Yo pestañeo a 60. Envidia, ¿no?', 'Ese cuadro verde no fui yo. Fue el modelo. Lo juro.',
+                   'Sesenta segundos en clips de ocho. Como mis siestas.'], 'empo-demo'),
+}
+
+
 def tecnica(B, ico, notas, fuente, clave):
     import esquemas as E
     E.ICO = ico
@@ -162,7 +183,8 @@ def tecnica(B, ico, notas, fuente, clave):
       <button type="button" class="tb-bot tb-prof tec-prof anim" style="--d:4" data-popup="tec-{clave}">{ico('book-open')}<span>Profundiza</span></button>
     </div>
   </div>
-  <div class="banda anim" style="--d:5"><span class="ico-b">🔑</span><p>{idea}</p></div>
+  {'' if vis in ('difusion', 'onda', 'cinta') else f'<div class="banda anim" style="--d:5"><span class="ico-b">🔑</span><p>{idea}</p></div>'}
+  {EMPO_TEC.get(vis, '')}
   {prof}
   {fuente(fte)}
   {notas(*nts, 'El esquema de la izquierda avanza solo por los cuatro pasos; un clic en un paso lo fija. El detalle de cada paso está en «Profundiza».')}

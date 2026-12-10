@@ -47,3 +47,12 @@ American office worker in her 30s stretching her arms up next to her desk with a
 large windows, plants, calm and friendly mood, realistic photography, shallow depth of field, generous empty space in the
 upper third for a headline. No text, no logos.» Las ilustraciones usan el estilo de las portadillas: render 3D de vidrio y
 cromo sobre #02050c, luz de borde fucsia #ED1566 y celeste #3D9BE9, sujeto en el 55 % derecho, sin texto ni logos.
+
+## Imágenes del 10-12 (Nano Banana 3, vía HeyGen, 2 créditos cada una)
+
+| Archivo | Dónde |
+|---|---|
+| nv-riesgo / nv-notebook / nv-minis / nv-riemann.jpg | Noticias de la semana |
+| empo-cafe / empo-critico / empo-hamaca / empo-manta.webp | Escenas de EMPO: láminas 3, 18, 38 y 49 (referencia: empo-saludo.webp) |
+| idv-corporativa / idv-ilustrada / idv-energica.jpg | Hack 1, «Tres identidades» (referencia: ej-nb3-pausas.jpg) |
+| eva-cara.webp, eva-simbolo.svg, eva-nombre.svg | Reservadas para el hack de EVA (aún no se usan) |

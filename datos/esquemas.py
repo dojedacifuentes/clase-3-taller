@@ -152,6 +152,12 @@ ESQ = {'red': _tokens, 'difusion': _difusion, 'onda': _voz, 'cinta': _video, 're
 
 
 def esquema(tipo):
+    # 10-12-2026 (segunda vuelta): imagen, voz y video son demostraciones distintas en pixel art con EMPO (js/demos.js);
+    # el diagrama de flujo queda solo para «Así te clona» (datos/flujos.py).
+    DEMO = {'difusion': 'dif', 'onda': 'voz', 'cinta': 'vid'}
+    if tipo in DEMO:
+        return (f'<div class="tec-vis esq esq-demo esq-{tipo}" data-s="0" aria-hidden="true">'
+                f'<canvas class="demo-cv" data-demo="{DEMO[tipo]}"></canvas><p class="demo-et"></p></div>')
     return f'<div class="tec-vis esq esq-{tipo}" data-s="0" aria-hidden="true">{ESQ[tipo]()}</div>'
 
 

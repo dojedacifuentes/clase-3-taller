@@ -1,6 +1,6 @@
 # Taller 3 · Crear contenido y automatizar con IA (módulos 4 y 5)
 
-Curso «IA generativa para entornos laborales» (Empoderatech). Lunes 14-12-2026, de 18:00 a 22:00. Tiene 51 láminas y
+Curso «IA generativa para entornos laborales» (Empoderatech). Lunes 14-12-2026, de 18:00 a 22:00. Tiene 52 láminas y
 7 entregas. Está hecho con la skill `presentacion-web-clase`, sobre el motor y el diseño de la clase 2.
 
 ## Cómo se arma
@@ -105,3 +105,13 @@ con el nivel «logrado», tips y errores que bajan la nota.
 - Cuando exista el dominio de Vercel: en `armar.py`, cambiar `PLANTILLAS_TXT` y agregar el código QR en
   «Abre tus plantillas».
 - Repositorio: github.com/dojedacifuentes/clase-3-taller. Vercel: falta conectarlo.
+
+## Sexta versión (10-12)
+
+- Lámina 3: un video de EMPO por entrega; el mismo video va arriba de cada plantilla, con un chat de EMPO (`plantillas/empo.js`).
+- Portadillas 3D con partículas (`js/exp-portadilla-t3.js`, Three.js en `js/vendor/`), al estilo de la clase 1.
+- Noticias en mosaico y Hack 1 con «Tres identidades».
+- «Por dentro» de imagen, voz y video: demostraciones en pixel art (`js/demos.js`). «Así te clona»: diagrama de flujo (`datos/flujos.py`, `js/flujos.js`).
+- EMPO con tono de robot superior, quejumbroso y cansado: `t3.empo()` acepta una frase, una lista (diálogo que rota) y una escena.
+- Letra mínima de 15 px (`js/legible.js`).
+- Estado y pendientes: `HANDOFF.md`.
