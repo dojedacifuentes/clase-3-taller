@@ -269,6 +269,10 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) abrir(false); });
   }
 
+  // Los videos hablan: al iniciar uno, los demás se detienen
+  document.addEventListener('play', function (e) {
+    document.querySelectorAll('video').forEach(function (v) { if (v !== e.target) v.pause(); });
+  }, true);
   function iniciar() { ponerVideo(); ponerChat(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(iniciar, 0); });
   else setTimeout(iniciar, 0);

@@ -22,7 +22,7 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#02050c;font-fam
 #grilla{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:64px 64px}
 #progreso{position:absolute;left:80px;right:80px;top:26px;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
 #progreso i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ED1566,#3D9BE9)}
-#ventana{position:absolute;left:80px;top:64px;width:1760px;height:820px;border-radius:22px;overflow:hidden;background:#0b0f18;
+#ventana{position:absolute;left:80px;top:64px;width:1760px;height:740px;border-radius:22px;overflow:hidden;background:#0b0f18;
   border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 120px rgba(0,0,0,.6)}
 #barra{height:44px;display:flex;align-items:center;gap:10px;padding:0 18px;background:#141a26;border-bottom:1px solid rgba(255,255,255,.08)}
 #barra i{width:13px;height:13px;border-radius:50%;background:#3a4252}
@@ -38,13 +38,13 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#02050c;font-fam
   font:700 22px Montserrat;box-shadow:0 18px 40px rgba(0,0,0,.35);border:2px solid #3D9BE9;white-space:nowrap}
 .archivo b{display:grid;place-items:center;width:44px;height:52px;border-radius:6px;background:#BE3455;color:#fff;font-size:14px}
 .archivo.fuera b{background:#3D9BE9;color:#04132b}
-#sub{position:absolute;left:80px;right:300px;bottom:40px;height:120px;display:flex;align-items:center;gap:22px}
-#paso{flex:none;width:84px;height:84px;border-radius:24px;display:grid;place-items:center;font:400 42px "Varela Round";
+#sub{position:absolute;left:80px;right:300px;top:818px;height:104px;display:flex;align-items:center;gap:22px}
+#paso{flex:none;width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font:400 42px "Varela Round";
   background:linear-gradient(150deg,#ED1566,#0B56C9);box-shadow:0 10px 30px rgba(237,21,102,.4)}
 #txt{font:700 38px/1.2 Montserrat;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 #txt small{display:block;font-weight:400;font-size:24px;color:#B9C5D5;margin-top:6px}
-#tarjeta{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 150px 0 520px;gap:22px}
-#tarjeta.ancha{padding:0 120px}
+#tarjeta{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 150px 130px 520px;gap:22px}
+#tarjeta.ancha{padding:0 120px 130px}
 #tarjeta .k{font:700 24px Montserrat;letter-spacing:.16em;text-transform:uppercase;color:#FF9DB8}
 #tarjeta h1{font:400 80px/1.08 "Varela Round";max-width:1200px}
 #tarjeta p{font-size:32px;line-height:1.4;color:#B9C5D5;max-width:1150px}
@@ -55,9 +55,15 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#02050c;font-fam
 #tarjeta .rc{font-size:36px;gap:22px}
 #tarjeta .rc-i{width:46px;height:46px}
 #tarjeta .rc-sino{font-size:36px;gap:26px}
+#tarjeta .rc-no li{padding-left:40px}
 #tarjeta .rc-sino .rc-tipo{width:56px;height:66px}
 #tarjeta .ok{display:flex;align-items:center;gap:18px;font:700 44px Montserrat;color:#9FD0FA}
-#logo{position:absolute;left:150px;bottom:70px;height:56px}
+#logo{position:absolute;right:90px;top:70px;height:56px}
+/* Subtítulo: lo que dice EMPO. Va en su franja, bajo todo lo demás */
+#dice{position:absolute;left:80px;right:300px;bottom:30px;height:116px;display:flex;align-items:center;justify-content:center;z-index:22}
+#dice.pose{left:200px;right:200px}
+#dice span{padding:10px 26px;border-radius:18px;background:rgba(2,5,12,.86);border:1px solid rgba(255,255,255,.16);
+  font:700 36px/1.25 Montserrat;text-align:center;text-wrap:balance;color:#fff}
 #pose{position:absolute;left:90px;top:50%;width:380px;z-index:20;filter:drop-shadow(0 24px 40px rgba(237,21,102,.35))}
 #empo{position:absolute;right:46px;bottom:26px;width:230px;height:230px;object-fit:contain;filter:drop-shadow(0 12px 26px rgba(237,21,102,.35));z-index:20}
 #globo{position:absolute;max-width:560px;padding:16px 22px;border-radius:22px;z-index:21;
@@ -80,12 +86,47 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#02050c;font-fam
   <img id="pose" class="oculto" alt="">
   <video id="empo" src="../img/empo-habla.webm" muted playsinline preload="auto"></video>
   <div id="globo" class="oculto"></div>
+  <div id="dice" class="oculto"><span></span></div>
 </div>
 <script src="../plantillas/recorridos.js"></script>
 <script src="guiones.js"></script>
+<script src="tiempos.js"></script>
 <script>
 (function () {
-  var q = new URLSearchParams(location.search), G = window.GUIONES[q.get('guion') || 'base'];
+  var q = new URLSearchParams(location.search), id = q.get('guion') || 'base', G = window.GUIONES[id];
+  // Con voz: cada escena dura lo que EMPO tarda en decirla, y su reloj se estira para que la imagen calce con las palabras
+  var TV = (window.TIEMPOS || {})[id];
+  if (TV) G.escenas.forEach(function (e, i) { e.d0 = e.d; e.d = TV[i].d; e.mapa = TV[i].mapa; e.subs = TV[i].subs; });
+  function estirar(e, u) {
+    if (!e.mapa) return u;
+    for (var i = 1; i < e.mapa.length; i++) {
+      var a = e.mapa[i - 1], b = e.mapa[i];
+      if (u <= b[0]) return a[1] + (b[1] - a[1]) * (u - a[0]) / Math.max(.001, b[0] - a[0]);
+    }
+    return e.d0;
+  }
+  // En la escena del recorrido se ilumina el paso que EMPO está nombrando: uno por cada frase de guion_voz.py
+  var FOCO = {'m4-1': [1, 2, 3], 'm4-2': [1, 2, 3, 4], 'm4-3': [1, 1, [2, 3], 4], 'm4-4': [1, 2, 3, 4],
+    'm5-1': [1, 1, [2, 3]], 'm5-2': [1, 2, 3, 4], 'm5-3': [1, 2, [2, 3]]}[id];
+  function enfocar(e, r) {
+    var est = document.querySelectorAll('#tarjeta .rc-est');
+    if (!TV || !FOCO || !est.length) return;
+    function peso(k, n) { return k < 0 ? 0 : [].concat(FOCO[k]).indexOf(n) >= 0 ? 1 : 0; }
+    var ini = e.mapa.slice(1, -1).map(function (m) { return m[0]; }), k = ini.filter(function (x) { return r >= x; }).length - 1;
+    var p = k < 0 ? 0 : suave((r - ini[k]) / .35);
+    est.forEach(function (x, i) {
+      var f = peso(k - 1, i + 1) * (1 - p) + peso(k, i + 1) * p, hay = k > 0 ? 1 : p;
+      x.style.opacity = 1 - .5 * hay * (1 - f);
+      x.style.scale = 1 + .06 * f;
+      x.style.boxShadow = 'inset 0 ' + (3 + 4 * f) + 'px 0 var(--c), 0 0 ' + 46 * f + 'px -8px var(--c)';
+    });
+  }
+  // Segundos que EMPO lleva hablando: se mueve al hablar y se queda quieto al callar
+  function hablado(t) {
+    var s = 0;
+    G.escenas.forEach(function (e) { (e.subs || []).forEach(function (x) { s += Math.max(0, Math.min(t, e.ini + x[1]) - e.ini - x[0]); }); });
+    return s;
+  }
   var t0 = 0; G.escenas.forEach(function (e) { e.ini = t0; t0 += e.d; });
   window.DURACION = t0;
   var $ = function (id) { return document.getElementById(id); };
@@ -109,13 +150,13 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#02050c;font-fam
   };
   var htmlPuesto = null;
   window.pintar = function (t) {
-    var e = G.escenas.filter(function (x) { return t >= x.ini; }).pop(), u = t - e.ini;
+    var e = G.escenas.filter(function (x) { return t >= x.ini; }).pop(), r = t - e.ini, u = estirar(e, r);   // r: reloj real de la escena · u: reloj de la imagen
     document.querySelectorAll('.marco,.onda,.archivo,.etiqueta').forEach(function (n) { n.remove(); });
     var esTarjeta = !e.img;
     var fin = e === G.escenas[G.escenas.length - 1];
-    var fIn = e.ini === 0 ? 1 : suave(u / .45), fOut = fin ? 1 : suave((e.d - u) / .35), f = Math.min(fIn, fOut);
+    var fIn = e.ini === 0 ? 1 : suave(r / .45), fOut = fin ? 1 : suave((e.d - r) / .35), f = Math.min(fIn, fOut);
     var mov = 'translateY(' + ((1 - fIn) * 30 - (1 - fOut) * 20) + 'px) scale(' + (0.985 + 0.015 * f) + ')';
-    $('esc').style.opacity = e.ini === 0 ? Math.min(1, u / .5) : (fin ? Math.min(1, (e.d - u) / .6) : 1);
+    $('esc').style.opacity = e.ini === 0 ? Math.min(1, r / .5) : (fin ? Math.min(1, (e.d - r) / .6) : 1);
     $('ventana').classList.toggle('oculto', esTarjeta);
     $('tarjeta').classList.toggle('oculto', !esTarjeta);
     $('logo').classList.toggle('oculto', !e.logo);
@@ -194,13 +235,17 @@ html,body{width:1920px;height:1080px;overflow:hidden;background:#02050c;font-fam
     var v = $('empo');
     v.classList.toggle('oculto', !!e.pose);
     v.style.width = v.style.height = (e.empoGrande ? 320 : 230) + 'px';
-    var gl = e.globo, glo = $('globo');
+    enfocar(e, r);
+    var sub = (e.subs || []).filter(function (x) { return r >= x[0] - .05 && r < x[1] + .12; }).pop(), di = $('dice');
+    di.className = sub ? (e.pose ? 'pose' : '') : 'oculto';
+    if (sub) di.firstChild.textContent = sub[2];
+    var gl = e.subs ? null : e.globo, glo = $('globo');
     glo.classList.toggle('oculto', !gl);
     if (gl) { glo.innerHTML = gl; glo.className = e.pose ? 'pose' : 'esquina'; glo.style.opacity = Math.min(1, u / .4, (e.d - u) / .25);
       glo.style.transform = 'translateY(' + (1 - suave(u / .5)) * 14 + 'px)'; }
     return new Promise(function (ok) {
       if (e.pose) return ok();
-      var tt = t % (v.duration || 8);
+      var tt = (TV ? hablado(t) : t) % (v.duration || 8);
       if (Math.abs(v.currentTime - tt) < 0.001) return ok();
       var listo = function () { v.removeEventListener('seeked', listo); ok(); };
       v.addEventListener('seeked', listo); v.currentTime = tt;

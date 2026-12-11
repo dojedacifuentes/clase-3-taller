@@ -28,11 +28,14 @@ python datos/armar.py        # rehace index.html (y los íconos)
 - **Sin logos de herramientas.**
 - **EMPO**, la mascota, aparece de forma discreta en las láminas «Por dentro», en «Abre tus plantillas», en el receso
   y en los videos.
-- **Minitutorial en video** (`video/`): uno base de unos 41 s (cómo subir una entrega) y uno por actividad (unos 45 s)
+- **Minitutorial en video** (`video/`): uno base (cómo subir una entrega) y uno por actividad, de 75 a 95 s,
   con el enunciado del aula, el recorrido, lo que se sube y lo que no, dónde está en el aula y la subida de sus archivos.
-  EMPO los presenta. Están hechos con capturas reales del aula en vista de estudiante, sin datos
-  personales. Se rehacen con `python tutorial/render.py` (necesita la vista previa en el puerto 3117); el montaje está
-  en `tutorial/montaje.html` y los textos y movimientos, en `tutorial/guiones.js`.
+  EMPO los narra con su voz (skill `empo-voz`), con subtítulos incrustados. Están hechos con capturas reales del aula en vista de estudiante, sin datos
+  personales. Se rehacen con la vista previa en el puerto 3117: `python tutorial/voz.py m4-2 --revisar` graba la voz
+  y calcula los tiempos (`tiempos.js`), y `python tutorial/render.py m4-2` arma el MP4. Lo que dice EMPO está en
+  `tutorial/guion_voz.py`; las escenas, en `tutorial/guiones.js`; la imagen, los subtítulos y qué paso se ilumina
+  mientras habla, en `tutorial/montaje.html`.
+- **La voz de EMPO es solo para los tutoriales.** En las láminas habla con burbujas de texto, sin audio.
 
 ## Tercera versión (09-12, noche): más explícito y gráfico
 

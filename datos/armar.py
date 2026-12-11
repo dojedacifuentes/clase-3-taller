@@ -698,9 +698,9 @@ def abre(mod, acts, clave):
     <div class="tut anim" style="--d:3">
       <button type="button" class="tut-video" data-popup="tut-base" aria-label="Ver el minitutorial: cómo subir tu entrega al aula">
         <img src="video/tutorial-base.jpg" alt=""><span class="tut-play">{ico('play')}</span>
-        <span class="tut-t"><b>Minitutorial · 1 min</b>Cómo subir tu entrega al aula</span>
+        <span class="tut-t"><b>Minitutorial · lo narra EMPO</b>Cómo subir tu entrega al aula</span>
       </button>
-      {t3.empo('¿Dudas al subir? El minitutorial dura un minuto. Yo llevo tres talleres explicándolo.', 'empo-abre')}
+      {t3.empo('¿Dudas al subir? Lo grabé con mi propia voz. Uno se sacrifica.', 'empo-abre')}
     </div>
   </div>
   <template id="pop-tut-base"><div class="pop-ancho"><p class="kicker">Minitutorial</p><h3>Cómo subir tu entrega al aula</h3>
@@ -858,7 +858,7 @@ def laminas():
 def cabecera():
     css = ['marca', 'motor', 'clase', 'reparos', 'equipo', 'experiencias', 'clase2', 'exp-curso', 'exp-portada', 'v3',
            'rendimiento', 'clase3', 't3', 'recorrido', 'hacks', 'esquemas', 'eva', 'interrupciones', 'exp-portadilla-t3']
-    js = ['legible', 'motor', 'experiencias', 'exp-curso', 'exp-portada', 'exp-portadilla-t3', 'v3', 'clase3', 'hacks', 'esquemas', 'flujos', 'demos', 'eva', 'interrupciones']
+    js = ['legible', 'motor', 'experiencias', 'exp-curso', 'exp-portada', 'exp-portadilla-t3', 'v3', 'clase3', 'hacks', 'esquemas', 'flujos', 'demos', 'eva', 'interrupciones', 'cerrar-video']
     enlaces = '\n'.join(f'<link rel="stylesheet" href="css/{c}.css">' for c in css)
     scripts = '\n'.join(f'<script src="js/{j}.js" defer></script>' for j in js)
     return f'''<!doctype html>

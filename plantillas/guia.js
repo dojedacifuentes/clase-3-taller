@@ -448,7 +448,7 @@
         : 'Todo listo: descarga tu archivo y súbelo en el aula.' }));
       if (RCV) extra.appendChild(h('div', { class: 'g-rc g-rc-final', html: RCV.subes }));
       extra.appendChild(h('div', { class: 'g-tut' }, [
-        h('p', { class: 'g-tut-t' }, [h('b', { text: 'Mira dónde se sube ' }), '(sin sonido)']),
+        h('p', { class: 'g-tut-t' }, [h('b', { text: 'Mira dónde se sube ' }), '(con voz y subtítulos)']),
         h('video', { class: 'g-tut-v', src: '../video/tutorial-' + id + '.mp4', poster: '../video/tutorial-' + id + '.jpg', controls: '', preload: 'none', playsinline: '' }),
         h('p', { class: 'g-tut-pie' }, [h('img', { src: '../img/empo-saludo.webp', alt: '', width: '34', height: '34' }),
           h('span', {}, ['¿Primera vez? Mira el ', h('a', { href: 'index.html#tutorial', text: 'minitutorial completo' }), '.'])])

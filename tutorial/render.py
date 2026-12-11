@@ -2,7 +2,8 @@
 """Renderiza los videos tutoriales del taller 3 cuadro a cuadro (montaje.html + guiones.js) y los pasa a MP4.
 
 Uso (desde clase-3):  python tutorial/render.py [base m4-1 ...]      (sin argumentos: todos)
-Deja video/tutorial-<guion>.mp4 y su miniatura .jpg. Necesita un servidor en http://localhost:3117 (preview «clase-3»).
+Antes, python tutorial/voz.py graba la voz y los tiempos. Deja video/tutorial-<guion>.mp4, con la voz y los
+subtítulos de EMPO, y su miniatura .jpg. Necesita un servidor en http://localhost:3117 (preview «clase-3»).
 """
 import subprocess
 import sys
@@ -23,9 +24,11 @@ with sync_playwright() as pw:
         pag.evaluate('window.precargar()')
         pag.wait_for_function("document.getElementById('empo').readyState >= 2", timeout=20000)
         dur = pag.evaluate('window.DURACION')
+        voz = RAIZ / 'tutorial' / 'voz' / f'{g}.mp3'
         salida = RAIZ / 'video' / f'tutorial-{g}.mp4'
         cmd = [str(FF), '-v', 'error', '-y', '-f', 'image2pipe', '-framerate', str(FPS), '-i', '-',
-               '-c:v', 'libx264', '-preset', 'medium', '-crf', '24', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(salida)]
+               *(['-i', str(voz), '-c:a', 'aac', '-ac', '1', '-b:a', '72k'] if voz.exists() else []),
+               '-c:v', 'libx264', '-preset', 'slow', '-crf', '29', '-tune', 'animation', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(salida)]
         ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
         n = int(dur * FPS)
         for i in range(n):
