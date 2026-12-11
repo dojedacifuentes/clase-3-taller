@@ -152,6 +152,7 @@
     },
     video: { accion: function () {
       var v = document.querySelector('.empo-top');
+      if (window.ENUNCIADO) window.ENUNCIADO.videos(true);   // el panel parte cerrado (enunciado.js)
       if (v) { v.scrollIntoView({ behavior: 'smooth', block: 'center' }); var vv = v.querySelector('video'); if (vv) { try { vv.play(); } catch (e) {} } }
     }, dice: ['Te llevé al video. Míralo y vuelve cuando quieras.'], ops: [['Volver al inicio', 'inicio']] },
     reenvio: {

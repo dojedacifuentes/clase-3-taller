@@ -27,6 +27,8 @@ con cada push a `main`.
   resultado. «Copiar y abrir» deja el pedido listo para pegarlo en Gemini, ElevenLabs o Flow. Código: `datos/tips.py`, `js/tips.js`, `css/tips.css`.
 - Las actividades se numeran del 1 al 7 en toda la presentación, igual que en las plantillas y los videos (`num()` en `armar.py`).
   Tiempo de trabajo: 66 min (módulo 4) y 60 min (módulo 5); el bloque del reloj suma además la explicación (70 y 63).
+- **Enunciado en simple** (11-12, pedido de los evaluadores): cada plantilla abre con una pantalla completa (qué haces, qué entregas,
+  dónde) y al cerrarla queda una franja con la tarea. Los videos se abren desde la franja. Textos en `plantillas/enunciado.js`.
 
 ## Falta (pedido y no hecho), en orden
 

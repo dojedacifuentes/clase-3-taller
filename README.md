@@ -126,3 +126,5 @@ con el nivel «logrado», tips y errores que bajan la nota.
   están en `GUION`, `LARGAS` y `FRASES`.
 - **Tips para la demostración** (`datos/tips.py`, `js/tips.js`, `css/tips.css`): pedido débil → pedido bueno → resultado, en imagen,
   voz y video. El movimiento del tip de video es un boceto, no un clip generado. Correcciones del 11-12 en `css/reparos-11-12.css`.
+- **Enunciado en simple** (`plantillas/enunciado.js`, `plantillas/enunciado.css`): resume lo que pide el aula. Si cambia `entregas.js`, hay que
+  revisarlo. Sale una vez por pestaña; se vuelve a abrir con «Ver explicación».

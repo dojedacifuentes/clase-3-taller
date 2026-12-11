@@ -1,6 +1,6 @@
 /* =====================================================================
    Espacio de trabajo guiado (pedido del 03-12-2026): en las salas hay unos
-   11 minutos por entrega, así que la página muestra un paso a la vez, como la
+   16 a 20 minutos por entrega, así que la página muestra un paso a la vez, como la
    guía de calificar en Moodle: a la izquierda, qué haces y el prompt listo;
    a la derecha, solo los campos de ese paso. Las tablas largas se llenan ficha
    por ficha. Todo cabe en una pantalla, sin bajar.
@@ -19,7 +19,7 @@
   var form = document.getElementById('formulario');
   if (!entrega || !main || !form) return;
   var AY = (window.AYUDAS || {})[id] || {};
-  var MINUTOS = 11;
+  var MINUTOS = id.charAt(1) === '4' ? 16 : 20;   // los mismos que dice la presentación en «A trabajar»
   var HERRAMIENTAS = {
     gemini: { nombre: 'Gemini', url: 'https://gemini.google.com/app' }
   };
@@ -641,7 +641,7 @@
   function medir() {
     if (!document.body.classList.contains('guiado') || window.innerWidth <= 900) { espacio.style.removeProperty('--g-alto'); return; }
     var arriba = espacio.getBoundingClientRect().top + window.scrollY;
-    espacio.style.setProperty('--g-alto', Math.max(520, window.innerHeight - arriba - 18) + 'px');
+    espacio.style.setProperty('--g-alto', Math.max(400, window.innerHeight - arriba - 18) + 'px');
   }
   window.addEventListener('resize', function () { clearTimeout(medir._t); medir._t = setTimeout(medir, 120); });
 
