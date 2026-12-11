@@ -1,6 +1,6 @@
 # Taller 3 · Crear contenido y automatizar con IA (módulos 4 y 5)
 
-Curso «IA generativa para entornos laborales» (Empoderatech). Lunes 14-12-2026, de 18:00 a 22:00. Tiene 52 láminas y
+Curso «IA generativa para entornos laborales» (Empoderatech). Lunes 14-12-2026, de 18:00 a 22:00. Tiene 54 láminas y
 7 entregas. Está hecho con la skill `presentacion-web-clase`, sobre el motor y el diseño de la clase 2.
 
 ## Cómo se arma
@@ -23,7 +23,7 @@ python datos/armar.py        # rehace index.html (y los íconos)
 - **«Por dentro»**: después de cada portadilla hay una lámina que explica cómo funciona la tecnología, en 4 pasos
   que se tocan: tokens, difusión, síntesis de voz, video por cuadros, reglas frente a IA, datos con nombre (JSON) y
   por qué la IA se equivoca. Están en el diccionario `TEC` de `datos/t3.py`, con sus fuentes en APA.
-- **Simulador del flujo de Rosa** (lámina 33): el flujo corre con un paquete animado; el botón «con falla» muestra
+- **Simulador del flujo de Rosa** (lámina 35): el flujo corre con un paquete animado; el botón «con falla» muestra
   cómo el filtro lo detiene.
 - **Sin logos de herramientas.**
 - **EMPO**, la mascota, aparece de forma discreta en las láminas «Por dentro», en «Abre tus plantillas», en el receso
@@ -72,7 +72,7 @@ python datos/armar.py        # rehace index.html (y los íconos)
   4. auditoría cruzada con simulación de un error evidente y uno sutil.
 - **¿Por qué aprender esto?** (lámina 6): cuatro datos con anillos que se llenan y detalle al tocar (Work Trend Index
   2024; Foro Económico Mundial 2025).
-- **Así te clona una herramienta** (lámina 21): cinco pasos y una demostración animada de labios sincronizados.
+- **Así te clona una herramienta** (lámina 22): cinco pasos y una demostración animada de labios sincronizados.
 - **«En tu trabajo» y «Profundiza»**: botones en cada tema que abren una ventana sobre la misma lámina con tres usos
   reales por área y un concepto en profundidad.
 - Imágenes nuevas hechas para la clase (ver IMAGENES.md) e ilustraciones de fondo en láminas que se veían planas.
@@ -124,3 +124,5 @@ con el nivel «logrado», tips y errores que bajan la nota.
 - **EMPO interrumpe** (`js/interrupciones.js`, `css/interrupciones.css`): nueve láminas con una aparición breve, cada una con su forma, más
   frases que rotan en «A trabajar» (cada 4 min) y en el receso (cada 2). Se van solas y salen una vez; la tecla **E** las repite. Los textos
   están en `GUION`, `LARGAS` y `FRASES`.
+- **Tips para la demostración** (`datos/tips.py`, `js/tips.js`, `css/tips.css`): pedido débil → pedido bueno → resultado, en imagen,
+  voz y video. El movimiento del tip de video es un boceto, no un clip generado. Correcciones del 11-12 en `css/reparos-11-12.css`.

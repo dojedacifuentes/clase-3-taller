@@ -1,0 +1,23 @@
+/* Reparos del 11-12-2026, tras revisar las 52 láminas */
+
+/* Estadísticas: la fuente se cortaba y la mitad de la tarjeta quedaba vacía */
+.pq-grid{align-items:center}
+.pq-card{padding:26px 22px;gap:10px;min-height:400px}
+.pq-anillo{width:150px;height:150px;margin-bottom:8px}
+.pq-n{left:12px;top:78px;width:138px;font-size:48px}
+.pq-u{left:122px;top:88px;font-size:20px}
+.pq-t{font-size:20px;line-height:1.32}
+.pq-f{white-space:normal;font-size:15px;color:var(--tx-2)}
+.pq-mas{display:inline-flex;align-items:center;gap:6px;font:600 15px/1.2 var(--cuerpo);color:var(--ce-claro)}
+.pq-mas .i{width:16px;height:16px}
+
+/* Abre tus plantillas: la dirección en una línea y la portada del video sin texto encima */
+.url-grande{max-width:100%}
+.url-grande span{font-size:29px;white-space:nowrap}
+.tut-video img{opacity:1}
+.tut-play{top:60%}
+.tut-t{position:static;display:block;padding:10px 16px;background:rgba(2,5,12,.9)}
+.tut-t b{font-size:15px}
+@media (max-width:760px){.url-grande span{font-size:19px}}
+.abre .acciones{flex-wrap:nowrap;gap:10px}.abre .acciones .btn{padding-left:16px;padding-right:16px;white-space:nowrap}
+@media (max-width:760px){.abre .acciones{flex-wrap:wrap}}

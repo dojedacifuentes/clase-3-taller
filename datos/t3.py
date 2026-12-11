@@ -49,7 +49,7 @@ def seccion_t3(B, ico, notas, clave, num, kicker, titulo, pregunta, img, fx):
 # ---------------------------------------------------------------------------------------------- «Por dentro»
 # (clave, kicker, título, visual, pasos [(ícono, nombre, explicación)], idea clave, fuente, notas, texto de EMPO)
 TEC = {
-    'm4t1': ('Por dentro · Módulo 4 · Tema 1', '¿Cómo un solo modelo hace texto, imagen y sonido?', 'red',
+    'm4t1': ('Por dentro · Módulo 4 · Tema 1', '¿Cómo crea texto, imagen y sonido?', 'red',
              [('type', 'Tokens', 'Tu pedido se corta en <b>tokens</b>: trozos de palabra que el modelo convierte en números.'),
               ('network', 'Un mapa de significados', 'Cada token es un <b>vector</b>: un punto en un mapa de miles de dimensiones donde «afiche» queda cerca de «cartel».'),
               ('layers', 'Varios formatos, un mismo mapa', 'Un modelo <b>multimodal</b> lleva también trozos de imagen y de audio a ese mapa: por eso puede mirar una foto y describirla.'),

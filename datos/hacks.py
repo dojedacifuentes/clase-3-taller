@@ -92,7 +92,7 @@ def por_que(B, notas, fuente):
         tarj += (f'<button type="button" class="pq-card anim" style="--d:{k + 2};--v:{n}" data-popup="pq-{k}">'
                  f'<span class="pq-anillo" aria-hidden="true"></span>'
                  f'<span class="pq-n" data-cuenta="{n}">{n}</span><span class="pq-u">{u}</span>'
-                 f'<span class="pq-t">{t}</span><span class="pq-f">{f} · {ICO("plus")} ver más</span></button>')
+                 f'<span class="pq-t">{t}</span><span class="pq-f">{f}</span><span class="pq-mas">{ICO("plus")}Ver más</span></button>')
         pops += f'<template id="pop-pq-{k}"><div class="pop-prof"><p class="kicker">{f}</p><h2>{n} {u} {t}</h2><p>{det}</p></div></template>'
     return f'''<section class="slide pq" data-titulo="¿Por qué aprender esto?" data-parte="{B['ap']}">
   <header class="cab"><p class="kicker anim">Apertura · El contexto laboral</p><h1 class="anim" style="--d:1">¿Por qué aprender esto en tu trabajo?</h1></header>

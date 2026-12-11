@@ -20,6 +20,7 @@ import t3
 import recorridos as RC  # noqa: E402
 import hacks as H  # noqa: E402
 import eva as EV  # noqa: E402
+import tips as TP  # noqa: E402
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
@@ -64,6 +65,11 @@ PLAN = [
     {"bloque": B['ci'], "min": 6},
 ]
 assert sum(p['min'] for p in PLAN) == 240, sum(p['min'] for p in PLAN)
+
+def num(a):
+    """Número corrido de la actividad (1 a 7): el mismo que dicen las plantillas y los videos."""
+    return ACT.index(a) + 1
+
 
 def ico(n):
     return f'<svg class="i"><use href="#i-{n}"/></svg>'
@@ -343,7 +349,7 @@ def siete():
         i, m, t, _n, titulo, ic, *_ = a
         fra = ' fra' if t % 2 == 0 else ''
         return (f'<article class="card obj ent8 anim" style="--d:{d}"><span class="ico{fra}">{ico(ic)}</span>'
-                f'<p class="num no-pptx" aria-hidden="true">{t}</p><p class="txt">{titulo}</p><p class="tema-de">Tema {t}</p></article>')
+                f'<p class="num no-pptx" aria-hidden="true">{num(a)}</p><p class="txt">{titulo}</p><p class="tema-de">Actividad {num(a)}</p></article>')
     m4 = ''.join(tarjeta(a, k + 1) for k, a in enumerate(ACT[:4]))
     m5 = ''.join(tarjeta(a, k + 5) for k, a in enumerate(ACT[4:]))
     return f'''<section class="slide" data-titulo="Hoy trabajaremos en 7 actividades" data-parte="{B['ap']}">
@@ -514,32 +520,6 @@ def m4_imagen():
 </section>'''
 
 
-def m4_audio():
-    return f'''<section class="slide" data-titulo="Escribe para el oído" data-parte="{B['m4t3']}">
-  {cab('Módulo 4 · Tema 3 · Audio y música', 'Escribe para el oído, no para el ojo')}
-  <div class="grid-2 sino crece">
-    <article class="card no anim" style="--d:2">
-      <div class="sino-cab"><span class="ico fra">{ico('eye')}</span><h2>Para leer</h2></div>
-      <p class="mono">«En nuestra organización, el cuidado del medioambiente es un valor fundamental que todos debemos compartir día a día.»</p>
-    </article>
-    <article class="card si anim" style="--d:3">
-      <div class="sino-cab"><span class="ico">{ico('headphones')}</span><h2>Para escuchar</h2></div>
-      <p class="mono">«¿Sabías que casi todo el papel de la oficina se recicla? El contenedor azul está junto a la impresora.»</p>
-    </article>
-  </div>
-  <div class="banda anim" style="--d:4"><span class="ico-b">🎚️</span><p><b>Voz prediseñada o la tuya.</b> La voz de otra persona, solo con su consentimiento por escrito. La música, baja bajo la voz.</p></div>
-  {herr_barra('audio', ['elevenlabs', 'elevenmusic', 'capcut'], 'm4t3')}
-  {fuente('ElevenLabs (2026), «Prohibited use policy»; ElevenLabs (s. f.), «Can I publish the content I generate on the platform?».')}
-  {notas('Lee en voz alta las dos frases: la primera es la apertura que Gemini le dio a Camila en el caso del aula; se entiende '
-         'leída, pero cuesta decirla y escucharla. La segunda: oraciones cortas, una idea por oración, una pregunta para '
-         'enganchar y un dato concreto.',
-         'Para la actividad 3: guion de 20 a 40 segundos, locución en ElevenLabs con una voz prediseñada, pista en Eleven Music '
-         'o Canva, y CapCut para juntar las dos con la música baja. La nota de tres líneas revisa los derechos de la voz y de la '
-         'música, y el consentimiento.',
-         'Si se publica lo hecho con el plan gratuito, va «elevenlabs.io» o «11.ai» en el título, y «Eleven Music» si es música.')}
-</section>'''
-
-
 def m4_clip():
     return f'''<section class="slide" data-titulo="Un clip de 60 segundos" data-parte="{B['m4t4']}">
   {cab('Módulo 4 · Tema 4 · Clips y video breve', 'Un clip de 60 segundos, en cuatro tramos')}
@@ -635,8 +615,8 @@ def mision(mod, acts, clave, minutos):
         i, m, t, n, titulo, ic, hacer, entregar, crit, tips = a
         resumen = ''.join(f'<li>{x}</li>' for x in hacer[:2])
         return (f'<article class="card tarjeta-ico mis4 v3-mis-b anim" style="--d:{d}" role="button" tabindex="0" data-popup="act-{i}" '
-                f'aria-label="Actividad {t}: {titulo}. Abrir qué hacer, qué entregar y dónde se sube"><span class="pipe-ico">{ico(ic)}</span>'
-                f'<p class="mis4-n">Actividad {t}</p><h3>{titulo}</h3><ul><li>{hacer[0].split(":")[0].split(".")[0]}.</li></ul>'
+                f'aria-label="Actividad {num(a)}: {titulo}. Abrir qué hacer, qué entregar y dónde se sube"><span class="pipe-ico">{ico(ic)}</span>'
+                f'<p class="mis4-n">Actividad {num(a)}</p><h3>{titulo}</h3><ul><li>{hacer[0].split(":")[0].split(".")[0]}.</li></ul>'
                 f'<span class="v3-mis-ver">{ico("mouse-pointer-click")}Abrir la actividad</span></article>')
 
     def pop(a, k):
@@ -683,7 +663,7 @@ def mision(mod, acts, clave, minutos):
 
 
 def abre(mod, acts, clave):
-    bot = ''.join(f'<a class="btn{" sec" if k % 2 else ""}" href="{PLANTILLAS_URL}entrega-m{a[1]}-{a[2]}.html" target="_blank" rel="noopener">{ico("pen-line")}<span>Actividad {a[2]}</span></a>'
+    bot = ''.join(f'<a class="btn{" sec" if k % 2 else ""}" href="{PLANTILLAS_URL}entrega-m{a[1]}-{a[2]}.html" target="_blank" rel="noopener">{ico("pen-line")}<span>Actividad {num(a)}</span></a>'
                   for k, a in enumerate(acts))
     return f'''<section class="slide" data-titulo="Abre tus plantillas: módulo {mod}" data-parte="{B[clave]}">
   <div class="abre">
@@ -698,7 +678,7 @@ def abre(mod, acts, clave):
     <div class="tut anim" style="--d:3">
       <button type="button" class="tut-video" data-popup="tut-base" aria-label="Ver el minitutorial: cómo subir tu entrega al aula">
         <img src="video/tutorial-base.jpg" alt=""><span class="tut-play">{ico('play')}</span>
-        <span class="tut-t"><b>Minitutorial · lo narra EMPO</b>Cómo subir tu entrega al aula</span>
+        <span class="tut-t"><b>Minitutorial · lo narra EMPO</b></span>
       </button>
       {t3.empo('¿Dudas al subir? Lo grabé con mi propia voz. Uno se sacrifica.', 'empo-abre')}
     </div>
@@ -716,7 +696,7 @@ def abre(mod, acts, clave):
 
 
 def trabajar(mod, acts, clave, cuenta):
-    ent = ''.join(f'<div class="de-ent"><p class="de-t"><span>{a[2]}</span>{a[4]}</p></div>' for a in acts)
+    ent = ''.join(f'<div class="de-ent"><p class="de-t"><span>{num(a)}</span>{a[4]}</p></div>' for a in acts)
     por = cuenta // len(acts)
     return f'''<section class="slide" data-titulo="A trabajar: módulo {mod}" data-parte="{B[clave]}">
   <div class="dos-col crece" style="--cols:minmax(0,1fr) 470px;--gap:44px;--alinea:center">
@@ -826,14 +806,14 @@ def laminas():
         tec('m4t1'), m4_herramientas(), m4_sepuede(),
         seccion('m4t2', 2, 'Módulo 4 · Tema 2', 'Imágenes y gráficos', '¿Qué necesita recordar tu equipo este mes?',
                 'tema-imagenes.jpg', 'particulas'),
-        tec('m4t2'), m4_imagen(), H.hack1(B, notas, fuente),
+        tec('m4t2'), m4_imagen(), TP.imagen(B, notas, fuente), H.hack1(B, notas, fuente),
         seccion('m4t3', 3, 'Módulo 4 · Tema 3', 'Audio y música', '¿Qué aviso de tu trabajo se entiende mejor escuchado que leído?',
                 'tema-audio.jpg', 'onda'),
-        tec('m4t3'), m4_audio(), H.clonar(B, notas, fuente),
+        tec('m4t3'), TP.voz(B, notas, fuente, herr_barra('audio', ['elevenlabs', 'elevenmusic', 'capcut'], 'm4t3')), H.clonar(B, notas, fuente),
         seccion('m4t4', 4, 'Módulo 4 · Tema 4', 'Clips y video breve', '¿Qué le contarías a tu equipo en un minuto?',
                 'tema-clips.jpg', 'cabezal'),
-        tec('m4t4'), m4_clip(), H.hack2(B, notas, fuente),
-        mision(4, m4, 's1', 70), abre(4, m4, 's1'), trabajar(4, m4, 's1', 66),
+        tec('m4t4'), m4_clip(), TP.video(B, notas, fuente), H.hack2(B, notas, fuente),
+        mision(4, m4, 's1', 66), abre(4, m4, 's1'), trabajar(4, m4, 's1', 66),
         plenaria(4, 'p1', [('📜', '¿Qué descubriste al leer una licencia?'), ('🖼️', '¿Qué sesgo o defecto corregiste?'),
                            ('🎙️', '¿Cómo cambió tu aviso al escribirlo para el oído?'), ('🎬', '¿Qué fue lo más difícil de tu clip?')]),
         receso(),
@@ -848,7 +828,7 @@ def laminas():
         seccion('m5t3', 7, 'Módulo 5 · Tema 3', 'Supervisión humana y riesgos', '¿Qué no dejarías nunca que una máquina envíe sola?',
                 'tema-supervision.jpg', 'escaner'),
         tec('m5t3'), m5_control(), m5_contingencia(), H.hack4(B, notas, fuente),
-        mision(5, m5, 's2', 63), abre(5, m5, 's2'), trabajar(5, m5, 's2', 60),
+        mision(5, m5, 's2', 60), abre(5, m5, 's2'), trabajar(5, m5, 's2', 60),
         plenaria(5, 'p2', [('🧮', '¿Qué tarea quedó en «Empieza aquí»?'), ('🧪', '¿Qué falla encontraste en tu flujo?'),
                            ('🧑‍⚖️', '¿Dónde pusiste a una persona a revisar?')]),
         llevamos(), gracias(), *referencias(),
@@ -857,8 +837,8 @@ def laminas():
 
 def cabecera():
     css = ['marca', 'motor', 'clase', 'reparos', 'equipo', 'experiencias', 'clase2', 'exp-curso', 'exp-portada', 'v3',
-           'rendimiento', 'clase3', 't3', 'recorrido', 'hacks', 'esquemas', 'eva', 'interrupciones', 'exp-portadilla-t3']
-    js = ['legible', 'motor', 'experiencias', 'exp-curso', 'exp-portada', 'exp-portadilla-t3', 'v3', 'clase3', 'hacks', 'esquemas', 'flujos', 'demos', 'eva', 'interrupciones', 'cerrar-video']
+           'rendimiento', 'clase3', 't3', 'recorrido', 'hacks', 'esquemas', 'eva', 'interrupciones', 'tips', 'reparos-11-12', 'exp-portadilla-t3']
+    js = ['legible', 'motor', 'experiencias', 'exp-curso', 'exp-portada', 'exp-portadilla-t3', 'v3', 'clase3', 'hacks', 'esquemas', 'flujos', 'demos', 'eva', 'interrupciones', 'cerrar-video', 'tips']
     enlaces = '\n'.join(f'<link rel="stylesheet" href="css/{c}.css">' for c in css)
     scripts = '\n'.join(f'<script src="js/{j}.js" defer></script>' for j in js)
     return f'''<!doctype html>
@@ -892,6 +872,7 @@ def config():
 
 def main():
     H.ICO, H.CAB = ico, cab
+    TP.ICO = ico
     RC.escribir_js()
     ls = laminas()
     i = BASE.index('<main')
