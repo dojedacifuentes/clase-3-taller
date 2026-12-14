@@ -110,8 +110,8 @@ def por_que(B, notas, fuente):
 def clonar(B, notas, fuente):
     import flujos as F
     F.ICO = ICO
-    pasos = [('video', 'Grabas', '2 a 5 minutos hablando a cámara, con buena luz y sin ruido.'),
-             ('shield-check', 'Consientes', 'Un video donde dices que autorizas crear tu avatar. Sin eso, la herramienta no lo crea.'),
+    pasos = [('video', 'Grabas', 'Para un «gemelo digital» en HeyGen: un video tuyo hablando a cámara, con buena luz.'),
+             ('shield-check', 'Consientes', 'HeyGen pide una grabación de consentimiento en vivo de la misma persona. Sin eso, no lo crea.'),
              ('cpu', 'Se entrena', 'El modelo aprende tu rostro, tus gestos y el timbre de tu voz: tu «gemelo digital».'),
              ('pen-line', 'Escribes', 'Solo el guion. O subes un audio grabado.'),
              ('audio-lines', 'Sincroniza', 'Genera la voz y mueve los labios cuadro a cuadro para que calcen con cada sílaba.')]
@@ -122,15 +122,21 @@ def clonar(B, notas, fuente):
   {CAB('Módulo 4 · Tema 3 · Voz, rostro y consentimiento', 'Así te clona una herramienta de avatares')}
   <div class="cl-grid crece">
     <ol class="cl-pasos">{lis}</ol>
-    <div class="cl-demo cl-flujo esq esq-flujo anim" style="--d:4" data-s="0" aria-hidden="true">{F.clonacion()}</div>
+    <div class="cl-demo cl-flujo esq esq-flujo anim cl-eva-bot" style="--d:4" data-s="0" role="button" tabindex="0" data-popup="cl-eva" aria-label="Así nació EVA">{F.clonacion()}<span class="cl-eva-chip">{ICO("mouse-pointer-click")} Clic en la onda: ¿y EVA?</span></div>
   </div>
+  <template id="pop-cl-eva"><div class="pop-ancho pop-prof v7-pop cl-eva-pop"><p class="kicker">Otra vía · avatar de foto</p><h2>EVA no es un clon: nació de imágenes</h2>
+    <div class="cl-eva-gal"><figure><img src="img/cl-eva-retrato.jpg" alt="EVA, retrato de frente"><figcaption>Retrato base</figcaption></figure><figure><img src="img/cl-eva-lab.jpg" alt="EVA sonriendo en un laboratorio"><figcaption>En el laboratorio</figcaption></figure><figure><img src="img/cl-eva-podcast.jpg" alt="EVA sentada con micrófono de podcast"><figcaption>En el podcast</figcaption></figure><figure><img src="img/eva-e2.jpg" alt="EVA con medio rostro robótico"><figcaption>Para un reel</figcaption></figure></div>
+    <p>En vez de clonarme, creé un <b>personaje</b>: un retrato hecho con IA y después el mismo rostro en <b>varias posiciones y escenas</b>. Con esas imágenes, HeyGen arma un <b>avatar de foto</b> (parte con una foto; recomienda de 10 a 15).</p>
+    <p>La voz es una voz fija, que no es la de una persona real. Así no expongo mi rostro ni mi voz, y siempre se declara que EVA es un personaje hecho con IA.</p>
+    <p class="pt-fte">HeyGen (07-12-2026), «Photo avatar vs. digital twin vs. avatar V vs. instant avatar», blog oficial.</p></div></template>
   <div class="banda anim" style="--d:8"><span class="ico-b">🔐</span><p><b>Solo tu voz y tu rostro, o los de alguien que lo autorizó por escrito.</b> Y avisa que es un avatar: quien lo ve tiene derecho a saberlo.</p></div>
-  {fuente('ElevenLabs (2026), «Prohibited use policy»; HeyGen (2026), documentación de avatares, consultada el 09-12-2026.')}
+  {fuente('ElevenLabs (2026), «Prohibited use policy»; HeyGen (07-12-2026), «Photo avatar vs. digital twin», consultado el 14-12-2026.')}
   {notas('Recorre los cinco pasos. El paso 2 es el que importa: las plataformas serias piden un video de consentimiento de la misma '
          'persona antes de crear el avatar, justamente para que nadie clone a otro.',
          'El diagrama de la derecha muestra el camino, con la decisión que importa: sin consentimiento no se crea. Abajo, la sincronía: la onda del audio manda y la boca toma la forma de cada sílaba (los «visemas»). Es un esquema, no un avatar real.',
          'Usos en el trabajo: un mensaje de bienvenida que se actualiza cada mes sin volver a grabar; el mismo aviso en otro idioma con tu voz; '
-         'una cápsula de capacitación. Riesgos: suplantación, desinformación, y el derecho de la persona sobre su imagen y su voz.')}
+         'una cápsula de capacitación. Riesgos: suplantación, desinformación, y el derecho de la persona sobre su imagen y su voz.',
+         'Clic en el diagrama (la onda): se abre cómo nació EVA, la otra vía. No un clon, sino un personaje hecho con imágenes en varias posiciones y un avatar de foto de HeyGen. Cuenta tu experiencia.')}
 </section>'''
 
 
@@ -181,11 +187,24 @@ def hack1(B, notas, fuente):
 </section>'''
 
 
+def CONSISTENTE():
+    tips = [('compass', 'Dirección antes', 'Estilo, paleta, luz y personaje en una ficha que pegas en cada pedido.'),
+            ('clapperboard', 'Guion por planos', 'Una tabla «se ve / se oye», con una acción por plano.'),
+            ('images', 'Primer y último cuadro', 'Con dos imágenes, pide que el clip parta en la primera y termine en la segunda.'),
+            ('user-round', 'Mismas referencias', 'Las mismas imágenes del personaje o producto en todos los clips.'),
+            ('link-2', 'Encadena', 'El último cuadro de un clip es el primero del siguiente.')]
+    li = ''.join(f'<li style="--k:{k}"><span>{ICO(i)}</span><div><b>{t}</b><small>{x}</small></div></li>' for k, (i, t, x) in enumerate(tips))
+    return (f'<div class="v7-cons"><ol class="v7-cons-l">{li}</ol><div class="v7-cons-v">'
+            '<figure><img src="img/ej-gpt-pausas.jpg" alt="Primer cuadro: trabajadora sentada estirando los brazos."><figcaption>Primer cuadro</figcaption></figure>'
+            f'<span class="v7-cons-m">{ICO("sparkles")}<small>la IA inventa<br>solo el medio</small></span>'
+            '<figure><img src="img/ej-nb3-pausas.jpg" alt="Último cuadro: trabajadora de pie estirándose junto a la ventana."><figcaption>Último cuadro</figcaption></figure></div></div>')
+
+
 def hack2(B, notas, fuente):
     esc = [
         ('Clip de producto', 'linea', [
             ('image', 'Nano Banana 3', 'fotograma inicial', 'ia', 'Haces la foto del primer cuadro. Así controlas cómo se ve todo el clip antes de animar.', 'ej-nb3-pausas.jpg'),
-            ('film', 'Veo en Flow', 'anima 8 s con sonido', 'ia', 'Subes la foto como primer cuadro y describes el movimiento: «se estira, sonríe, la cámara se acerca». Veo 3.1 genera el clip con audio.'),
+            ('film', 'Gemini Omni en Google Flow', 'anima el clip con sonido', 'ia', 'Subes la foto como primer cuadro y describes el movimiento: «se estira, sonríe, la cámara se acerca». Gemini Omni genera el clip con audio; Veo 3.1 Lite queda como alternativa más económica.'),
             ('scissors', 'CapCut', 'une tomas y subtítulos', 'auto', 'Juntas dos o tres clips, pones subtítulos automáticos y la música baja.'),
             ('user-check', 'Tú', 'revisas y firmas', 'persona', 'Miras manos, caras y texto, y llenas la ficha de uso ético con la licencia de cada pieza.'),
             ('upload', 'Intranet', 'se publica', 'pub', 'Lo subes donde lo verá tu equipo, con «hecho con IA» en la descripción.')]),
@@ -197,19 +216,21 @@ def hack2(B, notas, fuente):
             ('send', 'Correo', 'se envía', 'pub', 'Sale a tu equipo con la etiqueta «video con avatar».')], '', (3, 0, 'devuelve al guion')),
         ('De minuta a video', 'linea', [
             ('file-text', 'Docs', 'tu minuta', 'auto', 'Partes de algo que ya existe: la minuta de la reunión, sin datos personales.'),
-            ('book-open', 'NotebookLM', 'resumen en video', 'ia', 'Subes la minuta como fuente y pides «Resumen en video»: arma láminas narradas desde tu documento.'),
+            ('book-open', 'Gemini Notebook', 'resumen en video', 'ia', 'Subes la minuta como fuente y pides «Resumen en video»: arma láminas narradas desde tu documento.'),
             ('scissors', 'CapCut', 'recorte a 60 s', 'auto', 'Cortas a lo esencial: apertura, tres puntos y el llamado a la acción.'),
             ('user-check', 'Tú', 'verificas datos', 'persona', 'Comparas cada cifra con la minuta original: la IA puede resumir mal.'),
             ('users', 'Equipo', 'lo ve quien faltó', 'pub', 'Quien no estuvo en la reunión se pone al día en un minuto.')]),
+        ('Que salga consistente', 'html', [], CONSISTENTE()),
     ]
     return f'''<section class="slide hk hk2" data-titulo="Hack 2" data-parte="{B['m4t4']}">
   {ilustra('il-clip.jpg')}
   <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack 2 de 5</span> Módulo 4 · Tema 4</p><h1 class="anim" style="--d:1">Tres atajos para pasar de una idea a un video</h1></header>
   {flujo(esc)}
-  {fuente('Sitios oficiales de Google (Flow, Veo y NotebookLM), HeyGen, ElevenLabs y CapCut, consultados el 09-12-2026.')}
+  {fuente('Ayuda de Google Flow (Omni Flash y Veo 3.1 Lite) y de Gemini Notebook, HeyGen, ElevenLabs y CapCut, consultados el 14-12-2026.')}
   {notas('Cambia de pestaña para ver tres flujos distintos. Cada estación se ilumina sola; tócala para explicar qué hace.',
-         'Clip de producto: la clave es hacer primero la imagen y usarla como primer cuadro del video; así no dependes del azar.',
-         'Avatar: fíjate en la flecha de vuelta: si la jefatura no aprueba, vuelve al guion. Minuta a video: lo más rápido, pero hay que verificar cifras.')}
+         'Clip de producto: la clave es hacer primero la imagen y usarla como primer cuadro del video; así no dependes del azar. En Google, el video lo hace ahora Gemini Omni; Veo 3.1 Lite queda como alternativa económica.',
+         'Avatar: fíjate en la flecha de vuelta: si la jefatura no aprueba, vuelve al guion. Minuta a video: lo más rápido, pero hay que verificar cifras.',
+         'Pestaña «Que salga consistente»: los cinco tips para que el video no cambie de cara ni de estilo entre clips. El más útil: si tienes dos imágenes, pide que el clip parta en la primera y termine en la segunda.')}
 </section>'''
 
 
@@ -271,9 +292,10 @@ def hack4(B, notas, fuente):
     return f'''<section class="slide hk hk4" data-titulo="Hack 5" data-parte="{B['m5t3']}">
   {ilustra('il-control.jpg')}
   <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack 5 de 5</span> Módulo 5 · Tema 3</p><h1 class="anim" style="--d:1">Una IA audita a otra; una persona decide</h1></header>
-  {flujo([('Auditoría cruzada', 'linea', nodos, botones)], pista='Simula un error y mira dónde lo atrapan')}
+  {flujo([('Auditoría cruzada', 'linea', nodos, botones), ('Checkpoint y bitácora', 'html', [], __import__('v7').bitacora_html())], pista='Simula un error y mira dónde lo atrapan')}
   {fuente('NIST (2024), «AI risk management framework: Generative AI profile»; Grupo independiente de expertos de alto nivel sobre IA (2019), «Directrices éticas para una IA fiable».')}
   {notas('El hack: pedirle a una segunda IA que revise con una rúbrica atrapa los errores evidentes y ahorra tiempo a quien revisa.',
          'Toca «Error evidente»: la auditoría lo detiene. Toca «Error sutil»: pasa la auditoría y lo atrapa la persona. Por eso la persona no se reemplaza: la IA no conoce el contexto.',
-         'Pregunta al chat: ¿qué error de tu trabajo solo notaría una persona?')}
+         'Pregunta al chat: ¿qué error de tu trabajo solo notaría una persona?',
+         'Pestaña «Checkpoint y bitácora»: cómo cambiar un flujo sin romperlo (copia que funciona, un cambio a la vez, prueba con datos inventados, anotar) y la bitácora de versiones. La v1.3 falló la prueba y se volvió a la v1.2: eso es un checkpoint. Trazabilidad: cada envío sabe qué versión lo hizo y quién aprobó.')}
 </section>'''

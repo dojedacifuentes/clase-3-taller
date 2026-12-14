@@ -82,7 +82,7 @@ def hack(B, ico, notas, fuente):
   {notas('Muestra el video por tu cuenta, antes o después de esta lámina. Aquí va solo el proceso: avanza solo, y un clic en una estación la deja fija 20 segundos.',
          'Al centro, Claude Code y el repositorio: guardan las skills, los guiones y el programa de montaje. Marca: una skill guarda logotipo, colores y letras. '
          'Voz: otra skill guarda tus directrices de guion y de estilo. El borrador con errores es un ejemplo inventado para mostrar la corrección.',
-         'Guion: una tabla con lo que se oye y lo que se ve, con fuentes revisadas. Personaje: el retrato es fijo; en Flow (Veo) se usa como primer cuadro y por eso la cara se mantiene. '
+         'Guion: una tabla con lo que se oye y lo que se ve, con fuentes revisadas. Personaje: el retrato es fijo; en Flow (Gemini Omni) se usa como primer cuadro y por eso la cara se mantiene. '
          'Flow hace además las tomas de apoyo.',
          'Habla: primero se genera el audio con una voz fija; después HeyGen mueve los labios con ese audio. Claude lo pide por un conector MCP. '
          'Montaje: en este video no se hizo en Flow: Whisper calza los subtítulos, un programa arma la línea de tiempo y ffmpeg exporta. Al final, tú apruebas.',

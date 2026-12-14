@@ -22,6 +22,7 @@ import hacks as H  # noqa: E402
 import eva as EV  # noqa: E402
 import tips as TP  # noqa: E402
 import fvlam as FV  # noqa: E402
+import v7  # noqa: E402
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
@@ -797,14 +798,14 @@ def laminas():
     m4, m5 = ACT[:4], ACT[4:]
     fv_ven, fv_inf, fv_eva = FV.laminas()
     return [
-        bienvenida(), portada(), noticias(), equipo(), interaccion(), H.por_que(B, notas, fuente), donde(), ruta(), siete(),
+        v7.espera(bienvenida()), portada(), v7.noticias(B, notas, fuente, cab), equipo(), interaccion(), v7.por_que(B, notas, fuente), donde(), ruta(), siete(),
         # Módulo 4
         seccion('m4t1', 1, 'Módulo 4 · Tema 1', 'Ecosistema multimedia con IA', '¿Con qué herramienta harías un afiche para tu oficina?',
                 'tema-ecosistema.jpg', 'red'),
         tec('m4t1'), m4_herramientas(), m4_sepuede(),
         seccion('m4t2', 2, 'Módulo 4 · Tema 2', 'Imágenes y gráficos', '¿Qué necesita recordar tu equipo este mes?',
                 'tema-imagenes.jpg', 'particulas'),
-        tec('m4t2'), m4_imagen(), TP.imagen(B, notas, fuente), H.hack1(B, notas, fuente),
+        tec('m4t2'), m4_imagen(), TP.imagen(B, notas, fuente), v7.hack1(B, notas, fuente, t3.empo),
         seccion('m4t3', 3, 'Módulo 4 · Tema 3', 'Audio y música', '¿Qué aviso de tu trabajo se entiende mejor escuchado que leído?',
                 'tema-audio.jpg', 'onda'),
         tec('m4t3'), TP.voz(B, notas, fuente, herr_barra('audio', ['elevenlabs', 'elevenmusic', 'capcut'], 'm4t3')), H.clonar(B, notas, fuente),
@@ -818,14 +819,14 @@ def laminas():
         # Módulo 5
         seccion('m5t1', 5, 'Módulo 5 · Tema 1', 'Potencial de automatización', '¿Qué tarea repites tanto que te gustaría no volver a hacer?',
                 'tema-matriz.jpg', 'grilla'),
-        tec('m5t1'), m5_matriz(),
+        v7.conceptos(B, notas, fuente, cab), m5_matriz(),
         seccion('m5t2', 6, 'Módulo 5 · Tema 2', 'Flujos simples con IA', '¿Qué haces siempre en los mismos pasos?',
                 'tema-flujos.jpg', 'paquetes'),
-        tec('m5t2'), t3.simulador(B, ico, notas, fuente, lambda: herr_barra('flujo', ['make', 'sheets', 'rosa'])), H.hack3(B, notas, fuente),
+        tec('m5t2'), t3.simulador(B, ico, notas, fuente, lambda: herr_barra('flujo', ['make', 'sheets', 'rosa'])), v7.hack3(B, notas, fuente, H.flujo, H.ilustra, t3.empo),
         fv_ven, fv_inf, EV.hack(B, ico, notas, fuente), fv_eva,
         seccion('m5t3', 7, 'Módulo 5 · Tema 3', 'Supervisión humana y riesgos', '¿Qué no dejarías nunca que una máquina envíe sola?',
                 'tema-supervision.jpg', 'escaner'),
-        tec('m5t3'), m5_control(), m5_contingencia(), H.hack4(B, notas, fuente),
+        tec('m5t3'), v7.donde_revisa(B, notas, fuente, cab, H.ilustra), m5_contingencia(), H.hack4(B, notas, fuente),
         mision(5, m5, 's2', 60), abre(5, m5, 's2'), trabajar(5, m5, 's2', 60),
         plenaria(5, 'p2', [('🧮', '¿Qué tarea quedó en «Empieza aquí»?'), ('🧪', '¿Qué falla encontraste en tu flujo?'),
                            ('🧑‍⚖️', '¿Dónde pusiste a una persona a revisar?')]),
@@ -835,8 +836,8 @@ def laminas():
 
 def cabecera():
     css = ['marca', 'motor', 'clase', 'reparos', 'equipo', 'experiencias', 'clase2', 'exp-curso', 'exp-portada', 'v3',
-           'rendimiento', 'clase3', 't3', 'recorrido', 'hacks', 'esquemas', 'eva', 'interrupciones', 'tips', 'reparos-11-12', 'exp-portadilla-t3', 'fv']
-    js = ['legible', 'motor', 'experiencias', 'exp-curso', 'exp-portada', 'exp-portadilla-t3', 'v3', 'clase3', 'hacks', 'esquemas', 'flujos', 'demos', 'eva', 'interrupciones', 'cerrar-video', 'tips', 'fv']
+           'rendimiento', 'clase3', 't3', 'recorrido', 'hacks', 'esquemas', 'eva', 'interrupciones', 'tips', 'reparos-11-12', 'exp-portadilla-t3', 'fv', 'v7']
+    js = ['legible', 'motor', 'experiencias', 'exp-curso', 'exp-portada', 'exp-portadilla-t3', 'v3', 'clase3', 'hacks', 'esquemas', 'flujos', 'demos', 'eva', 'interrupciones', 'cerrar-video', 'tips', 'fv', 'v7']
     enlaces = '\n'.join(f'<link rel="stylesheet" href="css/{c}.css">' for c in css)
     scripts = '\n'.join(f'<script src="js/{j}.js" defer></script>' for j in js)
     return f'''<!doctype html>
@@ -870,6 +871,7 @@ def config():
 
 def main():
     H.ICO, H.CAB = ico, cab
+    v7.ICO, v7.CAB = ico, cab
     TP.ICO = ico
     RC.escribir_js()
     ls = laminas()
