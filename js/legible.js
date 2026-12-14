@@ -7,7 +7,7 @@
     var CHICO = '.pie, .fuente, .refs, .pt-fte, .notas, .alternar-vista';
     document.querySelectorAll('.escenario > .slide').forEach(function (s) {
       s.querySelectorAll('*').forEach(function (el) {
-        if (el.closest('svg, .notas, .clon')) return;
+        if (el.closest('svg, .notas, .clon, .fv-doc, .fv-barra, .fv-tl, .fv-ig-tel, .fv-gal')) return;
         var tieneTexto = false;
         for (var n = el.firstChild; n; n = n.nextSibling) { if (n.nodeType === 3 && n.textContent.trim().length > 1) { tieneTexto = true; break; } }
         if (!tieneTexto) return;

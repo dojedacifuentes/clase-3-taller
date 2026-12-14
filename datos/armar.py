@@ -21,6 +21,7 @@ import recorridos as RC  # noqa: E402
 import hacks as H  # noqa: E402
 import eva as EV  # noqa: E402
 import tips as TP  # noqa: E402
+import fvlam as FV  # noqa: E402
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
@@ -281,11 +282,7 @@ def noticias():
 
 
 def interaccion():
-    return f'''<section class="slide vacia" data-titulo="Actividad de interacción" data-parte="{B['ap']}">
-  {cab('Apertura', 'Actividad de interacción')}
-  <div class="vacio crece" aria-hidden="true"></div>
-  {notas('Lámina reservada para la actividad de interacción del inicio. Por definir.')}
-</section>'''
+    return FV.qr(B['ap'], cab, notas)
 
 
 def donde():
@@ -798,6 +795,7 @@ def referencias():
 # ------------------------------------------------------------------ armado
 def laminas():
     m4, m5 = ACT[:4], ACT[4:]
+    fv_ven, fv_inf, fv_eva = FV.laminas()
     return [
         bienvenida(), portada(), noticias(), equipo(), interaccion(), H.por_que(B, notas, fuente), donde(), ruta(), siete(),
         # Módulo 4
@@ -824,7 +822,7 @@ def laminas():
         seccion('m5t2', 6, 'Módulo 5 · Tema 2', 'Flujos simples con IA', '¿Qué haces siempre en los mismos pasos?',
                 'tema-flujos.jpg', 'paquetes'),
         tec('m5t2'), t3.simulador(B, ico, notas, fuente, lambda: herr_barra('flujo', ['make', 'sheets', 'rosa'])), H.hack3(B, notas, fuente),
-        EV.hack(B, ico, notas, fuente),
+        fv_ven, fv_inf, EV.hack(B, ico, notas, fuente), fv_eva,
         seccion('m5t3', 7, 'Módulo 5 · Tema 3', 'Supervisión humana y riesgos', '¿Qué no dejarías nunca que una máquina envíe sola?',
                 'tema-supervision.jpg', 'escaner'),
         tec('m5t3'), m5_control(), m5_contingencia(), H.hack4(B, notas, fuente),
@@ -837,8 +835,8 @@ def laminas():
 
 def cabecera():
     css = ['marca', 'motor', 'clase', 'reparos', 'equipo', 'experiencias', 'clase2', 'exp-curso', 'exp-portada', 'v3',
-           'rendimiento', 'clase3', 't3', 'recorrido', 'hacks', 'esquemas', 'eva', 'interrupciones', 'tips', 'reparos-11-12', 'exp-portadilla-t3']
-    js = ['legible', 'motor', 'experiencias', 'exp-curso', 'exp-portada', 'exp-portadilla-t3', 'v3', 'clase3', 'hacks', 'esquemas', 'flujos', 'demos', 'eva', 'interrupciones', 'cerrar-video', 'tips']
+           'rendimiento', 'clase3', 't3', 'recorrido', 'hacks', 'esquemas', 'eva', 'interrupciones', 'tips', 'reparos-11-12', 'exp-portadilla-t3', 'fv']
+    js = ['legible', 'motor', 'experiencias', 'exp-curso', 'exp-portada', 'exp-portadilla-t3', 'v3', 'clase3', 'hacks', 'esquemas', 'flujos', 'demos', 'eva', 'interrupciones', 'cerrar-video', 'tips', 'fv']
     enlaces = '\n'.join(f'<link rel="stylesheet" href="css/{c}.css">' for c in css)
     scripts = '\n'.join(f'<script src="js/{j}.js" defer></script>' for j in js)
     return f'''<!doctype html>
