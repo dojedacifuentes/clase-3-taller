@@ -54,18 +54,20 @@ B = {
 }
 PLAN = [
     {"bloque": B['ap'], "min": 10},
-    {"bloque": B['m4t1'], "min": 9, "corto": "M4 · Tema 1"},
-    {"bloque": B['m4t2'], "min": 9, "color": "p2", "corto": "M4 · Tema 2"},
-    {"bloque": B['m4t3'], "min": 9, "color": "p4", "corto": "M4 · Tema 3"},
-    {"bloque": B['m4t4'], "min": 9, "color": "p2", "corto": "M4 · Tema 4"},
-    {"bloque": B['s1'], "min": 70, "color": "p3", "tipo": "actividad", "corto": "Salas 1"},
-    {"bloque": B['p1'], "min": 4, "color": "p3", "corto": "Plenaria"},
-    {"bloque": B['rec'], "min": 20, "tipo": "receso", "corto": "Receso"},
-    {"bloque": B['m5t1'], "min": 9, "corto": "M5 · Tema 1"},
-    {"bloque": B['m5t2'], "min": 9, "color": "p2", "corto": "M5 · Tema 2"},
-    {"bloque": B['m5t3'], "min": 9, "color": "p4", "corto": "M5 · Tema 3"},
+    # 14-12: receso de 15 y una hora de trabajo en cada sala (63 = 3 de instrucciones + 60 de cuenta). Los 12 minutos
+    # que se liberan van a los temas (10 cada uno) y a las plenarias; el receso sigue partiendo a las 20:00.
+    {"bloque": B['m4t1'], "min": 10, "corto": "M4 · Tema 1"},
+    {"bloque": B['m4t2'], "min": 10, "color": "p2", "corto": "M4 · Tema 2"},
+    {"bloque": B['m4t3'], "min": 10, "color": "p4", "corto": "M4 · Tema 3"},
+    {"bloque": B['m4t4'], "min": 10, "color": "p2", "corto": "M4 · Tema 4"},
+    {"bloque": B['s1'], "min": 63, "color": "p3", "tipo": "actividad", "corto": "Salas 1"},
+    {"bloque": B['p1'], "min": 7, "color": "p3", "corto": "Plenaria"},
+    {"bloque": B['rec'], "min": 15, "tipo": "receso", "corto": "Receso"},
+    {"bloque": B['m5t1'], "min": 10, "corto": "M5 · Tema 1"},
+    {"bloque": B['m5t2'], "min": 10, "color": "p2", "corto": "M5 · Tema 2"},
+    {"bloque": B['m5t3'], "min": 10, "color": "p4", "corto": "M5 · Tema 3"},
     {"bloque": B['s2'], "min": 63, "color": "p3", "tipo": "actividad", "corto": "Salas 2"},
-    {"bloque": B['p2'], "min": 4, "color": "p3", "corto": "Plenaria"},
+    {"bloque": B['p2'], "min": 6, "color": "p3", "corto": "Plenaria"},
     {"bloque": B['ci'], "min": 6},
 ]
 assert sum(p['min'] for p in PLAN) == 240, sum(p['min'] for p in PLAN)
@@ -334,12 +336,12 @@ def ruta():
       <span class="punto" aria-hidden="true"></span>
       <p class="est-parte">Receso</p>
       <h3>Pausa</h3>
-      <p class="est-min">{ico('coffee')}<span data-min="{B['rec']}">20 min</span></p>
+      <p class="est-min">{ico('coffee')}<span data-min="{B['rec']}">15 min</span></p>
     </article>
     {est('c3', 'Segunda parte', 'Módulo 5', m5, ['Qué automatizar', 'Flujos simples', 'Supervisión humana', 'Sala y plenaria'], 6, 4)}
     {est('c4', 'Cierre', 'Lo que nos llevamos', [B['ci']], ['Encargo para el taller 4'], 10, 5)}
   </div>
-  {notas('Recorre la ruta en un minuto: primero el módulo 4 (cuatro temas y una sala de 70 minutos), receso de 20, después '
+  {notas('Recorre la ruta en un minuto: primero el módulo 4 (cuatro temas y una sala de una hora), receso de 15, después '
          'el módulo 5 (tres temas y una sala de una hora) y el cierre.')}
 </section>'''
 
@@ -731,7 +733,7 @@ def receso():
     return reusar('Receso', [('Al volver: investigar, contrastar, informar y cuidar los datos',
                               'Al volver: qué automatizar, un flujo simple y quién lo revisa')],
                   [(r'<aside class="notas">.*?</aside>', notas(
-                      'Inicia la cuenta (clic o tecla T), di que vuelven a las 20:20 y deja esta lámina a la vista. Para la '
+                      'Inicia la cuenta (clic o tecla T), di que vuelven a las 20:15 y deja esta lámina a la vista. Para la '
                       'segunda parte conviene tener abierto un computador: Make se arma mejor ahí.'))])
 
 
@@ -818,7 +820,7 @@ def laminas():
                 'tema-clips.jpg', 'cabezal'),
         PQ.m4t4(B, notas, fuente),
         tec('m4t4'), m4_clip(), TP.video(B, notas, fuente), H.hack2(B, notas, fuente),
-        mision(4, m4, 's1', 66), abre(4, m4, 's1'), trabajar(4, m4, 's1', 66),
+        mision(4, m4, 's1', 60), abre(4, m4, 's1'), trabajar(4, m4, 's1', 60),
         plenaria(4, 'p1', [('📜', '¿Qué descubriste al leer una licencia?'), ('🖼️', '¿Qué sesgo o defecto corregiste?'),
                            ('🎙️', '¿Cómo cambió tu aviso al escribirlo para el oído?'), ('🎬', '¿Qué fue lo más difícil de tu clip?')]),
         receso(),
@@ -846,7 +848,7 @@ def laminas():
 def cabecera():
     css = ['marca', 'motor', 'clase', 'reparos', 'equipo', 'experiencias', 'clase2', 'exp-curso', 'exp-portada', 'v3',
            'rendimiento', 'clase3', 't3', 'recorrido', 'hacks', 'esquemas', 'eva', 'interrupciones', 'tips', 'reparos-11-12', 'exp-portadilla-t3', 'fv', 'v7']
-    js = ['legible', 'motor', 'experiencias', 'exp-curso', 'exp-portada', 'exp-portadilla-t3', 'v3', 'clase3', 'hacks', 'esquemas', 'flujos', 'demos', 'eva', 'interrupciones', 'cerrar-video', 'tips', 'fv', 'v7']
+    js = ['legible', 'motor', 'experiencias', 'exp-curso', 'exp-portada', 'exp-portadilla-t3', 'v3', 'clase3', 'hacks', 'esquemas', 'flujos', 'demos', 'eva', 'interrupciones', 'cerrar-video', 'tips', 'fv', 'v7', 'rendimiento']
     enlaces = '\n'.join(f'<link rel="stylesheet" href="css/{c}.css">' for c in css)
     scripts = '\n'.join(f'<script src="js/{j}.js" defer></script>' for j in js)
     return f'''<!doctype html>

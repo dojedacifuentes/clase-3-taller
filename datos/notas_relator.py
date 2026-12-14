@@ -57,7 +57,7 @@ NOTAS = [
         '<b>En pantalla:</b> un clic en un módulo (o las teclas 1 a 6; Enter pasa al siguiente) muestra su detalle. En los módulos 4 y 5, un clic en un tema lleva a su portadilla.',
     ]),
     ('La ruta de hoy', '0:45', [
-        '<b>Contenido:</b> módulo 4 (cuatro temas y una sala de 70 minutos), receso de 20 minutos a las 20:00, módulo 5 (tres temas y una sala de una hora) y cierre a las 22:00.',
+        '<b>Contenido:</b> módulo 4 (cuatro temas y una sala de una hora), receso de 15 minutos a las 20:00, módulo 5 (tres temas y otra sala de una hora) y cierre a las 22:00.',
     ]),
     ('7 actividades', '1:30', [
         '<b>Contenido:</b> son las siete prácticas evaluadas de los módulos 4 y 5. Rúbrica de tres criterios (45, 45 y 10 %); nota y comentario en hasta 3 días hábiles; se aprueba con 60 puntos.',
@@ -206,23 +206,23 @@ NOTAS = [
         TARJETAS + ' (unos 60 segundos).',
         '<b>Alternativa:</b> si el clip no se alcanza a montar en la sesión, queda listo el guion por secuencias y se monta después.',
     ]),
-    ('Abre tus plantillas: módulo 4', '2:00', [
+    ('Abre tus plantillas: módulo 4', '1:00', [
         '<b>Acción:</b> mostrar una plantilla y pegar el enlace en el chat (unos 60 segundos).',
         PLANTILLA,
         '<b>Módulo 4:</b> la plantilla arma el documento que acompaña a la pieza (la ficha, la nota de tres líneas, la ficha de uso ético). La imagen, el audio y el clip se hacen en sus herramientas y se suben junto con el documento.',
     ]),
-    ('A trabajar: módulo 4', '66 minutos', [
-        '<b>Acción:</b> abrir las salas e iniciar la cuenta de 66 minutos (clic o tecla T). Recorrer las salas.',
-        '<b>Ritmo:</b> aviso por difusión cada 16 minutos para pasar a la actividad siguiente.',
+    ('A trabajar: módulo 4', '60 minutos', [
+        '<b>Acción:</b> abrir las salas e iniciar la cuenta de 60 minutos (clic o tecla T). Recorrer las salas.',
+        '<b>Ritmo:</b> aviso por difusión cada 15 minutos para pasar a la actividad siguiente.',
         '<b>Pendientes:</b> lo que no se termine se completa y se sube durante la semana. Si el clip no alcanza, queda listo el guion por secuencias.',
     ]),
-    ('Plenaria: módulo 4', '4:00', [
-        '<b>Dinámica:</b> dos voluntarios comparten pantalla, unos 3 minutos en total.',
+    ('Plenaria: módulo 4', '7:00', [
+        '<b>Dinámica:</b> tres voluntarios comparten pantalla, unos 2 minutos cada uno.',
         '<b>Preguntas:</b> «¿Qué descubrieron al leer una licencia?» y «¿Qué sesgo o defecto corrigieron?»',
         '<b>Cierre de cada intervención:</b> se resume lo dicho y se relaciona con la rúbrica.',
     ]),
-    ('Receso', '20 minutos (20:00 a 20:20)', [
-        '<b>Acción:</b> iniciar la cuenta (clic o tecla T), anunciar el regreso a las 20:20 y dejar la lámina a la vista.',
+    ('Receso', '15 minutos (20:00 a 20:15)', [
+        '<b>Acción:</b> iniciar la cuenta (clic o tecla T), anunciar el regreso a las 20:15 y dejar la lámina a la vista.',
         '<b>Aviso:</b> para la segunda parte conviene tener un computador abierto; Make se arma mejor ahí.',
         '<b>Comprobación durante el receso:</b> que la tarea de la Ventanilla corrió a las 18:40 y que la lámina «La Ventanilla de EMPO» muestra las respuestas.',
     ]),
@@ -350,8 +350,8 @@ NOTAS = [
         '<b>Ritmo:</b> aviso por difusión cada 20 minutos para pasar a la actividad siguiente.',
         '<b>Pendientes:</b> lo que no se termine se completa y se sube durante la semana.',
     ]),
-    ('Plenaria: módulo 5', '4:00', [
-        '<b>Dinámica:</b> dos voluntarios comparten pantalla, unos 3 minutos en total.',
+    ('Plenaria: módulo 5', '6:00', [
+        '<b>Dinámica:</b> dos o tres voluntarios comparten pantalla, unos 5 minutos en total.',
         '<b>Preguntas:</b> «¿Qué tarea quedó en “Empieza aquí”?» y «¿Dónde pusieron a una persona a revisar?»',
         '<b>Cierre de cada intervención:</b> se resume lo dicho y se relaciona con la rúbrica.',
     ]),

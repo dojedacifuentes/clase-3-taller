@@ -14,7 +14,7 @@ def empo(texto, clase='', img=None):
     Tono (10-12-2026): robot que se cree intelectualmente superior, quejumbroso y cansado, pero gracioso.
     Con img, una escena de «El lunes de EMPO» (empo-cafe, empo-critico, empo-hamaca, empo-manta)."""
     fig = (f'<img class="empo-v empo-esc" src="img/{img}.webp" alt="">' if img else
-           f'<video class="empo-v" src="img/empo-habla.webm" poster="img/empo-1.webp" autoplay loop muted playsinline></video>')
+           f'<video class="empo-v" src="img/empo-habla.webm" poster="img/empo-1.webp" loop muted playsinline data-video-lamina></video>')
     if isinstance(texto, (list, tuple)):          # diálogo: las frases rotan en el globo (js/clase3.js)
         lineas = ''.join(f'<span class="eg-l{" on" if k == 0 else ""}">{x}</span>' for k, x in enumerate(texto))
         return f'<div class="empo-tip no-pptx {clase}" aria-hidden="true">{fig}<p class="empo-globo empo-dialogo">{lineas}</p></div>'

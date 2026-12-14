@@ -13,3 +13,28 @@
 .panel-notas{background:rgba(var(--noche-2-rgb),.97)}
 .indice{background:rgba(var(--noche-rgb),.98)}
 .sigla-fila{background:rgba(var(--noche-2-rgb),.9)}
+
+/* =====================================================================
+   RENDIMIENTO 2 (14-12-2026) · «audita la clase y averigua por qué está tan lenta»
+   Medido en el sitio publicado: en reposo el navegador ocupaba cerca de un núcleo entero. Las 64 láminas que no se
+   ven quedaban invisibles pero dentro del cálculo de la página, y la barra del reloj, al animar su ancho, obligaba
+   a recalcularla completa en cada cuadro (unas 140 veces por segundo). Nada de esto cambia lo que se ve.
+   ===================================================================== */
+@media screen{
+  /* 1 · Solo se calcula la lámina en pantalla. Las demás conservan su caja, pero su contenido no entra al estilo, al
+     layout ni al pintado, y sus animaciones no avanzan. Va solo sobre las láminas del escenario: las miniaturas del
+     índice (tecla O) son copias sin «activa». En el celular vertical todas llevan «activa» y la regla no aplica.
+     La clase «ahorro» la pone js/rendimiento.js cuando la página terminó de cargar: así todas las láminas se
+     calculan una vez y piden sus imágenes igual que antes. Sin ese script, la clase queda como estaba. */
+  html.ahorro:not(.modo-export) .escenario>.slide:not(.activa){content-visibility:hidden}
+  /* 2 · La barra del reloj avanza menos de un píxel por segundo: la transición de ancho no se veía y costaba medio
+     segundo de recálculo por cada segundo de clase. */
+  .rc-barra i{transition:none}
+}
+/* 3 · La lámina que sale sigue dibujada mientras se desvanece (la misma transición del motor, más content-visibility). */
+@media screen and (prefers-reduced-motion:no-preference) and (min-width:761px),
+       screen and (prefers-reduced-motion:no-preference) and (orientation:landscape){
+  html:not(.modo-export) .escenario>.slide{
+    transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility .45s,content-visibility .6s allow-discrete}
+}
+/* 4 · El video de EMPO ya no lleva autoplay: corre solo con su lámina a la vista (data-video-lamina, js/experiencias.js). */
