@@ -32,23 +32,23 @@ def laminas():
 
 
 def qr(parte, cab, notas):
-    return f'''<section class="slide vqr" data-titulo="Ventanilla de EMPO: tus dudas" data-parte="{parte}">
-  {cab('Apertura · Antes de empezar', '¿Qué duda tienes del curso?')}
+    return f'''<section class="slide vqr" data-titulo="Ventanilla de EMPO: cómo vas" data-parte="{parte}">
+  {cab('Apertura · Antes de empezar', '¿Cómo vas con el curso?')}
   <div class="vqr-grid crece">
     <div class="vqr-txt anim" style="--d:2">
       <ol class="vqr-pasos">
         <li><b>Escanea el código</b> o abre el enlace del chat.</li>
-        <li><b>Escribe tu duda:</b> una tarea, un módulo, la evaluación o la plataforma. Sin datos personales ni de tu empresa.</li>
+        <li><b>Responde cuatro preguntas:</b> cómo vas con las tareas, en qué te ayudamos, qué te ha gustado y qué mejorarías. Sin datos personales ni de tu empresa.</li>
         <li><b>EMPO las va a leer todas.</b> Con monóculo. Envía y sigue con la clase.</li>
       </ol>
       
     </div>
     <figure class="vqr-qr anim" style="--d:3"><img src="img/fv/qr-ventanilla-empo.png" alt="Código QR del formulario Ventanilla de EMPO"><figcaption>Ventanilla de EMPO</figcaption></figure>
-    <div class="vqr-empo anim" style="--d:4" aria-hidden="true"><img src="img/empo-critico.webp" alt=""><p>Leeré sus dudas sin juzgar. Bueno… juzgando un poquito.</p></div>
+    <div class="vqr-empo anim" style="--d:4" aria-hidden="true"><img src="img/empo-critico.webp" alt=""><p>Leeré sus respuestas sin juzgar. Bueno… juzgando un poquito.</p></div>
   </div>
   {notas('Proyecta esta lámina al comienzo y pega en el chat el enlace del formulario: ' + FORM,
-         'Da dos minutos para que escriban. Cuenta que EMPO las leerá, pero no que las responderá: eso es la sorpresa del módulo 5. La tarea programada corre a las 18:40 y las respuestas se muestran en la lámina «La Ventanilla de EMPO» (módulo 5, tema 2).',
-         'Si alguien pregunta qué pasa con las dudas: «las vamos a responder más tarde en el taller».')}
+         'Da dos minutos para que respondan las cuatro preguntas. Cuenta que EMPO las leerá, pero no que responderá la ayuda que pidan: eso es la sorpresa del módulo 5. La tarea programada corre a las 18:40 y las respuestas se muestran en la lámina «La Ventanilla de EMPO» (módulo 5, tema 2).',
+         'Si alguien pregunta qué pasa con lo que escribe: «la ayuda que pidan la respondemos más tarde en el taller».')}
 </section>'''
 
 

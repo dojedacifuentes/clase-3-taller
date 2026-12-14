@@ -47,6 +47,13 @@
       return;
     }
     var q = e.target.closest('.v7-q'); if (q) { q.classList.toggle('ver'); return; }
+    var rb = e.target.closest('.v7-rel-b, .v7-rel-u');
+    if (rb) {
+      var caja = rb.closest('[data-rel]');
+      caja.querySelectorAll('.v7-rel-b, .v7-rel-u').forEach(function (b) { var si = b === rb; b.classList.toggle('on', si); b.setAttribute('aria-pressed', si ? 'true' : 'false'); });
+      caja.querySelectorAll('.v7-rel-p').forEach(function (p) { p.classList.toggle('on', p.dataset.i === rb.dataset.i); });
+      return;
+    }
     var j = e.target.closest('.v7-gap, .v7-sin'); if (j) { e.stopPropagation(); juego(j); }
   });
 })();

@@ -819,7 +819,7 @@ def laminas():
         seccion('m4t4', 4, 'Módulo 4 · Tema 4', 'Clips y video breve', '¿Qué le contarías a tu equipo en un minuto?',
                 'tema-clips.jpg', 'cabezal'),
         PQ.m4t4(B, notas, fuente),
-        tec('m4t4'), m4_clip(), TP.video(B, notas, fuente), H.hack2(B, notas, fuente),
+        tec('m4t4'), m4_clip(), H.hack2(B, notas, fuente),
         mision(4, m4, 's1', 60), abre(4, m4, 's1'), trabajar(4, m4, 's1', 60),
         plenaria(4, 'p1', [('📜', '¿Qué descubriste al leer una licencia?'), ('🖼️', '¿Qué sesgo o defecto corregiste?'),
                            ('🎙️', '¿Cómo cambió tu aviso al escribirlo para el oído?'), ('🎬', '¿Qué fue lo más difícil de tu clip?')]),

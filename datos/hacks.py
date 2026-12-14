@@ -194,10 +194,13 @@ def CONSISTENTE():
             ('user-round', 'Mismas referencias', 'Las mismas imágenes del personaje o producto en todos los clips.'),
             ('link-2', 'Encadena', 'El último cuadro de un clip es el primero del siguiente.')]
     li = ''.join(f'<li style="--k:{k}"><span>{ICO(i)}</span><div><b>{t}</b><small>{x}</small></div></li>' for k, (i, t, x) in enumerate(tips))
-    return (f'<div class="v7-cons"><ol class="v7-cons-l">{li}</ol><div class="v7-cons-v">'
-            '<figure><img src="img/ej-gpt-pausas.jpg" alt="Primer cuadro: trabajadora sentada estirando los brazos."><figcaption>Primer cuadro</figcaption></figure>'
-            f'<span class="v7-cons-m">{ICO("sparkles")}<small>la IA inventa<br>solo el medio</small></span>'
-            '<figure><img src="img/ej-nb3-pausas.jpg" alt="Último cuadro: trabajadora de pie estirándose junto a la ventana."><figcaption>Último cuadro</figcaption></figure></div></div>')
+    return (f'<div class="v7-cons"><ol class="v7-cons-l">{li}</ol><div class="v7-cons-d"><div class="v7-cons-v">'
+            '<figure><img src="img/empo-cuadro-1.jpg" alt="Primer cuadro: EMPO apagado, con los ojos sin luz."><figcaption>Primer cuadro<small>apagado y en paz</small></figcaption></figure>'
+            '<figure class="v7-cons-clip"><video src="video/empo-cuadros.mp4" poster="img/empo-cuadro-1.jpg" loop muted playsinline preload="none" data-video-lamina '
+            'aria-label="Clip: EMPO se enciende, abre los ojos y saluda."></video>'
+            f'<figcaption class="v7-cons-m">{ICO("sparkles")}<small>la IA inventa solo el medio</small></figcaption></figure>'
+            '<figure><img src="img/empo-cuadro-2.jpg" alt="Último cuadro: EMPO despierto, saludando con la mano."><figcaption>Último cuadro<small>saludando, a su pesar</small></figcaption></figure></div>'
+            '<p class="v7-cons-empo"><img src="img/empo-critico.webp" alt=""><span>Me despertaron solo para mostrarles dos cuadros. De nada, <i>homo sapiens</i>.</span></p></div></div>')
 
 
 def hack2(B, notas, fuente):

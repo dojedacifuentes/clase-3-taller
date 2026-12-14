@@ -231,32 +231,67 @@ def hack1(B, notas, fuente, empo):
 
 # ------------------------------------------------------------------------------------------- flujo, automatización e IA
 def conceptos(B, notas, fuente, cab):
-    cols = [
-        ('workflow', 'list-ordered', 'Flujo de trabajo', 'La <b>secuencia de pasos</b> de una tarea: qué se hace, en qué orden y quién lo hace.',
-         'Existe aunque todo se haga a mano.', 'Rosa revisa la agenda, escribe a cada paciente y anota quién confirmó.'),
-        ('auto', 'cog', 'Automatización', 'Una máquina <b>ejecuta pasos con reglas fijas</b>: «si pasa esto, entonces haz aquello».',
-         'Misma entrada, <b>siempre</b> el mismo resultado. No entiende: obedece.', 'A las 16:00 lee la planilla y envía un correo por fila.'),
-        ('ia', 'sparkles', 'Inteligencia artificial', 'Un modelo que <b>interpreta o genera</b> lenguaje, imágenes o voz.',
-         'Misma entrada, resultados <b>distintos</b>: útil, pero hay que revisarla.', 'Redacta cada recordatorio con un tono amable.'),
+    # (clase, ícono, nombre, en una línea, qué es, la clave, quién decide el paso siguiente, en el flujo de Rosa)
+    con = [
+        ('workflow', 'list-ordered', 'Flujo de trabajo', 'los pasos de la tarea',
+         'La <b>secuencia de pasos</b> de una tarea: qué se hace, en qué orden y quién lo hace.',
+         'Existe aunque todo se haga a mano. Es el mapa sobre el que trabaja todo lo demás.',
+         'Una persona.', 'Rosa revisa la agenda, escribe a cada paciente y anota quién confirmó.'),
+        ('auto', 'cog', 'Automatización', 'reglas fijas',
+         'Una máquina <b>ejecuta pasos con reglas fijas</b>: «si pasa esto, entonces haz aquello».',
+         'Misma entrada, <b>siempre</b> el mismo resultado. No entiende: obedece.',
+         'La regla que alguien escribió.', 'A las 16:00 lee la planilla y envía un correo por fila.'),
+        ('ia', 'sparkles', 'Inteligencia artificial', 'interpreta y genera',
+         'Un modelo que <b>interpreta o genera</b> lenguaje, imágenes o voz.',
+         'Misma entrada, resultados <b>distintos</b>: útil, pero hay que revisarla.',
+         'Nadie: responde a lo que le piden y se detiene.', 'Redacta cada recordatorio con un tono amable.'),
+        ('agente', 'bot', 'Agente', 'IA que decide y actúa',
+         'Una IA con un <b>objetivo, herramientas y permisos</b>: elige qué paso dar, lo ejecuta y mira el resultado.',
+         'No sigue un orden fijo: <b>elige el camino</b>. A más autonomía, más supervisión.',
+         'La IA, dentro de los permisos que le diste.',
+         'Recibe «que todos confirmen»: revisa la agenda, escribe y, si alguien no responde, propone llamar o cambiar la hora.'),
     ]
-    tarj = ''.join(f'<article class="v7-con v7-{c} anim" style="--d:{k + 2}"><h3><span class="v7-con-ico">{ICO(i)}</span>{t}</h3>'
-                   f'<p>{d}</p><p class="v7-con-clave">{cl}</p><p class="v7-con-ej"><b>En el flujo de Rosa:</b> {ej}</p></article>'
-                   for k, (c, i, t, d, cl, ej) in enumerate(cols))
-    quiz = [('El filtro de spam de tu correo', 'IA', 'Aprende a reconocer patrones: decide con probabilidades.'),
-            ('Make envía un correo cuando llega una fila nueva', 'Automatización', 'Regla fija: misma fila, mismo correo.'),
-            ('El procedimiento de compras en papel', 'Flujo de trabajo', 'Pasos y responsables, sin ninguna máquina.'),
-            ('Un agente lee tus correos y propone tareas', 'Flujo con IA', 'Automatiza pasos y usa IA para interpretar: necesita permisos y una persona.')]
-    q = ''.join(f'<button type="button" class="v7-q" style="--k:{k}"><span class="v7-q-p">{p}</span><span class="v7-q-r"><b>{r}</b>{x}</span></button>'
-                for k, (p, r, x) in enumerate(quiz))
-    return f'''<section class="slide v7-conceptos" data-titulo="Flujo, automatización e IA" data-parte="{B['m5t1']}">
-  {cab('Módulo 5 · Tema 1 · Tres palabras que no son lo mismo', 'Flujo, automatización e IA: ¿qué es cada cosa?')}
-  <div class="v7-con-fila crece">{tarj}</div>
-  <div class="v7-quiz anim" style="--d:6"><p class="mini-et">{ICO("message-circle")} ¿Qué es? Respondan en el chat y toquen para ver</p><div class="v7-q-fila">{q}</div></div>
-  <div class="banda anim" style="--d:7"><span class="ico-b">🔑</span><p><b>Un flujo con IA = los pasos de siempre + reglas para lo repetible + IA solo donde hay lenguaje + una persona donde el error cuesta.</b></p></div>
+    # (clases de los dos extremos, rótulo del botón, título, cómo se relacionan, ojo, en el flujo de Rosa)
+    rel = [
+        ('workflow', 'auto', 'se automatiza', 'Flujo + automatización',
+         'La automatización <b>toma los pasos repetibles</b> del flujo, los que tienen una regla clara, y los ejecuta sola.',
+         'Primero se dibuja el flujo. Automatizar un flujo desordenado solo repite el desorden más rápido.',
+         'De los tres pasos de Rosa se automatiza uno: el envío de las 16:00.'),
+        ('auto', 'ia', 'llama a la IA', 'Automatización + IA',
+         'La regla decide <b>cuándo</b> se actúa; la IA resuelve <b>lo que no cabe en una regla</b>: redactar, resumir, clasificar.',
+         'La IA es un paso dentro del flujo, no el flujo entero. Su resultado se revisa antes de que salga.',
+         'La regla se dispara a las 16:00 y la IA redacta el texto de cada recordatorio.'),
+        ('ia', 'agente', 'decide y actúa', 'IA + agente',
+         'Un agente es <b>IA más herramientas más un objetivo</b>: ya no solo responde, decide el paso siguiente y lo hace.',
+         'Lo que puede hacer depende de los permisos. Lo que cuesta caro si sale mal lo aprueba una persona.',
+         'El agente nota que un paciente no respondió y propone llamarlo; Rosa aprueba antes de que se cambie la agenda.'),
+    ]
+    cad, pan = [], []
+    for k, (c, i, t, linea, que, clave, decide, rosa) in enumerate(con):
+        on = ' on' if k == 0 else ''
+        cad.append(f'<button type="button" class="v7-rel-b v7-{c}{on}" data-i="c{k}" aria-pressed="{"true" if k == 0 else "false"}">'
+                   f'<span class="v7-con-ico">{ICO(i)}</span><b>{t}</b><small>{linea}</small></button>')
+        pan.append(f'<article class="v7-rel-p v7-{c}{on}" data-i="c{k}"><h3><span class="v7-con-ico">{ICO(i)}</span>{t}</h3><dl>'
+                   f'<div><dt>Qué es</dt><dd>{que}</dd></div><div><dt>La clave</dt><dd>{clave}</dd></div>'
+                   f'<div><dt>¿Quién decide el paso siguiente?</dt><dd>{decide}</dd></div>'
+                   f'<div class="v7-rel-rosa"><dt>En el flujo de Rosa</dt><dd>{rosa}</dd></div></dl></article>')
+        if k < len(rel):
+            a, b, rot, tit, como, ojo, rosa2 = rel[k]
+            cad.append(f'<button type="button" class="v7-rel-u" data-i="r{k}" aria-pressed="false"><span>{rot}</span>{ICO("arrow-right")}</button>')
+            pan.append(f'<article class="v7-rel-p v7-rel-pu" data-i="r{k}"><h3><span class="v7-con-ico">{ICO("link-2")}</span>{tit}</h3><dl>'
+                       f'<div><dt>Cómo se relacionan</dt><dd>{como}</dd></div><div><dt>Ojo</dt><dd>{ojo}</dd></div>'
+                       f'<div class="v7-rel-rosa"><dt>En el flujo de Rosa</dt><dd>{rosa2}</dd></div></dl></article>')
+    return f'''<section class="slide v7-conceptos" data-titulo="Flujo, automatización, IA y agente" data-parte="{B['m5t1']}">
+  {cab('Módulo 5 · Tema 1 · Cuatro palabras que no son lo mismo', 'Flujo, automatización, IA y agente')}
+  <div class="v7-rel crece anim" style="--d:2" data-rel>
+    <p class="mini-et">{ICO("mouse-pointer-click")} Toca un concepto, o la flecha entre dos, para ver cómo se relacionan</p>
+    <div class="v7-rel-cad">{''.join(cad)}</div>
+    <div class="v7-rel-pan" aria-live="polite">{''.join(pan)}</div>
+  </div>
   {fuente('University of Bath (s. f.), «Automation standards for Microsoft Power Automate»; NIST (2023), «AI RMF 1.0».')}
-  {notas('Tres palabras que la gente usa como sinónimos. El flujo de trabajo es la tarea con sus pasos (existe sin tecnología); la automatización ejecuta pasos con reglas (determinista); la IA interpreta o genera (probabilística).',
-         'Juego: lee cada ejemplo de abajo, que respondan en el chat «flujo», «automatización» o «IA», y toca la tarjeta para mostrar la respuesta. El último es la trampa: un agente combina las tres cosas.',
-         'Idea fuerza: no todo lo automático es IA, y no todo necesita IA. En la matriz pesa el riesgo: cuanto más decide la IA sola, más supervisión.')}
+  {notas('Cuatro palabras que se usan como sinónimos.',
+         'Cada botón abre su ficha; las flechas abren la relación entre dos conceptos.',
+         'Idea fuerza: no todo lo automático es IA, y no todo necesita IA.')}
 </section>'''
 
 

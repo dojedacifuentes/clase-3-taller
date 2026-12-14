@@ -40,11 +40,11 @@ NOTAS = [
         '<b>Contenido:</b> presentación del equipo: coordinación (Natalia y Liss), facilitación en salas (Kervy y Luis) y apoyo administrativo (Anyeli). Saludo breve de cada persona, unos 30 segundos en total.',
         '<b>Uso posterior:</b> los cargos que aparezcan en los saludos del chat sirven para los ejemplos del día.',
     ]),
-    ('Ventanilla de EMPO: tus dudas', '2:00', [
+    ('Ventanilla de EMPO: cómo vas', '2:00', [
         f'<b>Acción:</b> pegar en el chat el enlace del formulario: {FORM}',
-        '<b>Consigna:</b> cada participante escribe una duda del curso (tareas, evaluación, plataforma), sin datos personales ni de su empresa. Pausa de 70 segundos.',
-        '<b>Qué se anuncia:</b> EMPO leerá las dudas y se responderán más tarde en el taller. No se anuncia cómo: es la sorpresa del módulo 5.',
-        '<b>Funcionamiento:</b> la tarea programada corre a las 18:40. Las respuestas se muestran en la lámina «La Ventanilla de EMPO» (módulo 5, tema 2).',
+        '<b>Consigna:</b> cada participante responde cuatro preguntas: cómo va con las tareas del curso, en qué se le puede ayudar, qué le ha gustado y qué se puede mejorar. Solo la primera es obligatoria. Sin datos personales ni de su empresa. Pausa de 70 segundos.',
+        '<b>Qué se anuncia:</b> EMPO leerá las respuestas y la ayuda pedida se responderá más tarde en el taller. No se anuncia cómo: es la sorpresa del módulo 5.',
+        '<b>Funcionamiento:</b> la tarea programada corre a las 18:40. El resultado queda en el dashboard «Ventanilla de EMPO» (carpeta consultas-empo, archivo index.html) y se comenta en la lámina «La Ventanilla de EMPO» (módulo 5, tema 2). El dashboard abre en la vista «Para proyectar»; la vista «Equipo» agrega qué gustó, qué piden mejorar y lo que debe resolver una persona. Un borrador de correo avisa al equipo.',
     ]),
     ('¿Por qué aprender esto?', '1:30', [
         '<b>Pregunta al chat:</b> «¿Cuántos ya usan IA en el trabajo sin que nadie se lo haya pedido?» Respuesta de sí o no. Pausa de 10 segundos.',
@@ -169,7 +169,7 @@ NOTAS = [
     ('Clips y video breve', '1:00', [
         '<b>Pregunta al chat:</b> «¿Qué le contarían a su equipo en un minuto?» Pausa de 15 segundos; lectura de dos respuestas.',
         ANIM,
-        '<b>Plan del tema:</b> una sola demostración en vivo, en Flow, entre «Tip: pedir un video» y el Hack 2. Si falta tiempo, se omite «Por dentro: ¿por qué los clips con IA son tan cortos?».',
+        '<b>Plan del tema:</b> una sola demostración en vivo, en Flow, durante el Hack 2, en la pestaña «Clip de producto». Si falta tiempo, se omite «Por dentro: ¿por qué los clips con IA son tan cortos?».',
     ]),
     ('Módulo 4 · Tema 4', '1:15', [
         '<b>Caso principal:</b> LATAM capacita con más de 300 videos hechos con IA, en tres idiomas. Un video tomaba entre 30 y 60 días; ahora, cinco como máximo. Para actualizarlo se edita el guion, sin volver a grabar.',
@@ -187,16 +187,12 @@ NOTAS = [
         '<b>Reutilización:</b> el clip usa el afiche (tema 2) como imagen y el audio (tema 3) como base de la locución. Bastan imágenes fijas; el movimiento con Flow es opcional.',
         '<b>Entrega:</b> si el MP4 supera el peso que admite el aula, se sube a Drive o a YouTube como «no listado» y se pega el enlace.',
     ]),
-    ('Tip: pedir un video', '2:15', [
-        '<b>Secuencia:</b> 1) mostrar el pedido débil, «Haz un video de pausas activas», y preguntar qué decidió la herramienta por su cuenta (pausa de 10 segundos; la respuesta es «todo»); 2) pulsar «Mejorar el pedido»; 3) en Flow, subir como primer cuadro la foto generada en el tip de imagen y pegar el pedido mejorado (unos 40 segundos). El clip queda generando durante la lámina siguiente.',
-        '<b>Idea:</b> un video se dirige como una película: qué ocurre, cómo se mueve la cámara y qué se oye.',
-        '<b>Precisiones:</b> un clip puede tardar un par de minutos y consume créditos de la cuenta; conviene tener uno listo por si la herramienta está lenta. Lo que se mueve en la lámina es un boceto del acercamiento de cámara, no un video hecho con IA.',
-    ]),
-    ('Hack 2', '2:15', [
+    ('Hack 2', '3:30', [
         '<b>Hack:</b> tres atajos para pasar de una idea a un video, uno por pestaña. Cada estación se ilumina sola y se puede tocar.',
         '<b>Clip de producto:</b> primero se genera la imagen y se usa como primer cuadro del video; así el resultado no depende del azar. En Google, el video lo genera Gemini Omni; Veo 3.1 Lite queda como alternativa económica.',
+        '<b>Demostración en Flow (unos 40 segundos):</b> se sube como primer cuadro la foto generada en el tip de imagen y se pide una sola acción, un movimiento de cámara y el sonido. El clip queda generando mientras se recorren las otras pestañas; conviene tener uno listo, porque puede tardar un par de minutos y consume créditos.',
         '<b>Avatar que presenta:</b> la flecha de retorno indica que, si la jefatura no aprueba, se vuelve al guion. <b>Minuta a video:</b> es la vía más rápida, pero exige verificar las cifras.',
-        '<b>Pestaña «Que salga consistente»:</b> cinco consejos para mantener la cara y el estilo entre clips. Con dos imágenes, se pide que el clip parta en la primera y termine en la segunda.',
+        '<b>Pestaña «Que salga consistente»:</b> cinco consejos para mantener la cara y el estilo entre clips. Con dos imágenes, se pide que el clip parta en la primera y termine en la segunda. El ejemplo es EMPO: apagado en el primer cuadro, saludando en el último; el clip del centro muestra lo que la IA genera entre ambos.',
         '<b>Cierre:</b> se muestra en Flow el clip generado (unos 20 segundos).',
     ]),
 
@@ -237,9 +233,11 @@ NOTAS = [
         '<b>Renca:</b> un robot de software tramita las licencias médicas del personal, sin IA y con reglas claras. Muestra que mucha automatización útil no requiere IA.',
         '<b>OIT:</b> uno de cada cuatro empleos está expuesto a la IA generativa. La cifra mide exposición, no despidos: lo más probable es que el empleo cambie, no que desaparezca. Los empleos administrativos son los más expuestos.',
     ]),
-    ('Flujo, automatización e IA', '3:00', [
-        '<b>Definiciones:</b> flujo de trabajo: la tarea con sus pasos; existe sin tecnología. Automatización: ejecuta pasos con reglas fijas (determinista). IA: interpreta o genera (probabilística); por eso se revisa.',
-        '<b>Dinámica:</b> se lee cada ejemplo, el grupo responde «flujo», «automatización» o «IA» en el chat y se toca la tarjeta para mostrar la respuesta (unos 60 segundos en total). El último ejemplo combina las tres cosas: un agente.',
+    ('Flujo, automatización, IA y agente', '3:00', [
+        '<b>Definiciones:</b> flujo de trabajo: la tarea con sus pasos; existe sin tecnología. Automatización: ejecuta pasos con reglas fijas (determinista). IA: interpreta o genera (probabilística); por eso se revisa. Agente: una IA con objetivo, herramientas y permisos, que elige el paso siguiente y lo ejecuta.',
+        '<b>En pantalla:</b> cuatro botones, uno por concepto, y tres flechas entre ellos. Cada botón abre su ficha (qué es, la clave, quién decide el paso siguiente y el ejemplo de Rosa); cada flecha abre la relación entre los dos conceptos que une.',
+        '<b>Recorrido sugerido:</b> de izquierda a derecha, alternando concepto y flecha. La pregunta que ordena la lámina es «¿quién decide el paso siguiente?»: una persona, una regla, nadie o la IA.',
+        '<b>Pregunta al chat:</b> «¿Qué tarea de su semana es un flujo que todavía hacen a mano?» Pausa de 15 segundos.',
         '<b>Idea:</b> no todo lo automático es IA, y no todo necesita IA. Cuanto más decide la IA sola, más supervisión se requiere.',
     ]),
     ('¿Qué automatizo primero?', '3:30', [
@@ -275,7 +273,7 @@ NOTAS = [
         '<b>Pregunta opcional al chat:</b> «¿Qué tarea de su semana convertirían en receta?»',
     ]),
     ('Flujo: la Ventanilla de EMPO', '2:15', [
-        '<b>Contenido:</b> es el flujo que se ejecutó a las 18:40 con las dudas enviadas al comienzo. Leyó las dudas, las agrupó, las respondió con la ficha del curso, y otra IA auditó el resultado.',
+        '<b>Contenido:</b> es el flujo que se ejecutó a las 18:40 con el formulario respondido al comienzo. Contó cómo va el grupo, agrupó la ayuda pedida, la respondió buscando la sección del contenido del curso que corresponde (cada respuesta muestra de dónde salió y una frase literal), y otra IA auditó el resultado. Todo queda en un dashboard; se publica solo cuando una persona lo revisa y ejecuta «python publicar.py».',
         '<b>En pantalla:</b> «Ver el flujo completo» recorre los 9 pasos (unos 30 segundos) y retrocede una vez, cuando la auditoría devuelve.',
         '<b>Punto central:</b> ningún paso envía nada; todos dejan borradores.',
         '<b>Preguntas al chat:</b> «¿Qué de esto compartirían sin revisarlo?» (pausa de 10 segundos) y «¿Qué permiso tiene cada paso?»',
