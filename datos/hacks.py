@@ -126,8 +126,8 @@ def clonar(B, notas, fuente):
   </div>
   <template id="pop-cl-eva"><div class="pop-ancho pop-prof v7-pop cl-eva-pop"><p class="kicker">Otra vía · avatar de foto</p><h2>EVA no es un clon: nació de imágenes</h2>
     <div class="cl-eva-gal"><figure><img src="img/cl-eva-retrato.jpg" alt="EVA, retrato de frente"><figcaption>Retrato base</figcaption></figure><figure><img src="img/cl-eva-lab.jpg" alt="EVA sonriendo en un laboratorio"><figcaption>En el laboratorio</figcaption></figure><figure><img src="img/cl-eva-podcast.jpg" alt="EVA sentada con micrófono de podcast"><figcaption>En el podcast</figcaption></figure><figure><img src="img/eva-e2.jpg" alt="EVA con medio rostro robótico"><figcaption>Para un reel</figcaption></figure></div>
-    <p>En vez de clonarme, creé un <b>personaje</b>: un retrato hecho con IA y después el mismo rostro en <b>varias posiciones y escenas</b>. Con esas imágenes, HeyGen arma un <b>avatar de foto</b> (parte con una foto; recomienda de 10 a 15).</p>
-    <p>La voz es una voz fija, que no es la de una persona real. Así no expongo mi rostro ni mi voz, y siempre se declara que EVA es un personaje hecho con IA.</p>
+    <p>En vez de clonarme, creé a <b>EVA</b> desde cero: un retrato hecho con IA y después el mismo rostro en <b>varias posiciones y escenas</b>. Con esas imágenes, HeyGen arma un <b>avatar de foto</b> (parte con una foto; recomienda de 10 a 15).</p>
+    <p>La voz es una voz fija, que no es la de una persona real. Así no expongo mi rostro ni mi voz, y siempre se declara que EVA es una IA.</p>
     <p class="pt-fte">HeyGen (07-12-2026), «Photo avatar vs. digital twin vs. avatar V vs. instant avatar», blog oficial.</p></div></template>
   <div class="banda anim" style="--d:8"><span class="ico-b">🔐</span><p><b>Solo tu voz y tu rostro, o los de alguien que lo autorizó por escrito.</b> Y avisa que es un avatar: quien lo ve tiene derecho a saberlo.</p></div>
   {fuente('ElevenLabs (2026), «Prohibited use policy»; HeyGen (07-12-2026), «Photo avatar vs. digital twin», consultado el 14-12-2026.')}
@@ -136,7 +136,7 @@ def clonar(B, notas, fuente):
          'El diagrama de la derecha muestra el camino, con la decisión que importa: sin consentimiento no se crea. Abajo, la sincronía: la onda del audio manda y la boca toma la forma de cada sílaba (los «visemas»). Es un esquema, no un avatar real.',
          'Usos en el trabajo: un mensaje de bienvenida que se actualiza cada mes sin volver a grabar; el mismo aviso en otro idioma con tu voz; '
          'una cápsula de capacitación. Riesgos: suplantación, desinformación, y el derecho de la persona sobre su imagen y su voz.',
-         'Clic en el diagrama (la onda): se abre cómo nació EVA, la otra vía. No un clon, sino un personaje hecho con imágenes en varias posiciones y un avatar de foto de HeyGen. Cuenta tu experiencia.')}
+         'Clic en el diagrama (la onda): se abre cómo nació EVA, la otra vía. No un clon: EVA es una IA, creada con imágenes en varias posiciones y un avatar de foto de HeyGen. Cuenta tu experiencia.')}
 </section>'''
 
 
