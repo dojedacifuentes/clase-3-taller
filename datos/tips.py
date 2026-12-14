@@ -109,22 +109,7 @@ def voz(B, notas, fuente, herramientas):
          'CapCut para juntar las dos con la música baja. La nota de tres líneas revisa los derechos de la voz y de la música, y el consentimiento.',
          'Voz prediseñada o la tuya. La voz de otra persona, solo con su consentimiento por escrito. Si se publica lo hecho con el plan '
          'gratuito, va «elevenlabs.io» o «11.ai» en el título, y «Eleven Music» si es música.'],
-        'ElevenLabs (2026), «Prohibited use policy»; Google (2026), ayuda de Gemini Notebook («Audio Overviews»).', herramientas + HACK_AUDIO(), 'Así suena: un solo bloque, sin dónde respirar.')
-
-
-def HACK_AUDIO():
-    import os
-    audio = os.path.exists(os.path.join(os.path.dirname(__file__), '..', 'audio', 'resumen-audio-reciclaje.m4a'))
-    reproductor = ('<audio controls preload="none" src="audio/resumen-audio-reciclaje.m4a"></audio>'
-                   '<p class="pt-fte">Ejemplo generado el 14-12-2026 en Gemini Notebook a partir de un aviso inventado.</p>') if audio else ''
-    pasos = [('Sube tu documento', 'El aviso, la minuta o el procedimiento (sin datos personales) como fuente en Gemini Notebook.'),
-             ('Pide «Resumen en audio»', 'En el panel Estudio: dos voces conversan sobre tu documento, como un pódcast.'),
-             ('Dirígelo', 'Antes de generar, dile el foco: «para trabajadores nuevos, 3 minutos, termina con qué hacer».'),
-             ('Escúchalo y revisa', 'Compara cada dato con tu documento: puede resumir mal con mucha seguridad.')]
-    li = ''.join(f'<li><b>{t}.</b> {x}</li>' for t, x in pasos)
-    return (f'<button type="button" class="tb-bot v7-hackbot" data-popup="hk-audio">{ICO("headphones")}<span>⚡ Hack: tu documento hecho pódcast</span></button>'
-            f'<template id="pop-hk-audio"><div class="pop-prof v7-pop"><p class="kicker">Hack · Gemini Notebook</p><h2>De un documento a un audio de dos voces</h2>'
-            f'<ol class="v7-lista">{li}</ol>{reproductor}<p class="pt-fte">Google (2026), ayuda de Gemini Notebook: «Audio Overviews».</p></div></template>')
+        'ElevenLabs (2026), «Prohibited use policy».', herramientas, 'Así suena: un solo bloque, sin dónde respirar.')
 
 
 def video(B, notas, fuente):

@@ -23,6 +23,7 @@ import eva as EV  # noqa: E402
 import tips as TP  # noqa: E402
 import fvlam as FV  # noqa: E402
 import v7  # noqa: E402
+import paraque as PQ  # noqa: E402
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
@@ -802,15 +803,19 @@ def laminas():
         # Módulo 4
         seccion('m4t1', 1, 'Módulo 4 · Tema 1', 'Ecosistema multimedia con IA', '¿Con qué herramienta harías un afiche para tu oficina?',
                 'tema-ecosistema.jpg', 'red'),
+        PQ.m4t1(B, notas, fuente),
         tec('m4t1'), m4_herramientas(), m4_sepuede(),
         seccion('m4t2', 2, 'Módulo 4 · Tema 2', 'Imágenes y gráficos', '¿Qué necesita recordar tu equipo este mes?',
                 'tema-imagenes.jpg', 'particulas'),
+        PQ.m4t2(B, notas, fuente),
         tec('m4t2'), m4_imagen(), TP.imagen(B, notas, fuente), v7.hack1(B, notas, fuente, t3.empo),
         seccion('m4t3', 3, 'Módulo 4 · Tema 3', 'Audio y música', '¿Qué aviso de tu trabajo se entiende mejor escuchado que leído?',
                 'tema-audio.jpg', 'onda'),
-        tec('m4t3'), TP.voz(B, notas, fuente, herr_barra('audio', ['elevenlabs', 'elevenmusic', 'capcut'], 'm4t3')), H.clonar(B, notas, fuente),
+        PQ.m4t3(B, notas, fuente),
+        tec('m4t3'), TP.voz(B, notas, fuente, herr_barra('audio', ['elevenlabs', 'elevenmusic', 'capcut'], 'm4t3')), v7.voz_skill(B, notas, fuente, H.flujo, t3.empo), H.clonar(B, notas, fuente),
         seccion('m4t4', 4, 'Módulo 4 · Tema 4', 'Clips y video breve', '¿Qué le contarías a tu equipo en un minuto?',
                 'tema-clips.jpg', 'cabezal'),
+        PQ.m4t4(B, notas, fuente),
         tec('m4t4'), m4_clip(), TP.video(B, notas, fuente), H.hack2(B, notas, fuente),
         mision(4, m4, 's1', 66), abre(4, m4, 's1'), trabajar(4, m4, 's1', 66),
         plenaria(4, 'p1', [('📜', '¿Qué descubriste al leer una licencia?'), ('🖼️', '¿Qué sesgo o defecto corregiste?'),
@@ -819,13 +824,16 @@ def laminas():
         # Módulo 5
         seccion('m5t1', 5, 'Módulo 5 · Tema 1', 'Potencial de automatización', '¿Qué tarea repites tanto que te gustaría no volver a hacer?',
                 'tema-matriz.jpg', 'grilla'),
+        PQ.m5t1(B, notas, fuente),
         v7.conceptos(B, notas, fuente, cab), m5_matriz(),
         seccion('m5t2', 6, 'Módulo 5 · Tema 2', 'Flujos simples con IA', '¿Qué haces siempre en los mismos pasos?',
                 'tema-flujos.jpg', 'paquetes'),
+        PQ.m5t2(B, notas, fuente),
         tec('m5t2'), t3.simulador(B, ico, notas, fuente, lambda: herr_barra('flujo', ['make', 'sheets', 'rosa'])), v7.hack3(B, notas, fuente, H.flujo, H.ilustra, t3.empo),
         fv_ven, fv_inf, EV.hack(B, ico, notas, fuente), fv_eva,
         seccion('m5t3', 7, 'Módulo 5 · Tema 3', 'Supervisión humana y riesgos', '¿Qué no dejarías nunca que una máquina envíe sola?',
                 'tema-supervision.jpg', 'escaner'),
+        PQ.m5t3(B, notas, fuente),
         tec('m5t3'), v7.donde_revisa(B, notas, fuente, cab, H.ilustra), m5_contingencia(), H.hack4(B, notas, fuente),
         mision(5, m5, 's2', 60), abre(5, m5, 's2'), trabajar(5, m5, 's2', 60),
         plenaria(5, 'p2', [('🧮', '¿Qué tarea quedó en «Empieza aquí»?'), ('🧪', '¿Qué falla encontraste en tu flujo?'),
@@ -872,6 +880,7 @@ def config():
 def main():
     H.ICO, H.CAB = ico, cab
     v7.ICO, v7.CAB = ico, cab
+    PQ.ICO = ico
     TP.ICO = ico
     RC.escribir_js()
     ls = laminas()

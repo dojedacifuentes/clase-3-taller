@@ -338,3 +338,35 @@ def bitacora_html():
             f'<div class="v7-bit-der"><p class="mini-et">Bitácora de cambios · flujo de Rosa</p><table class="v7-tabla"><tr><th>Versión</th><th>Fecha</th>'
             f'<th>Qué cambió</th><th>Por qué</th><th>Aprobó</th><th>Resultado</th></tr>{tr}</table>'
             f'<p class="rp-clave">{ICO("fingerprint")} <span><b>Trazabilidad:</b> cada correo enviado guarda qué versión lo hizo, qué fila usó y quién aprobó.</span></p></div></div>')
+
+
+# ------------------------------------------------------------------------------------------- Hack: voz propia como skill
+def voz_skill(B, notas, fuente, flujo, empo):
+    empo_n = [('mic', 'Voz de Windows', 'gratis', 'auto', 'Parte de «Microsoft Laura», la voz en español que ya trae Windows. No cuesta nada.'),
+              ('audio-lines', 'Un script', 'la vuelve metálica', 'auto', 'Cambia la altura y el timbre: queda una voz sintética, de robot.'),
+              ('user-check', 'Tú eliges', 'entre 20 muestras', 'persona', 'Se probaron unas veinte versiones y se eligió una. Desde ahí no se cambia.'),
+              ('save', 'Skill', 'la guarda', 'repo', 'Guarda el script, las marcas para hablar más grave o más agudo, la pronunciación y cómo habla.'),
+              ('scan-eye', 'Revisión', '¿se entiende?', 'auto', 'Cada audio se transcribe solo: si la máquina no lo entiende, se corrige.')]
+    eva_n = [('users', 'Catálogo', 'elige una voz', 'persona', 'Se eligió una voz del catálogo de HeyGen, que usa el motor de ElevenLabs.'),
+             ('gauge', 'Ajustes', 'fijos', 'auto', 'Español neutro con «tú», velocidad normal y siempre el mismo modelo.'),
+             ('type', 'Pronunciación', 'reglas', 'auto', 'Los nombres difíciles se escriben como se dicen.'),
+             ('shield-check', 'Prohibido', 'cambiarla', 'persona', 'Ni una voz «parecida»: si algo falla, se avisa; no se reemplaza.'),
+             ('save', 'Skill', 'la guarda', 'repo', 'Todo queda en una receta: cada audio de EVA suena igual.')]
+    tuya = [('wand-sparkles', 'Diséñala', '«Voice Design» de ElevenLabs: la describes y eliges entre tres.'),
+            ('gauge', 'Ajústala', '«Stability», «Similarity» y «Speed», una sola vez.'),
+            ('save', 'Guárdala', 'como skill: cada audio sale igual.')]
+    prompt = ('Crea una skill llamada «mi-voz» que guarde mi voz, sus ajustes (estabilidad, similitud y velocidad), '
+              'cómo se pronuncian los nombres difíciles y cómo hablo. Úsala cada vez que te pida un audio.')
+    rec = ('<div class="v7-receta">' + ''.join(f'<article class="v7-rc" style="--k:{k}"><span>{ICO(i)}</span><h3>{t}</h3><p>{x}</p></article>'
+                                               for k, (i, t, x) in enumerate(tuya))
+           + f'<div class="v7-rc-pie">{_copia(prompt, "Copiar el prompt de la skill")}</div></div>')
+    esc = [('EMPO', 'linea', empo_n, ''), ('EVA', 'linea', eva_n, ''), ('Tu voz', 'html', [], rec)]
+    return f'''<section class="slide hk v7-vozsk" data-titulo="Hack: tu voz como skill" data-parte="{B['m4t3']}">
+  <header class="cab"><p class="kicker anim"><span class="hack-chip">⚡ Hack</span> Módulo 4 · Tema 3</p><h1 class="anim" style="--d:1">Una voz, guardada como skill</h1></header>
+  <div class="v7-oye anim" style="--d:2">{ICO("headphones")}<span>Escucha a EVA y a EMPO</span><audio controls preload="none" src="audio/eva-y-empo.mp3"></audio></div>
+  {flujo(esc, pista='Toca un paso para ver cómo se hizo')}
+  {fuente('ElevenLabs (s. f.), «Voice Design» y «Text to Speech»; consultado el 14-12-2026. Voces de EVA (HeyGen) y EMPO (skill propia).')}
+  {notas('Primero el audio: diez segundos, EVA y después EMPO. Cada uno sale de su propia skill de voz.',
+         'Pestaña EMPO: voz gratis de Windows, un script que la vuelve metálica, se eligió entre veinte y quedó guardada. Pestaña EVA: una voz de catálogo con ajustes fijos y la regla de no cambiarla.',
+         'Pestaña «Tu voz»: diseñar en vez de clonar, ajustar una vez, guardar como skill. Copia el prompt y muéstralo en Claude.')}
+</section>'''
