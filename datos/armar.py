@@ -24,6 +24,7 @@ import tips as TP  # noqa: E402
 import fvlam as FV  # noqa: E402
 import v7  # noqa: E402
 import paraque as PQ  # noqa: E402
+import notas_relator as NR  # noqa: E402
 
 AQUI = Path(__file__).resolve().parent
 RAIZ = AQUI.parent
@@ -883,7 +884,7 @@ def main():
     PQ.ICO = ico
     TP.ICO = ico
     RC.escribir_js()
-    ls = laminas()
+    ls = NR.aplicar(laminas())      # notas del relator en tono objetivo (datos/notas_relator.py)
     i = BASE.index('<main')
     abre_main = BASE[i:BASE.index('\n', BASE.index('<div class="escenario"', i)) + 1]
     abre_main = abre_main.replace('redactar e investigar con IA, taller 2', 'crear contenido y automatizar con IA, taller 3')
